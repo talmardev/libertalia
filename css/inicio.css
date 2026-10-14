@@ -1,14 +1,28 @@
 /* Página inicial. */
 
 .inicio {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   padding: 64px 24px;
   text-align: center;
 }
 
+.inicio-bandeiras {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
 .inicio-conteudo {
+  position: relative;
+  z-index: 1;
   max-width: 1000px;
 }
 

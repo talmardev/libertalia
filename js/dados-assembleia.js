@@ -7,7 +7,7 @@ window.NLK = window.NLK || {};
 // Célula vazia: partido ainda inexistente. Zero: partido sem lugares.
 NLK.csvAssembleia = `Partidos,Constituintes,1941,1946,1950,1954,1958,1962,1970,1978,1980,1985,1990,1995,2000,2005,2010,2015,2020,2025
 Partido Comunista Libertalian (PCL),,,,,,15,67,94,103,74,88,69,54,69,100,97,81,96,83
-Partido dos Trabalhadores (PT),,,,,,,,,,,,,,5,1,6,19,20,14
+Partido dos Trabalhadores (PT),,,,,,,,,,,,,,5,1,6,18,20,14
 Movimento Socialista (MS),,,,,,,,,,,,,,16,2,7,6,7,8
 Partido Monárquico (PM),75,20,51,38,25,38,36,27,5,13,10,28,20,6,2,5,0,2,1
 Partido Real (PR),120,200,163,113,98,103,102,58,12,3,16,19,33,7,9,14,5,8,7
