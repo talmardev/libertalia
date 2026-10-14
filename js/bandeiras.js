@@ -1,8 +1,9 @@
 'use strict';
 
-// Fundo da página inicial: três mastros com a bandeira de Libertalia, sobrepostos ao centro.
+// Fundo da página inicial: três mastros com a bandeira de Libertalia, sobrepostos e encostados à esquerda.
 // Cada mastro começa deitado e roda 90 graus em torno da base até ficar de pé, e depois
-// fica a ondular ao vento por baixo do texto. A 1.ª fica à frente, a 2.ª atrás dela e a 3.ª atrás da 2.ª.
+// fica a ondular ao vento por baixo do texto. A 1.ª fica à frente e mais acima, a 2.ª atrás dela
+// e mais abaixo, e a 3.ª atrás da 2.ª e ainda mais abaixo.
 (function () {
   const tela = document.getElementById('bandeiras');
   if (!tela || !tela.getContext) return;
@@ -17,9 +18,11 @@
     { inicio: 1.8, ritmo: 0.7, fase: 1.9 },
     { inicio: 3.3, ritmo: 0.65, fase: 3.4 },
   ];
-  // Cada bandeira de trás fica mais acima e mais à direita (fração do tamanho da bandeira).
-  const DESLOCAMENTO_X = 0.24;
-  const DESLOCAMENTO_Y = 0.2;
+  // Cada bandeira de trás fica mais abaixo e mais à direita (fração do tamanho da bandeira).
+  const DESLOCAMENTO_X = 0.11;
+  const DESLOCAMENTO_Y = 0.1;
+  // Distância do grupo ao bordo esquerdo (fração da largura do fundo, com mínimo de 12 pixéis).
+  const MARGEM_ESQUERDA = 0.03;
   // 1: o mastro começa deitado para a direita da base. -1: deitado para a esquerda.
   const SENTIDO = 1;
 
@@ -70,8 +73,8 @@
     tela.height = Math.round(alturaTela * escalaPixeis);
 
     // Em ecrãs estreitos a bandeira ocupa uma fração maior da largura.
-    const fracao = 0.27 + Math.max(0, 700 - larguraTela) * 0.0007;
-    const larguraBandeira = Math.round(limitar(larguraTela * fracao, 150, 380));
+    const fracao = 0.31 + Math.max(0, 700 - larguraTela) * 0.0008;
+    const larguraBandeira = Math.round(limitar(larguraTela * fracao, 170, 440));
     const alturaBandeira = Math.round(larguraBandeira * (imagem.naturalHeight / imagem.naturalWidth));
     const espessura = Math.max(3, larguraBandeira * 0.016);
     const raioPonta = espessura * 1.05;
@@ -84,15 +87,15 @@
     gradiente.addColorStop(0.5, '#00228e');
     gradiente.addColorStop(1, '#001566');
 
-    // O grupo inteiro (todas as bandeiras sobrepostas) fica centrado no fundo.
+    // O grupo inteiro (todas as bandeiras sobrepostas) fica encostado à esquerda e centrado na vertical.
     const n = BANDEIRAS.length;
     const deslocX = larguraBandeira * DESLOCAMENTO_X;
     const deslocY = alturaBandeira * DESLOCAMENTO_Y;
-    const esquerda = (larguraTela - (larguraBandeira + (n - 1) * deslocX)) / 2;
+    const esquerda = Math.max(12, larguraTela * MARGEM_ESQUERDA);
     const topo = (alturaTela - (alturaBandeira + folgaTopo + (n - 1) * deslocY)) / 2;
 
     itens = BANDEIRAS.map((b, i) => {
-      const topoY = topo + (n - 1 - i) * deslocY;
+      const topoY = topo + i * deslocY;
       return Object.assign({}, b, {
         larguraBandeira,
         alturaBandeira,
