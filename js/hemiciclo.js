@@ -7,13 +7,36 @@ window.NLK = window.NLK || {};
   const PREENCHIMENTO = 0.43; // raio do lugar face ao espaço que lhe cabe
   const MARGEM = { topo: 40, lados: 6, base: 8 }; // em pixéis
   const EXTENSAO_LINHA = 12; // quanto a linha da maioria ultrapassa o último círculo
+  // Fração de cada troço das linhas da maioria e do governo em que a linha fica reta junto a cada
+  // fila, da curva mais suave (0) à mais seca. Usa-se a mais suave que não toca em nenhum lugar.
+  const RETAS = [0, 0.08, 0.16, 0.24, 0.32, 0.4, 0.46];
+  const AMOSTRAS_POR_TROCO = 24;
+  // Alisamento das linhas: número de passos, força de cada passo e distância entre pontos (em
+  // fração do passo entre lugares).
+  const PASSOS_ALISAMENTO = 62;
+  const FORCA_ALISAMENTO = 0.6;
+  const DISTANCIA_PONTOS = 1 / 6;
 
   function limitar(valor, minimo, maximo) {
     return Math.min(maximo, Math.max(minimo, valor));
   }
 
+  // Arranque e chegada suaves, de 0 a 1.
+  function suavizar(t) {
+    const x = limitar(t, 0, 1);
+    return x * x * x * (x * (6 * x - 15) + 10);
+  }
+
+  function espessuraLinha(g) {
+    return limitar(g.passo * 0.07, 1, 2);
+  }
+
   function arredondar(n) {
     return Math.round(n * 100) / 100;
+  }
+
+  function pontosEmTexto(pontos) {
+    return pontos.map((p) => arredondar(p.x) + ',' + arredondar(p.y)).join(' ');
   }
 
   // Em ecrãs estreitos o buraco central cresce, para caber o texto do centro.
@@ -123,11 +146,120 @@ window.NLK = window.NLK || {};
     return geometria;
   }
 
-  // Linha que separa os primeiros "corte" lugares dos restantes, sem nunca atravessar um lugar:
-  // sobe pelo intervalo entre dois lugares de cada linha e muda de lado pelo espaço entre linhas.
-  function calcularContorno(g, corte) {
-    const linhas = g.raiosLinhas.length;
-    if (linhas === 0 || corte < 1 || corte >= g.lugares.length) return [];
+  function pontoPolar(g, raio, angulo) {
+    return { x: g.cx + raio * Math.cos(angulo), y: g.cy - raio * Math.sin(angulo) };
+  }
+
+  // Pontos de um arco de circunferência, sem os extremos (que já pertencem à linha).
+  function arco(g, raio, de, ate) {
+    const n = Math.max(1, Math.ceil((Math.abs(ate - de) * raio) / 3));
+    const pontos = [];
+    for (let k = 1; k < n; k += 1) pontos.push(pontoPolar(g, raio, de + ((ate - de) * k) / n));
+    return pontos;
+  }
+
+  // Parte uma linha em troços de no máximo "maximo" pixéis, sem tirar os pontos que ela já tem.
+  function subdividir(pontos, maximo, fechada) {
+    const saida = [];
+    const trocos = fechada ? pontos.length : pontos.length - 1;
+    for (let i = 0; i < trocos; i += 1) {
+      const a = pontos[i];
+      const b = pontos[(i + 1) % pontos.length];
+      const n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / maximo));
+      for (let k = 0; k < n; k += 1) {
+        saida.push({ x: a.x + ((b.x - a.x) * k) / n, y: a.y + ((b.y - a.y) * k) / n });
+      }
+    }
+    if (!fechada) saida.push({ x: pontos[pontos.length - 1].x, y: pontos[pontos.length - 1].y });
+    return saida;
+  }
+
+  // Alisa uma linha: a cada passo, cada ponto aproxima-se do meio dos vizinhos, o que arredonda
+  // cantos e bicos, mas nunca entra na zona de um lugar (desliza junto a ele). Numa linha aberta,
+  // os extremos ficam onde estão.
+  function alisar(g, pontos, fechada) {
+    if (g.lugares.length === 0 || pontos.length < 3) return pontos;
+    const linha = subdividir(pontos, g.passo * DISTANCIA_PONTOS, fechada);
+    const n = linha.length;
+    const minimo = Math.min(g.raioLugar + espessuraLinha(g) / 2, g.passo * 0.49);
+
+    // Lugares por células do tamanho do passo: perto de um ponto só interessam as 9 células à volta.
+    const lado = g.passo;
+    const grelha = new Map();
+    const chave = (cx, cy) => (cx + 2) * 4096 + (cy + 2);
+    g.lugares.forEach((lugar) => {
+      const k = chave(Math.floor(lugar.x / lado), Math.floor(lugar.y / lado));
+      if (!grelha.has(k)) grelha.set(k, []);
+      grelha.get(k).push(lugar);
+    });
+
+    function afastar(ponto) {
+      const cx = Math.floor(ponto.x / lado);
+      const cy = Math.floor(ponto.y / lado);
+      for (let volta = 0; volta < 2; volta += 1) {
+        for (let i = cx - 1; i <= cx + 1; i += 1) {
+          for (let j = cy - 1; j <= cy + 1; j += 1) {
+            const vizinhos = grelha.get(chave(i, j));
+            if (!vizinhos) continue;
+            for (let v = 0; v < vizinhos.length; v += 1) {
+              const dx = ponto.x - vizinhos[v].x;
+              const dy = ponto.y - vizinhos[v].y;
+              const d = Math.hypot(dx, dy);
+              if (d < minimo && d > 0) {
+                ponto.x = vizinhos[v].x + (dx / d) * minimo;
+                ponto.y = vizinhos[v].y + (dy / d) * minimo;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    const de = fechada ? 0 : 1;
+    const ate = fechada ? n : n - 1;
+    for (let passo = 0; passo < PASSOS_ALISAMENTO; passo += 1) {
+      for (let i = de; i < ate; i += 1) {
+        const antes = linha[(i + n - 1) % n];
+        const depois = linha[(i + 1) % n];
+        const ponto = linha[i];
+        ponto.x += FORCA_ALISAMENTO * ((antes.x + depois.x) / 2 - ponto.x);
+        ponto.y += FORCA_ALISAMENTO * ((antes.y + depois.y) / 2 - ponto.y);
+        afastar(ponto);
+      }
+    }
+    return linha;
+  }
+
+  // Distância entre os lugares e o recinto do governo, nas pontas da assembleia (fora e base).
+  function folgaRecinto(g) {
+    return limitar(g.passo * 0.4, 3, 7);
+  }
+
+  // Linha que separa os primeiros "corte" lugares dos restantes, de dentro para fora, nas filas
+  // "primeira" a "ultima". Passa pelo intervalo entre dois lugares de cada fila e curva suavemente
+  // de uma fila para a seguinte, sem tocar em nenhum lugar. "folgas" diz quanto a linha ultrapassa
+  // a fila de dentro e a de fora. Nas pontas da assembleia (corte 0 ou todos os lugares) é uma
+  // reta junto à base.
+  function calcularLado(g, corte, primeira, ultima, folgas) {
+    const meio = g.passoRadial / 2;
+    const folga = folgaRecinto(g);
+    const raioInterior = g.raiosLinhas[primeira] - meio - folgas.interior;
+    const raioExterior = g.raiosLinhas[ultima] + meio + folgas.exterior;
+
+    if (corte <= 0 || corte >= g.lugares.length) {
+      const lado = corte <= 0 ? 1 : -1;
+      const angulo = (raio) => (corte <= 0 ? PI : 0) + lado * Math.asin(Math.min(1, folga / raio));
+      return {
+        pontos: [
+          pontoPolar(g, raioInterior, angulo(raioInterior)),
+          pontoPolar(g, raioExterior, angulo(raioExterior)),
+        ],
+        anguloInterior: angulo(raioInterior),
+        anguloExterior: angulo(raioExterior),
+        raioInterior,
+        raioExterior,
+      };
+    }
 
     const angulos = g.raiosLinhas.map(() => []);
     const aEsquerda = g.raiosLinhas.map(() => 0);
@@ -136,7 +268,7 @@ window.NLK = window.NLK || {};
       if (ordem < corte) aEsquerda[lugar.linha] += 1;
     });
 
-    // Em cada linha: ângulo do intervalo entre o último lugar da esquerda e o primeiro da direita.
+    // Em cada fila: ângulo do intervalo entre o último lugar da esquerda e o primeiro da direita.
     const cortes = angulos.map((lista, i) => {
       if (lista.length === 0) return PI / 2;
       const passoAngular = lista.length > 1 ? lista[0] - lista[1] : PI / 8;
@@ -146,23 +278,81 @@ window.NLK = window.NLK || {};
       return (antes + depois) / 2;
     });
 
-    const meio = g.passoRadial / 2;
-    const ponto = (raio, angulo) => ({
-      x: g.cx + raio * Math.cos(angulo),
-      y: g.cy - raio * Math.sin(angulo),
-    });
-    const pontos = [ponto(g.raiosLinhas[0] - meio, cortes[0])];
-    g.raiosLinhas.forEach((raio, i) => {
-      pontos.push(ponto(raio + meio, cortes[i]));
-      if (i < linhas - 1) pontos.push(ponto(raio + meio, cortes[i + 1]));
-    });
-    const ultima = linhas - 1;
-    pontos.push(ponto(g.raiosLinhas[ultima] + meio + EXTENSAO_LINHA, cortes[ultima]));
-    return pontos;
+    // Pontos do troço entre as filas i e i+1: o ângulo passa de cortes[i] a cortes[i+1] ao subir.
+    function amostrar(i, reta) {
+      const pontos = [];
+      for (let k = 1; k <= AMOSTRAS_POR_TROCO; k += 1) {
+        const u = k / AMOSTRAS_POR_TROCO;
+        const angulo = cortes[i] + (cortes[i + 1] - cortes[i]) * suavizar((u - reta) / (1 - 2 * reta));
+        pontos.push(pontoPolar(g, g.raiosLinhas[i] + u * g.passoRadial, angulo));
+      }
+      return pontos;
+    }
+
+    // A curva mais suave do troço que deixa todos os lugares das duas filas de fora da linha.
+    function troco(i) {
+      const vizinhos = g.lugares.filter((lugar) => lugar.linha === i || lugar.linha === i + 1);
+      const distanciaMinima = g.raioLugar + espessuraLinha(g) / 2;
+      const livre = (pontos) =>
+        pontos.every((p) => vizinhos.every((l) => Math.hypot(l.x - p.x, l.y - p.y) >= distanciaMinima));
+      let pontos = [];
+      for (let t = 0; t < RETAS.length; t += 1) {
+        pontos = amostrar(i, RETAS[t]);
+        if (livre(pontos)) break;
+      }
+      return pontos;
+    }
+
+    const pontos = [
+      pontoPolar(g, raioInterior, cortes[primeira]),
+      pontoPolar(g, g.raiosLinhas[primeira], cortes[primeira]),
+    ];
+    for (let i = primeira; i < ultima; i += 1) troco(i).forEach((p) => pontos.push(p));
+    pontos.push(pontoPolar(g, raioExterior, cortes[ultima]));
+    return {
+      pontos,
+      anguloInterior: cortes[primeira],
+      anguloExterior: cortes[ultima],
+      raioInterior,
+      raioExterior,
+    };
+  }
+
+  // Linha fechada à volta dos lugares de ordem "de" (inclusive) a "ate" (exclusive), da esquerda para
+  // a direita. Só abrange as filas onde esses lugares existem.
+  function calcularRecinto(g, de, ate) {
+    if (g.raiosLinhas.length === 0 || de >= ate) return [];
+    const filas = g.lugares.slice(de, ate).map((lugar) => lugar.linha);
+    const primeira = Math.min.apply(null, filas);
+    const ultima = Math.max.apply(null, filas);
+
+    // Só as pontas da assembleia levam folga: entre filas a linha passa pelo corredor entre lugares.
+    const folga = folgaRecinto(g);
+    const folgas = {
+      interior: primeira === 0 ? folga : 0,
+      exterior: ultima === g.raiosLinhas.length - 1 ? folga : 0,
+    };
+    const esquerda = calcularLado(g, de, primeira, ultima, folgas);
+    const direita = calcularLado(g, ate, primeira, ultima, folgas);
+
+    const pontos = esquerda.pontos.slice();
+    arco(g, esquerda.raioExterior, esquerda.anguloExterior, direita.anguloExterior).forEach((p) => pontos.push(p));
+    direita.pontos.slice().reverse().forEach((p) => pontos.push(p));
+    arco(g, esquerda.raioInterior, direita.anguloInterior, esquerda.anguloInterior).forEach((p) => pontos.push(p));
+    return alisar(g, pontos, true);
+  }
+
+  // Linha da maioria: separa os primeiros "corte" lugares dos restantes e ultrapassa a fila de fora,
+  // onde fica o rótulo.
+  function calcularContorno(g, corte) {
+    const ultima = g.raiosLinhas.length - 1;
+    if (ultima < 0 || corte < 1 || corte >= g.lugares.length) return [];
+    return alisar(g, calcularLado(g, corte, 0, ultima, { interior: 0, exterior: EXTENSAO_LINHA }).pontos, false);
   }
 
   NLK.calcularHemiciclo = calcular;
   NLK.calcularContornoHemiciclo = calcularContorno;
+  NLK.calcularRecintoHemiciclo = calcularRecinto;
 
   function lerCor(hex) {
     const partes = /^#([0-9a-f]{6})$/i.exec(hex);
@@ -196,7 +386,9 @@ window.NLK = window.NLK || {};
     contentor.appendChild(svg);
     contentor.appendChild(centro);
 
-    let dados = null; // { grupos: [{ id, cor, rotulo, lugares }], total, maioria, rotuloTotal }
+    // { grupos: [{ id, cor, rotulo, lugares }], total, maioria, governo: [ids], modoGoverno, rotuloTotal }
+    // modoGoverno: 'linha' (contorno escuro à volta do governo) ou 'destaque' (sombreado cinzento por baixo).
+    let dados = null;
     let larguraDesenhada = 0;
     let destaque = null;
     let circulos = {};
@@ -204,6 +396,38 @@ window.NLK = window.NLK || {};
 
     function grupoPorId(id) {
       return dados.grupos.find((g) => g.id === id) || null;
+    }
+
+    // Partidos do governo seguidos no hemiciclo formam um bloco, com um recinto só. Cada bloco
+    // vai da ordem "de" à ordem "ate" (exclusive) dos lugares.
+    function blocosDoGoverno() {
+      const blocos = [];
+      let inicio = 0;
+      let seguido = false;
+      dados.grupos.forEach((grupo) => {
+        const fim = inicio + grupo.lugares;
+        const doGoverno = dados.governo.indexOf(grupo.id) >= 0;
+        if (doGoverno && seguido) blocos[blocos.length - 1].ate = fim;
+        else if (doGoverno) blocos.push({ de: inicio, ate: fim });
+        seguido = doGoverno;
+        inicio = fim;
+      });
+      return blocos;
+    }
+
+    // Uma forma fechada à volta de cada bloco do governo, num grupo de classe "classeGrupo".
+    function recintosDoGoverno(g, classeGrupo, classeForma, espessura) {
+      return NLK.criarSvg(
+        'g',
+        { class: classeGrupo },
+        blocosDoGoverno().map((bloco) =>
+          NLK.criarSvg('polygon', {
+            class: classeForma,
+            points: pontosEmTexto(calcularRecinto(g, bloco.de, bloco.ate)),
+            'stroke-width': arredondar(espessura),
+          })
+        )
+      );
     }
 
     // O número usa a cor do partido. Cores muito claras levam um contorno para se lerem bem.
@@ -251,6 +475,8 @@ window.NLK = window.NLK || {};
       svg.style.height = g.altura + 'px';
       svg.textContent = '';
 
+      const destacarGoverno = dados.governo.length > 0 && dados.modoGoverno === 'destaque';
+
       const camadaLugares = NLK.criarSvg('g');
       const espessuraAlvo = arredondar(g.passo * 0.6);
       circulos = {};
@@ -276,18 +502,30 @@ window.NLK = window.NLK || {};
           camadaLugares.appendChild(circulo);
         }
       });
+
+      // Governo em destaque: sombreado cinzento por baixo dos lugares, rodeado por um contorno cinzento.
+      if (destacarGoverno) {
+        svg.appendChild(
+          recintosDoGoverno(g, 'hemiciclo-governo-sombra', 'hemiciclo-governo-sombra-forma', espessuraLinha(g) * 1.5)
+        );
+      }
       svg.appendChild(camadaLugares);
 
-      // Linha da maioria: separa a metade esquerda da direita, a contornar os lugares.
-      const contorno = calcularContorno(g, Math.floor(dados.total / 2));
+      // Governo em linha: uma linha fechada à volta dos lugares dos seus partidos.
+      if (dados.governo.length > 0 && !destacarGoverno) {
+        svg.appendChild(recintosDoGoverno(g, 'hemiciclo-governo', 'hemiciclo-governo-linha', espessuraLinha(g)));
+      }
+
+      // Sem governo definido: linha da maioria, que separa a metade esquerda da direita.
+      const contorno = dados.governo.length > 0 ? [] : calcularContorno(g, Math.floor(dados.total / 2));
       if (contorno.length > 0) {
         const fim = contorno[contorno.length - 1];
         svg.appendChild(
           NLK.criarSvg('g', { class: 'hemiciclo-maioria' }, [
             NLK.criarSvg('polyline', {
               class: 'hemiciclo-maioria-linha',
-              points: contorno.map((p) => arredondar(p.x) + ',' + arredondar(p.y)).join(' '),
-              'stroke-width': arredondar(limitar(g.passo * 0.07, 1, 2)),
+              points: pontosEmTexto(contorno),
+              'stroke-width': arredondar(espessuraLinha(g)),
             }),
             NLK.criarSvg(
               'text',
@@ -324,7 +562,7 @@ window.NLK = window.NLK || {};
       svg,
       // Substitui os dados e redesenha. Esquece qualquer destaque anterior.
       definir(novosDados) {
-        dados = novosDados;
+        dados = Object.assign({ governo: [], modoGoverno: 'linha' }, novosDados);
         destaque = null;
         const descricao = dados.grupos.map((g) => g.rotulo + ' ' + g.lugares).join(', ');
         svg.setAttribute(

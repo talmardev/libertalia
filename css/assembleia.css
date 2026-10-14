@@ -160,15 +160,62 @@
   opacity: 1;
 }
 
-.hemiciclo-maioria {
+/* Governo em destaque: sombreado cinzento por baixo dos lugares do governo, rodeado por um contorno cinzento. */
+.hemiciclo-governo-sombra {
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.hemiciclo-svg.com-destaque .hemiciclo-governo-sombra {
+  opacity: 0.4;
+}
+
+.hemiciclo-governo-sombra-forma {
+  fill: #e4e7ef;
+  stroke: #a9b0c4;
+  stroke-linejoin: round;
+}
+
+.hemiciclo-maioria,
+.hemiciclo-governo {
   pointer-events: none;
 }
 
-.hemiciclo-maioria-linha {
+.hemiciclo-maioria-linha,
+.hemiciclo-governo-linha {
   fill: none;
   stroke: #101b3d;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* Legenda do recinto do governo, por baixo do hemiciclo */
+
+.governo-legenda {
+  max-width: 1000px;
+  margin: 12px auto 0;
+  color: #3b4566;
+  line-height: 1.9;
+  text-align: center;
+}
+
+.governo-legenda strong {
+  color: #101b3d;
+}
+
+.governo-amostra {
+  display: inline-block;
+  width: 22px;
+  height: 12px;
+  margin-right: 8px;
+  border: 2px solid #101b3d;
+  border-radius: 6px;
+  vertical-align: -1px;
+}
+
+.governo-amostra-cinza {
+  border-color: #a9b0c4;
+  background: #e4e7ef;
 }
 
 .hemiciclo-maioria-texto {
@@ -350,11 +397,11 @@
   color: #101b3d;
 }
 
-.sem-item {
+.item-partido {
   display: inline-block;
 }
 
-.sem-item .bolinha {
+.item-partido .bolinha {
   width: 10px;
   height: 10px;
   margin-right: 6px;

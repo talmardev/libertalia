@@ -61,13 +61,42 @@ window.NLK = window.NLK || {};
     return null;
   }
 
+  const ROMANOS = [
+    [1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'],
+    [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I'],
+  ];
+
+  function numeroRomano(n) {
+    let resto = n;
+    let texto = '';
+    ROMANOS.forEach(([valor, letra]) => {
+      while (resto >= valor) {
+        texto += letra;
+        resto -= valor;
+      }
+    });
+    return texto;
+  }
+
   function criarLegislatura(rotuloBruto) {
     const rotulo = rotuloBruto.trim();
     const id = rotulo.toLowerCase();
     const numerica = /^\d+$/.test(rotulo);
-    const titulo = TITULOS_ESPECIAIS[id] || (numerica ? 'Legislatura de ' + rotulo : rotulo);
-    const referencia = numerica ? 'legislatura de ' + rotulo : titulo;
-    return { id, rotulo, titulo, referencia };
+    return { id, rotulo, numerica, titulo: TITULOS_ESPECIAIS[id] || rotulo };
+  }
+
+  // Colunas com ano são numeradas pela ordem (I, II, ...) e vão do ano da coluna ao ano da seguinte.
+  // A última não tem fim conhecido: fica "desde" o seu ano.
+  function nomearLegislaturas(legislaturas) {
+    let numero = 0;
+    legislaturas.forEach((legislatura, i) => {
+      if (!legislatura.numerica) return;
+      numero += 1;
+      const seguinte = legislaturas[i + 1];
+      const periodo =
+        seguinte && seguinte.numerica ? legislatura.rotulo + '-' + seguinte.rotulo : 'desde ' + legislatura.rotulo;
+      legislatura.titulo = numeroRomano(numero) + ' Legislatura (' + periodo + ')';
+    });
   }
 
   // Remove o BOM que alguns editores põem no início do CSV.
@@ -75,9 +104,13 @@ window.NLK = window.NLK || {};
     return texto.charCodeAt(0) === 0xfeff ? texto.slice(1) : texto;
   }
 
-  NLK.carregarAssembleia = function (csv, cores) {
+  NLK.carregarAssembleia = function (csv, cores, governos) {
     const linhas = lerCsv(semBom(csv));
     const legislaturas = linhas[0].slice(1).map(criarLegislatura);
+    nomearLegislaturas(legislaturas);
+    legislaturas.forEach((legislatura) => {
+      legislatura.governo = (governos && governos[legislatura.rotulo]) || null;
+    });
     const partidos = linhas.slice(1).map((campos, indice) => {
       const rotulo = campos[0].trim();
       const { nome, sigla } = separarNome(rotulo);
@@ -94,6 +127,13 @@ window.NLK = window.NLK || {};
     if (cores.length !== partidos.length) {
       console.warn('Assembleia: ' + partidos.length + ' partidos para ' + cores.length + ' cores.');
     }
+    legislaturas.forEach((legislatura) => {
+      (legislatura.governo || []).forEach((sigla) => {
+        if (!partidos.some((partido) => partido.sigla === sigla)) {
+          console.warn('Assembleia: sigla de governo "' + sigla + '" desconhecida em ' + legislatura.rotulo + '.');
+        }
+      });
+    });
     return { legislaturas, partidos };
   };
 
@@ -110,6 +150,19 @@ window.NLK = window.NLK || {};
     linha.variacao = lugares - antes;
     if (antes > 0) linha.percentagem = linha.variacao / antes;
     return linha;
+  }
+
+  // Partidos do governo com lugares, pela ordem dada nos dados, e o total de deputados. Null sem governo definido.
+  function resumirGoverno(legislatura, tabela) {
+    if (!legislatura.governo) return null;
+    const linhas = legislatura.governo
+      .map((sigla) => tabela.find((linha) => linha.partido.sigla === sigla))
+      .filter((linha) => linha !== undefined);
+    if (linhas.length === 0) return null;
+    return {
+      partidos: linhas.map((linha) => linha.partido),
+      lugares: linhas.reduce((soma, linha) => soma + linha.lugares, 0),
+    };
   }
 
   // Resume uma legislatura: hemiciclo (ordem do CSV), tabela (mais lugares primeiro) e partidos sem lugares.
@@ -130,11 +183,13 @@ window.NLK = window.NLK || {};
     const tabela = comLugares
       .slice()
       .sort((a, b) => b.lugares - a.lugares || a.partido.indice - b.partido.indice);
+    const legislatura = modelo.legislaturas[indice];
     return {
-      legislatura: modelo.legislaturas[indice],
+      legislatura,
       anterior: indice > 0 ? modelo.legislaturas[indice - 1] : null,
       total,
       maioria: total > 0 ? Math.floor(total / 2) + 1 : 0,
+      governo: resumirGoverno(legislatura, tabela),
       hemiciclo: comLugares,
       tabela,
       semLugares,

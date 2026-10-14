@@ -49,3 +49,33 @@ NLK.coresPartidos = [
   '#ff004c', // Coligação de Esquerda (1937-58)
   '#7a00f5', // Coligação da Direita (1937-62)
 ];
+
+// Governo de cada legislatura: siglas dos partidos que o formam, pelo ano (cabeçalho do CSV).
+// O hemiciclo rodeia os lugares destes partidos. Sem entrada: sem governo assinalado.
+// O numeral romano de cada legislatura vem no comentário.
+NLK.governosAssembleia = {
+  1941: ['PR'], // I
+  1946: ['PR'], // II
+  1950: ['PR', 'PM'], // III
+  1954: ['PR', 'PM'], // IV
+  1958: ['PR', 'PM'], // V
+  1962: ['PR', 'PM'], // VI
+  1970: ['PCL'], // VII
+  1978: ['PCL'], // VIII
+  1980: ['PL'], // IX
+  1985: ['PCL'], // X
+  1990: ['PL', 'MDN', 'PC', 'PIDE', 'PD'], // XI
+  1995: ['PL', 'PC', 'PIDE', 'PD'], // XII
+  2000: ['PL', 'PD'], // XIII
+  2005: ['PL', 'PD', 'PIDE'], // XIV
+  2010: ['PCL', 'PT', 'MS'], // XV
+  2015: ['PL', 'PD'], // XVI
+  2020: ['PCL', 'PT', 'MS'], // XVII
+  2025: ['PL', 'PD'], // XVIII
+};
+
+// Como mostrar o governo no hemiciclo: 'linha' (contorno escuro à volta dos lugares) ou 'destaque'
+// (sombreado cinzento com contorno cinzento por baixo). Sem entrada: 'linha'. Experiência: só 2025 usa 'destaque'.
+NLK.modosGovernoAssembleia = {
+  2025: 'destaque',
+};

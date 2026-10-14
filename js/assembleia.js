@@ -1,7 +1,7 @@
 'use strict';
 
 (function (NLK) {
-  const modelo = NLK.carregarAssembleia(NLK.csvAssembleia, NLK.coresPartidos);
+  const modelo = NLK.carregarAssembleia(NLK.csvAssembleia, NLK.coresPartidos, NLK.governosAssembleia);
   const ultimo = modelo.legislaturas.length - 1;
 
   const seletor = document.getElementById('seletor');
@@ -10,6 +10,7 @@
   const tabela = document.getElementById('tabela-partidos');
   const corpo = document.getElementById('corpo-tabela');
   const semRepresentacao = document.getElementById('sem-representacao');
+  const legendaGoverno = document.getElementById('legenda-governo');
   const hemiciclo = NLK.criarHemiciclo(document.getElementById('hemiciclo'));
 
   // hover: rato por cima. fixado: partido escolhido com um toque (ecrãs de toque).
@@ -111,20 +112,48 @@
     });
   }
 
+  // Acrescenta " A, B e C" ao elemento, com a bolinha da cor de cada partido.
+  function acrescentarPartidos(elemento, partidos) {
+    partidos.forEach((partido, i) => {
+      const separador = i === 0 ? ' ' : i === partidos.length - 1 ? ' e ' : ', ';
+      elemento.appendChild(document.createTextNode(separador));
+      elemento.appendChild(
+        NLK.criar('span', { class: 'item-partido' }, [bolinha(partido.cor), partido.rotulo])
+      );
+    });
+  }
+
   // Lista corrida: "Sem representação parlamentar: A, B e C."
   function construirSemRepresentacao(partidos) {
     semRepresentacao.textContent = '';
     semRepresentacao.hidden = partidos.length === 0;
     if (partidos.length === 0) return;
     semRepresentacao.appendChild(NLK.criar('strong', {}, ['Sem representação parlamentar:']));
-    partidos.forEach((partido, i) => {
-      const separador = i === 0 ? ' ' : i === partidos.length - 1 ? ' e ' : ', ';
-      semRepresentacao.appendChild(document.createTextNode(separador));
-      semRepresentacao.appendChild(
-        NLK.criar('span', { class: 'sem-item' }, [bolinha(partido.cor), partido.rotulo])
-      );
-    });
+    acrescentarPartidos(semRepresentacao, partidos);
     semRepresentacao.appendChild(document.createTextNode('.'));
+  }
+
+  // Legenda do governo: "Governo: A e B, com N deputados." Escondida sem governo definido. Leva uma
+  // amostra da marca usada no hemiciclo: contorno escuro (linha) ou sombreado cinzento (destaque).
+  function construirGoverno(governo, modo) {
+    legendaGoverno.textContent = '';
+    legendaGoverno.hidden = governo === null;
+    if (governo === null) return;
+    legendaGoverno.appendChild(
+      NLK.criar('span', {
+        class: modo === 'destaque' ? 'governo-amostra governo-amostra-cinza' : 'governo-amostra',
+        'aria-hidden': 'true',
+      })
+    );
+    legendaGoverno.appendChild(NLK.criar('strong', {}, ['Governo:']));
+    acrescentarPartidos(legendaGoverno, governo.partidos);
+    legendaGoverno.appendChild(document.createTextNode(', com '));
+    legendaGoverno.appendChild(
+      NLK.criar('strong', {}, [
+        NLK.formatarInteiro(governo.lugares) + ESPACO_FIXO + (governo.lugares === 1 ? 'deputado' : 'deputados'),
+      ])
+    );
+    legendaGoverno.appendChild(document.createTextNode('.'));
   }
 
   // Destaque partilhado entre hemiciclo e tabela
@@ -196,6 +225,7 @@
     estado.fixado = null;
     const resumo = NLK.resumirLegislatura(modelo, indice);
     const palavra = resumo.total === 1 ? 'deputado' : 'deputados';
+    const modoGoverno = (NLK.modosGovernoAssembleia || {})[resumo.legislatura.rotulo] || 'linha';
 
     entradas[indice].checked = true;
     centrarChip(entradas[indice]);
@@ -210,11 +240,14 @@
       })),
       total: resumo.total,
       maioria: resumo.maioria,
+      governo: resumo.governo ? resumo.governo.partidos.map((partido) => partido.id) : [],
+      modoGoverno,
       rotuloTotal: palavra,
     });
+    construirGoverno(resumo.governo, modoGoverno);
 
     legenda.textContent = resumo.anterior
-      ? 'Variação face à ' + resumo.anterior.referencia + '.'
+      ? 'Variação face à ' + resumo.anterior.titulo + '.'
       : 'Primeira legislatura, sem termo de comparação.';
     tabela.classList.toggle('sem-variacao', resumo.anterior === null);
     construirTabela(resumo.tabela);
