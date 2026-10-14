@@ -1,13 +1,18 @@
-/* Página inicial. */
+/* Página inicial: entrada com as bandeiras e o lema, e a mensagem de Sua Majestade.
+   Em ecrãs largos e deitados as bandeiras ficam à esquerda e o lema, uma declaração por linha,
+   à direita. Em ecrãs estreitos ou em pé o lema fica em cima e as bandeiras por baixo. */
+
+/* Entrada */
 
 .inicio {
   position: relative;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  min-height: 420px;
+  min-height: max(420px, calc(100vh - 79px));
+  min-height: max(420px, calc(100svh - 79px));
+  padding: 64px 4vw 88px;
   overflow: hidden;
-  padding: 64px 24px;
-  text-align: center;
 }
 
 .inicio-bandeiras {
@@ -16,52 +21,370 @@
   left: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.4;
   pointer-events: none;
 }
 
-.inicio-conteudo {
+.inicio-lema {
   position: relative;
   z-index: 1;
-  max-width: 1000px;
-}
-
-.inicio-titulo {
   margin: 0;
   font-family: "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style", Georgia, serif;
-  font-size: clamp(2.75rem, 9vw, 6.5rem);
+  font-size: 2.5rem;
+  font-size: min(10.5vw, 7vh);
+  font-size: min(10.5vw, 7svh);
   font-weight: 600;
-  line-height: 1.04;
+  line-height: 1.12;
   letter-spacing: -0.01em;
   color: #00228e;
-  text-wrap: balance;
+  text-align: center;
 }
 
-.inicio-ornamento {
+/* Cada declaração sobe de baixo para dentro da sua linha, como a bandeira no mastro. */
+.inicio-frase {
+  display: block;
+  margin-bottom: -0.14em;
+  padding-bottom: 0.14em;
+  overflow: hidden;
+}
+
+.inicio-frase-texto {
+  display: inline-block;
+  transform: translateY(125%);
+  transition: transform 1.1s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+.inicio-frase.visivel .inicio-frase-texto {
+  transform: none;
+}
+
+/* Lugar onde as bandeiras ficam (medido por bandeiras.js). */
+.inicio-palco {
+  flex: 1 1 auto;
+  min-height: 160px;
+  margin-top: 16px;
+}
+
+/* Etiqueta para continuar, no fim da entrada. */
+.inicio-descer {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px 8px;
+  border: 1px solid #e8be1a;
+  border-radius: 999px;
+  background: rgba(247, 245, 238, 0.92);
+  color: #00228e;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 12px);
+  transition: opacity 0.8s ease, transform 0.8s ease, visibility 0s linear 0.8s;
+}
+
+.inicio.pronto .inicio-descer {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition-delay: 0s;
+}
+
+.inicio-descer:hover {
+  background: #ffffff;
+}
+
+.inicio-descer-seta {
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  animation: balancar-seta 1.8s ease-in-out infinite;
+}
+
+@keyframes balancar-seta {
+  0%,
+  100% {
+    transform: translateY(0) rotate(45deg);
+  }
+  50% {
+    transform: translateY(5px) rotate(45deg);
+  }
+}
+
+/* Ecrãs largos e deitados: bandeiras à esquerda, uma declaração por linha à direita. */
+
+@media (min-width: 721px) and (orientation: landscape) {
+  .inicio {
+    display: grid;
+    grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+    grid-template-areas: "palco lema";
+    align-items: center;
+  }
+
+  .inicio-palco {
+    grid-area: palco;
+    align-self: stretch;
+    min-height: 0;
+    margin-top: 0;
+  }
+
+  /* O bloco do lema fica a meio da coluna, com as linhas alinhadas à esquerda. */
+  .inicio-lema {
+    grid-area: lema;
+    justify-self: center;
+    font-size: 3rem;
+    font-size: min(4.6vw, 9vh);
+    font-size: min(4.6vw, 9svh, 5.5rem);
+    text-align: left;
+  }
+}
+
+/* No computador (a partir de 1000px) o lema é um bocadinho maior e fica mais para a direita. */
+
+@media (min-width: 1000px) and (orientation: landscape) {
+  .inicio-lema {
+    left: 4vw;
+    font-size: 3.25rem;
+    font-size: min(5vw, 10vh);
+    font-size: min(5vw, 10svh, 6rem);
+  }
+}
+
+/* Mensagem de Sua Majestade */
+
+.ornamento {
   position: relative;
-  width: min(340px, 70%);
+  width: min(220px, 60%);
   height: 1px;
-  margin: 40px auto;
-  background: linear-gradient(90deg, transparent, #c9a227, transparent);
+  margin: 28px 0;
+  background: linear-gradient(90deg, #c9a227, rgba(201, 162, 39, 0));
 }
 
-.inicio-ornamento::after {
+.ornamento::after {
   content: "";
   position: absolute;
   top: -4px;
-  left: calc(50% - 4px);
+  left: -4px;
   width: 8px;
   height: 8px;
   background: #c9a227;
   transform: rotate(45deg);
 }
 
-.inicio-lema {
+.mensagem {
+  padding: clamp(56px, 9vw, 120px) 24px;
+  border-top: 3px solid #e8be1a;
+  background: #ffffff;
+  scroll-margin-top: 79px;
+}
+
+.mensagem-conteudo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "cabecalho"
+    "retrato"
+    "texto";
+  gap: 28px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.mensagem-cabecalho {
+  grid-area: cabecalho;
+  text-align: center;
+}
+
+.mensagem-titulo {
   margin: 0;
   font-family: "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style", Georgia, serif;
-  font-size: clamp(1.25rem, 3.4vw, 2.25rem);
-  font-style: italic;
-  letter-spacing: 0.04em;
-  color: #3b4566;
+  font-size: clamp(2rem, 4.4vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: #00228e;
   text-wrap: balance;
+}
+
+.mensagem-cabecalho .ornamento {
+  margin: 24px auto 0;
+  background: linear-gradient(90deg, rgba(201, 162, 39, 0), #c9a227, rgba(201, 162, 39, 0));
+}
+
+.mensagem-cabecalho .ornamento::after {
+  left: calc(50% - 4px);
+}
+
+.mensagem-texto {
+  grid-area: texto;
+  max-width: 36em;
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style", Georgia, serif;
+  font-size: clamp(1.125rem, 1.7vw, 1.3rem);
+  line-height: 1.75;
+  color: #101b3d;
+}
+
+.mensagem-texto p {
+  margin: 0 0 1.1em;
+  text-wrap: pretty;
+}
+
+.mensagem-texto p:last-child {
+  margin-bottom: 0;
+}
+
+/* A saudação e o fecho da mensagem destacam-se a azul e em itálico. */
+.mensagem-texto .mensagem-saudacao {
+  font-style: italic;
+  color: #00228e;
+}
+
+.mensagem-texto .mensagem-fecho {
+  margin-top: 1.6em;
+  font-size: 1.2em;
+  font-style: italic;
+  font-weight: 600;
+  color: #00228e;
+}
+
+/* Retrato com moldura e uma segunda moldura dourada, ligeiramente deslocada. */
+.mensagem-retrato {
+  grid-area: retrato;
+  width: min(100%, 340px);
+  margin: 0;
+  justify-self: center;
+}
+
+.mensagem-quadro {
+  position: relative;
+}
+
+.mensagem-quadro::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  right: -14px;
+  bottom: -14px;
+  left: 16px;
+  border: 2px solid #e8be1a;
+}
+
+.mensagem-moldura {
+  position: relative;
+  padding: 10px;
+  border: 1px solid #ddd6bf;
+  background: #ffffff;
+  box-shadow: 0 18px 40px rgba(16, 27, 61, 0.22);
+}
+
+.mensagem-moldura img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mensagem-legenda {
+  position: relative;
+  margin-top: 28px;
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style", Georgia, serif;
+  font-size: 1.0625rem;
+  font-style: italic;
+  line-height: 1.3;
+  text-align: center;
+  color: #00228e;
+}
+
+/* Entrada suave ao chegar ao ecrã (classe posta por inicio.js). */
+.revelar {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.revelar.visivel {
+  opacity: 1;
+  transform: none;
+}
+
+.mensagem-texto.revelar {
+  transition-delay: 0.1s;
+}
+
+.mensagem-retrato.revelar {
+  transition-delay: 0.2s;
+}
+
+@media (min-width: 821px) {
+  .mensagem-conteudo {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 400px);
+    grid-template-areas:
+      "cabecalho retrato"
+      "texto retrato";
+    column-gap: clamp(40px, 7vw, 104px);
+    row-gap: 0;
+  }
+
+  /* O título acaba onde o texto começa, e o conjunto fica a meio do retrato. */
+  .mensagem-cabecalho {
+    align-self: end;
+    text-align: left;
+  }
+
+  .mensagem-cabecalho .ornamento {
+    margin: 28px 0;
+    background: linear-gradient(90deg, #c9a227, rgba(201, 162, 39, 0));
+  }
+
+  .mensagem-cabecalho .ornamento::after {
+    left: -4px;
+  }
+
+  .mensagem-texto {
+    align-self: start;
+  }
+
+  /* O retrato fica fixo ao lado do texto enquanto este se lê, e encolhe em ecrãs baixos
+     para caber inteiro (com a legenda) por baixo da barra. */
+  .mensagem {
+    padding-top: 56px;
+    padding-bottom: 72px;
+  }
+
+  .mensagem-retrato {
+    position: sticky;
+    top: 104px;
+    align-self: start;
+    width: min(100%, 400px);
+    width: max(280px, min(100%, 400px, calc((100svh - 200px) / 1.5)));
+  }
+}
+
+@media (max-width: 640px) {
+  .inicio {
+    min-height: 420px;
+    min-height: max(420px, calc(100vh - 67px));
+    min-height: max(420px, calc(100svh - 67px));
+    padding-top: 76px;
+  }
+
+  .mensagem {
+    scroll-margin-top: 67px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inicio-descer-seta {
+    animation: none;
+  }
 }
