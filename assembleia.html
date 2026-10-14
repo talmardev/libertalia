@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#00228e">
+  <meta name="description" content="Composição da Assembleia do Reino de New Libertalia Kingdom, legislatura a legislatura.">
+  <title>Assembleia do Reino · New Libertalia Kingdom</title>
+  <link rel="icon" type="image/png" href="media/esferaarmilar.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/assembleia.css">
+</head>
+<body data-pagina="assembleia">
+  <header class="barra" id="barra"></header>
+
+  <main class="pagina" id="conteudo">
+    <div class="pagina-cabecalho">
+      <h1 class="pagina-titulo">Assembleia do Reino</h1>
+      <p class="pagina-subtitulo">Composição parlamentar por legislatura.</p>
+    </div>
+
+    <noscript>
+      <p class="aviso">Esta página precisa de JavaScript para mostrar o hemiciclo e a tabela.</p>
+    </noscript>
+
+    <fieldset class="seletor">
+      <legend class="seletor-titulo">Legislatura</legend>
+      <div class="seletor-lista" id="seletor"></div>
+    </fieldset>
+
+    <section class="cartao" aria-labelledby="titulo-legislatura">
+      <div class="cartao-cabecalho">
+        <h2 class="cartao-titulo" id="titulo-legislatura"></h2>
+      </div>
+      <div class="hemiciclo" id="hemiciclo"></div>
+    </section>
+
+    <section class="cartao" aria-labelledby="titulo-tabela">
+      <div class="cartao-cabecalho">
+        <h2 class="cartao-titulo" id="titulo-tabela">Representação parlamentar</h2>
+        <p class="cartao-meta" id="legenda-variacao"></p>
+      </div>
+      <table class="tabela-partidos" id="tabela-partidos" role="table">
+        <thead>
+          <tr role="row">
+            <th scope="col" role="columnheader" class="col-partido">Partido</th>
+            <th scope="col" role="columnheader" class="col-lugares">Deputados</th>
+            <th scope="col" role="columnheader" class="col-var">Variação</th>
+            <th scope="col" role="columnheader" class="col-pct">Variação (%)</th>
+          </tr>
+        </thead>
+        <tbody id="corpo-tabela" role="rowgroup"></tbody>
+      </table>
+      <p class="sem-representacao" id="sem-representacao" hidden></p>
+    </section>
+  </main>
+
+  <script src="js/util.js" defer></script>
+  <script src="js/barra.js" defer></script>
+  <script src="js/dados-assembleia.js" defer></script>
+  <script src="js/modelo-assembleia.js" defer></script>
+  <script src="js/hemiciclo.js" defer></script>
+  <script src="js/assembleia.js" defer></script>
+</body>
+</html>

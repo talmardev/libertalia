@@ -1,0 +1,441 @@
+/* Página da Assembleia do Reino. */
+
+.pagina {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px 72px;
+}
+
+.pagina-titulo {
+  margin: 0;
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style", Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: #00228e;
+}
+
+.pagina-subtitulo {
+  margin: 8px 0 0;
+  color: #5a6482;
+}
+
+.aviso {
+  margin: 24px 0 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #fdecea;
+  color: #8c1d18;
+}
+
+/* Seletor de legislatura */
+
+.seletor {
+  min-width: 0;
+  margin: 32px 0 24px;
+  padding: 0;
+  border: 0;
+}
+
+.seletor-titulo {
+  margin-bottom: 10px;
+  padding: 0;
+  color: #5a6482;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.seletor-lista {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  position: relative;
+  display: block;
+}
+
+.chip input {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chip span {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid #c9d0e6;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #00228e;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.chip:hover span {
+  border-color: #00228e;
+}
+
+.chip input:checked + span {
+  border-color: #00228e;
+  background: #00228e;
+  color: #ffe14f;
+}
+
+.chip input:focus-visible + span {
+  outline: 3px solid #00228e;
+  outline-offset: 2px;
+}
+
+/* Cartões */
+
+.cartao {
+  margin-bottom: 24px;
+  padding: 24px;
+  border: 1px solid #e3dfd1;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(16, 27, 61, 0.04), 0 8px 24px rgba(16, 27, 61, 0.05);
+}
+
+.cartao-cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 8px;
+}
+
+.cartao-titulo {
+  margin: 0;
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style", Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #00228e;
+}
+
+.cartao-meta {
+  margin: 0;
+  color: #5a6482;
+  font-size: 0.9375rem;
+}
+
+/* Hemiciclo */
+
+.hemiciclo {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.hemiciclo-svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  touch-action: manipulation;
+}
+
+.lugar {
+  cursor: pointer;
+  transition: opacity 0.18s ease;
+}
+
+.hemiciclo-svg.com-destaque .lugar {
+  opacity: 0.14;
+}
+
+.hemiciclo-svg.com-destaque .lugar.destaque {
+  opacity: 1;
+}
+
+.hemiciclo-maioria {
+  pointer-events: none;
+}
+
+.hemiciclo-maioria-linha {
+  fill: none;
+  stroke: #101b3d;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hemiciclo-maioria-texto {
+  fill: #101b3d;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.hemiciclo-centro {
+  position: absolute;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.hemiciclo-numero {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: #101b3d;
+  transition: color 0.15s ease;
+}
+
+.hemiciclo-nome {
+  margin-top: 0.3em;
+  color: #3b4566;
+  font-weight: 500;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* Tabela */
+
+.tabela-partidos {
+  width: 100%;
+  margin-top: 8px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabela-partidos th {
+  padding: 10px 12px;
+  border-bottom: 2px solid #dcd7c6;
+  color: #5a6482;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: right;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tabela-partidos td {
+  padding: 12px;
+  border-bottom: 1px solid #ece8db;
+  text-align: right;
+  vertical-align: middle;
+}
+
+.tabela-partidos th.col-partido,
+.tabela-partidos td.col-partido {
+  text-align: left;
+}
+
+.tabela-partidos tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.tabela-partidos tbody tr.destaque {
+  background: #eef1fb;
+}
+
+.tabela-partidos tbody tr:focus-visible {
+  outline-offset: -3px;
+}
+
+.tabela-partidos.sem-variacao .col-var,
+.tabela-partidos.sem-variacao .col-pct {
+  display: none;
+}
+
+.partido-celula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.bolinha {
+  display: inline-block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(16, 27, 61, 0.2);
+}
+
+.sigla {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #e9edfa;
+  color: #00228e;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.col-lugares {
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.unidade {
+  display: none;
+}
+
+.var {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.var-sobe {
+  color: #17803d;
+}
+
+.var-desce {
+  color: #b3261e;
+}
+
+.var-igual,
+.var-nenhuma {
+  color: #5a6482;
+}
+
+.var-sobe::before,
+.var-desce::before {
+  content: "";
+  border-right: 5px solid transparent;
+  border-left: 5px solid transparent;
+}
+
+.var-sobe::before {
+  border-bottom: 7px solid currentColor;
+}
+
+.var-desce::before {
+  border-top: 7px solid currentColor;
+}
+
+.novo {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e4f4ea;
+  color: #17803d;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Lista corrida dos partidos sem lugares */
+
+.sem-representacao {
+  margin: 20px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid #ece8db;
+  color: #3b4566;
+  line-height: 1.9;
+}
+
+.sem-representacao strong {
+  color: #101b3d;
+}
+
+.sem-item {
+  display: inline-block;
+}
+
+.sem-item .bolinha {
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+}
+
+/* Ecrãs estreitos */
+
+@media (max-width: 640px) {
+  .pagina {
+    padding: 24px 12px 56px;
+  }
+
+  .seletor {
+    margin: 24px 0 16px;
+  }
+
+  .seletor-lista {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: #c9d0e6 transparent;
+  }
+
+  .chip {
+    flex: 0 0 auto;
+  }
+
+  .cartao {
+    margin-bottom: 16px;
+    padding: 16px 12px;
+    border-radius: 12px;
+  }
+
+  .cartao-titulo {
+    font-size: 1.25rem;
+  }
+
+  .tabela-partidos,
+  .tabela-partidos tbody {
+    display: block;
+  }
+
+  .tabela-partidos thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .tabela-partidos tbody tr {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 6px 14px;
+    padding: 12px 8px;
+    border-bottom: 1px solid #ece8db;
+  }
+
+  .tabela-partidos td {
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .tabela-partidos td.col-partido {
+    grid-column: 1 / -1;
+  }
+
+  .tabela-partidos td.col-lugares {
+    text-align: left;
+  }
+
+  .tabela-partidos td.col-lugares .unidade {
+    display: inline;
+    color: #5a6482;
+    font-size: 0.8125rem;
+    font-weight: 400;
+  }
+
+  .tabela-partidos.sem-variacao td.col-lugares {
+    grid-column: 1 / -1;
+  }
+}

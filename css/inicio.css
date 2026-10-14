@@ -1,0 +1,53 @@
+/* Página inicial. */
+
+.inicio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 24px;
+  text-align: center;
+}
+
+.inicio-conteudo {
+  max-width: 1000px;
+}
+
+.inicio-titulo {
+  margin: 0;
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style", Georgia, serif;
+  font-size: clamp(2.75rem, 9vw, 6.5rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  color: #00228e;
+  text-wrap: balance;
+}
+
+.inicio-ornamento {
+  position: relative;
+  width: min(340px, 70%);
+  height: 1px;
+  margin: 40px auto;
+  background: linear-gradient(90deg, transparent, #c9a227, transparent);
+}
+
+.inicio-ornamento::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  background: #c9a227;
+  transform: rotate(45deg);
+}
+
+.inicio-lema {
+  margin: 0;
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style", Georgia, serif;
+  font-size: clamp(1.25rem, 3.4vw, 2.25rem);
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: #3b4566;
+  text-wrap: balance;
+}
