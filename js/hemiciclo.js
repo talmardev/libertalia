@@ -386,9 +386,7 @@ window.NLK = window.NLK || {};
     contentor.appendChild(svg);
     contentor.appendChild(centro);
 
-    // { grupos: [{ id, cor, rotulo, lugares }], total, maioria, governo: [ids], modoGoverno, rotuloTotal }
-    // modoGoverno: 'linha' (contorno escuro à volta do governo) ou 'destaque' (sombreado cinzento por baixo).
-    let dados = null;
+    let dados = null; // { grupos: [{ id, cor, rotulo, lugares }], total, maioria, governo: [ids], rotuloTotal }
     let larguraDesenhada = 0;
     let destaque = null;
     let circulos = {};
@@ -415,16 +413,16 @@ window.NLK = window.NLK || {};
       return blocos;
     }
 
-    // Uma forma fechada à volta de cada bloco do governo, num grupo de classe "classeGrupo".
-    function recintosDoGoverno(g, classeGrupo, classeForma, espessura) {
+    // Uma linha fechada à volta de cada bloco do governo.
+    function recintosDoGoverno(g) {
       return NLK.criarSvg(
         'g',
-        { class: classeGrupo },
+        { class: 'hemiciclo-governo' },
         blocosDoGoverno().map((bloco) =>
           NLK.criarSvg('polygon', {
-            class: classeForma,
+            class: 'hemiciclo-governo-linha',
             points: pontosEmTexto(calcularRecinto(g, bloco.de, bloco.ate)),
-            'stroke-width': arredondar(espessura),
+            'stroke-width': arredondar(espessuraLinha(g)),
           })
         )
       );
@@ -475,8 +473,6 @@ window.NLK = window.NLK || {};
       svg.style.height = g.altura + 'px';
       svg.textContent = '';
 
-      const destacarGoverno = dados.governo.length > 0 && dados.modoGoverno === 'destaque';
-
       const camadaLugares = NLK.criarSvg('g');
       const espessuraAlvo = arredondar(g.passo * 0.6);
       circulos = {};
@@ -502,19 +498,10 @@ window.NLK = window.NLK || {};
           camadaLugares.appendChild(circulo);
         }
       });
-
-      // Governo em destaque: sombreado cinzento por baixo dos lugares, rodeado por um contorno cinzento.
-      if (destacarGoverno) {
-        svg.appendChild(
-          recintosDoGoverno(g, 'hemiciclo-governo-sombra', 'hemiciclo-governo-sombra-forma', espessuraLinha(g) * 1.5)
-        );
-      }
       svg.appendChild(camadaLugares);
 
-      // Governo em linha: uma linha fechada à volta dos lugares dos seus partidos.
-      if (dados.governo.length > 0 && !destacarGoverno) {
-        svg.appendChild(recintosDoGoverno(g, 'hemiciclo-governo', 'hemiciclo-governo-linha', espessuraLinha(g)));
-      }
+      // Governo: uma linha fechada à volta dos lugares dos seus partidos.
+      if (dados.governo.length > 0) svg.appendChild(recintosDoGoverno(g));
 
       // Sem governo definido: linha da maioria, que separa a metade esquerda da direita.
       const contorno = dados.governo.length > 0 ? [] : calcularContorno(g, Math.floor(dados.total / 2));
@@ -562,7 +549,7 @@ window.NLK = window.NLK || {};
       svg,
       // Substitui os dados e redesenha. Esquece qualquer destaque anterior.
       definir(novosDados) {
-        dados = Object.assign({ governo: [], modoGoverno: 'linha' }, novosDados);
+        dados = Object.assign({ governo: [] }, novosDados);
         destaque = null;
         const descricao = dados.grupos.map((g) => g.rotulo + ' ' + g.lugares).join(', ');
         svg.setAttribute(

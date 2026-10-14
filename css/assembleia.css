@@ -160,22 +160,6 @@
   opacity: 1;
 }
 
-/* Governo em destaque: sombreado cinzento por baixo dos lugares do governo, rodeado por um contorno cinzento. */
-.hemiciclo-governo-sombra {
-  pointer-events: none;
-  transition: opacity 0.18s ease;
-}
-
-.hemiciclo-svg.com-destaque .hemiciclo-governo-sombra {
-  opacity: 0.4;
-}
-
-.hemiciclo-governo-sombra-forma {
-  fill: #e4e7ef;
-  stroke: #a9b0c4;
-  stroke-linejoin: round;
-}
-
 .hemiciclo-maioria,
 .hemiciclo-governo {
   pointer-events: none;
@@ -211,11 +195,6 @@
   border: 2px solid #101b3d;
   border-radius: 6px;
   vertical-align: -1px;
-}
-
-.governo-amostra-cinza {
-  border-color: #a9b0c4;
-  background: #e4e7ef;
 }
 
 .hemiciclo-maioria-texto {

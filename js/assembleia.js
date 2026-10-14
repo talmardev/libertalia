@@ -134,17 +134,12 @@
   }
 
   // Legenda do governo: "Governo: A e B, com N deputados." Escondida sem governo definido. Leva uma
-  // amostra da marca usada no hemiciclo: contorno escuro (linha) ou sombreado cinzento (destaque).
-  function construirGoverno(governo, modo) {
+  // amostra do contorno usado no hemiciclo.
+  function construirGoverno(governo) {
     legendaGoverno.textContent = '';
     legendaGoverno.hidden = governo === null;
     if (governo === null) return;
-    legendaGoverno.appendChild(
-      NLK.criar('span', {
-        class: modo === 'destaque' ? 'governo-amostra governo-amostra-cinza' : 'governo-amostra',
-        'aria-hidden': 'true',
-      })
-    );
+    legendaGoverno.appendChild(NLK.criar('span', { class: 'governo-amostra', 'aria-hidden': 'true' }));
     legendaGoverno.appendChild(NLK.criar('strong', {}, ['Governo:']));
     acrescentarPartidos(legendaGoverno, governo.partidos);
     legendaGoverno.appendChild(document.createTextNode(', com '));
@@ -225,7 +220,6 @@
     estado.fixado = null;
     const resumo = NLK.resumirLegislatura(modelo, indice);
     const palavra = resumo.total === 1 ? 'deputado' : 'deputados';
-    const modoGoverno = (NLK.modosGovernoAssembleia || {})[resumo.legislatura.rotulo] || 'linha';
 
     entradas[indice].checked = true;
     centrarChip(entradas[indice]);
@@ -241,10 +235,9 @@
       total: resumo.total,
       maioria: resumo.maioria,
       governo: resumo.governo ? resumo.governo.partidos.map((partido) => partido.id) : [],
-      modoGoverno,
       rotuloTotal: palavra,
     });
-    construirGoverno(resumo.governo, modoGoverno);
+    construirGoverno(resumo.governo);
 
     legenda.textContent = resumo.anterior
       ? 'Variação face à ' + resumo.anterior.titulo + '.'

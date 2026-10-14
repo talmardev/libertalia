@@ -73,9 +73,3 @@ NLK.governosAssembleia = {
   2020: ['PCL', 'PT', 'MS'], // XVII
   2025: ['PL', 'PD'], // XVIII
 };
-
-// Como mostrar o governo no hemiciclo: 'linha' (contorno escuro à volta dos lugares) ou 'destaque'
-// (sombreado cinzento com contorno cinzento por baixo). Sem entrada: 'linha'. Experiência: só 2025 usa 'destaque'.
-NLK.modosGovernoAssembleia = {
-  2025: 'destaque',
-};
