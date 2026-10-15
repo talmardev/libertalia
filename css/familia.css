@@ -1,4 +1,5 @@
-/* Página da Família Real: quadro da árvore, ficha de cada pessoa, ecrãs estreitos e impressão. */
+/* Página da Família Real: quadro da árvore, ficha de cada pessoa, linha de sucessão, ecrãs estreitos
+   e impressão. */
 
 /* A árvore é larga, por isso esta página usa uma coluna maior do que as outras. */
 .pagina-familia {
@@ -46,8 +47,7 @@
   width: 320px;
   max-width: calc(100% - 16px);
   padding: 16px 18px 14px;
-  border: 1px solid #e3dfd1;
-  border-top: 4px solid #e8be1a;
+  border: 1px solid #d9d4c2;
   border-radius: 12px;
   background: #ffffff;
   box-shadow: 0 2px 4px rgba(16, 27, 61, 0.08), 0 16px 40px rgba(16, 27, 61, 0.24);
@@ -171,6 +171,183 @@
   display: flex;
 }
 
+/* Linha de sucessão: o Rei por cima e, por baixo, os grupos da lista (três colunas em ecrãs largos). */
+
+.sucessao-cartao {
+  margin: 24px 0 0;
+}
+
+.sucessao-cartao .cartao-cabecalho {
+  margin-bottom: 16px;
+}
+
+.sucessao-rei {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 20px;
+  padding: 16px 20px;
+  border: 1px solid #dbe3f7;
+  border-radius: 12px;
+  background: #eef2fc;
+}
+
+.sucessao-coroa {
+  flex: none;
+  width: 52px;
+}
+
+.sucessao-coroa svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sucessao-rei-nome {
+  display: flex;
+  flex-direction: column;
+}
+
+.sucessao-rotulo {
+  color: #7a5b00;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sucessao-rei-titulo {
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style", Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #00228e;
+}
+
+.sucessao-grupos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 28px 40px;
+  margin-top: 28px;
+}
+
+.sucessao-grupo-titulo {
+  margin: 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #dfe5f6;
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style", Georgia, serif;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #00228e;
+}
+
+.sucessao-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sucessao-linha {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 3.5rem 2.5rem;
+  grid-template-areas: "posicao nome ano ce";
+  align-items: center;
+  gap: 4px 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid #ece8db;
+}
+
+.sucessao-linha:last-child {
+  border-bottom: 0;
+}
+
+.sucessao-posicao {
+  grid-area: posicao;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #e6ecfa;
+  color: #00228e;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* O herdeiro leva o bronze da coroa e do contorno do cartão na árvore. */
+.sucessao-herdeiro .sucessao-posicao {
+  background: #f6e7c6;
+  box-shadow: inset 0 0 0 2px #c28a2e;
+  color: #6b4a0d;
+}
+
+.sucessao-nome {
+  grid-area: nome;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.sucessao-ano {
+  grid-area: ano;
+  color: #5a6482;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.sucessao-ce {
+  grid-area: ce;
+  justify-self: end;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #00228e;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+}
+
+.sucessao-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 24px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid #ece8db;
+  color: #5a6482;
+  font-size: 0.875rem;
+}
+
+.sucessao-legenda-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Ecrãs muito estreitos: o ano passa para baixo do nome. */
+@media (max-width: 480px) {
+  .sucessao-linha {
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "posicao nome ce"
+      "posicao ano ce";
+  }
+
+  .sucessao-linha .sucessao-ano {
+    text-align: left;
+  }
+
+  .sucessao-rei-titulo {
+    font-size: 1.375rem;
+  }
+}
+
 /* Em ecrãs largos a árvore cabe inteira no ecrã (para tirar uma captura): a altura não passa do que
    sobra por baixo da barra e do título, e o desenho fica centrado no cartão. */
 
@@ -226,7 +403,7 @@
   }
 }
 
-/* Impressão: só a árvore, deitada, sem a barra nem o rodapé. */
+/* Impressão: só a árvore, deitada, sem a barra, a linha de sucessão nem o rodapé. */
 
 @media print {
   @page {
@@ -239,6 +416,7 @@
   .menu-lateral,
   .rodape,
   .pagina-cabecalho,
+  .sucessao-cartao,
   .ficha {
     display: none !important;
   }

@@ -1,7 +1,7 @@
 'use strict';
 
-// Modelo da Família Real: liga as pessoas às uniões, dá a cada uma o título mais alto que tem
-// e prepara os textos do cartão e da ficha.
+// Modelo da Família Real: liga as pessoas às uniões, dá a cada uma o título mais alto que tem,
+// agrupa a lista de sucessão e prepara os textos do cartão e da ficha.
 (function (NLK) {
   // Títulos de cortesia, do mais alto para o mais baixo. Só o do monarca leva o nome.
   const TITULOS = {
@@ -55,10 +55,19 @@
       obter(reinado.pessoa).reinado = { nome: reinado.nome, inicio: reinado.inicio, fim: reinado.fim };
     });
 
+    // Lista de sucessão por baixo da árvore: o Rei (sem posição) e as restantes pessoas por grupos.
+    const sucessao = { rei: null, grupos: dados.gruposDaLista.map((titulo) => ({ titulo, pessoas: [] })) };
     dados.lista.forEach((entrada) => {
       const pessoa = obter(entrada.pessoa);
       pessoa.posicao = entrada.posicao;
       pessoa.ce = entrada.ce;
+      if (entrada.posicao === null) {
+        sucessao.rei = pessoa;
+      } else {
+        const grupo = sucessao.grupos[entrada.grupo];
+        if (!grupo) throw new Error('Família Real: grupo desconhecido na lista, "' + entrada.pessoa + '"');
+        grupo.pessoas.push(pessoa);
+      }
     });
 
     // O título é o mais alto de todos os que a pessoa tem, e não o que tem agora.
@@ -74,14 +83,25 @@
         TITULOS[pessoa.papel][pessoa.sexo] + (pessoa.papel === 'monarca' ? ' ' + pessoa.reinado.nome : '');
     });
 
-    return { pessoas, porId, unioes };
+    return { pessoas, porId, unioes, sucessao };
   }
 
   function anosDoReinado(reinado) {
     return reinado.inicio + '-' + (reinado.fim === null ? 'atualidade' : reinado.fim);
   }
 
-  // Datas do cartão: "1895-1947", ou "n. 1955" para quem ainda vive.
+  // Idade máxima possível, como se a pessoa fizesse anos a 1 de janeiro: o ano menos o de nascimento.
+  // Quem morreu conta com a idade com que morreu; os vivos, com o ano de referência "ano".
+  function idadeDe(pessoa, ano) {
+    return (pessoa.morte === null ? ano : pessoa.morte) - pessoa.nasc;
+  }
+
+  function textoDaIdade(idade) {
+    return idade + (idade === 1 ? ' ano' : ' anos');
+  }
+
+  // Datas do cartão: "1895-1947", ou "n. 1955" para quem ainda vive. A idade não aparece no cartão
+  // em repouso, só na ficha.
   function datasDoCartao(pessoa) {
     return pessoa.morte === null ? 'n. ' + pessoa.nasc : pessoa.nasc + '-' + pessoa.morte;
   }
@@ -92,25 +112,33 @@
     return pessoa.nomeCompleto + ', ' + pessoa.titulo + ', ' + vida;
   }
 
-  // Conteúdo da ficha: nome, título mais alto e as linhas que se aplicam a esta pessoa.
-  function fichaDaPessoa(pessoa) {
+  // "Conselheiro de Estado" ou "Conselheira de Estado", conforme o sexo.
+  function conselheiroDe(pessoa) {
+    return pessoa.sexo === 'f' ? 'Conselheira de Estado' : 'Conselheiro de Estado';
+  }
+
+  // Conteúdo da ficha: nome, título mais alto e as linhas que se aplicam a esta pessoa. Quem morreu
+  // leva a idade ao lado do ano do falecimento; quem vive tem uma linha de idade ("ano" é o ano de
+  // referência dos vivos).
+  function fichaDaPessoa(pessoa, ano) {
+    const idade = textoDaIdade(idadeDe(pessoa, ano));
     const linhas = [{ rotulo: 'Nascimento', valor: pessoa.nasc + ', em ' + pessoa.local }];
-    if (pessoa.morte !== null) linhas.push({ rotulo: 'Falecimento', valor: String(pessoa.morte) });
+    if (pessoa.morte === null) linhas.push({ rotulo: 'Idade', valor: idade });
+    else linhas.push({ rotulo: 'Falecimento', valor: pessoa.morte + ' (' + idade + ')' });
     if (pessoa.reinado) linhas.push({ rotulo: 'Reinado', valor: anosDoReinado(pessoa.reinado) });
     if (pessoa.posicao !== null) {
       linhas.push({ rotulo: 'Linha de sucessão', valor: pessoa.posicao + '.ª posição' });
     }
     if (pessoa.ce !== null) {
-      linhas.push({
-        rotulo: pessoa.sexo === 'f' ? 'Conselheira de Estado' : 'Conselheiro de Estado',
-        valor: pessoa.ce ? 'Sim' : 'Não',
-      });
+      linhas.push({ rotulo: conselheiroDe(pessoa), valor: pessoa.ce ? 'Sim' : 'Não' });
     }
     return { nome: pessoa.nomeCompleto, titulo: pessoa.titulo, papel: pessoa.papel, linhas };
   }
 
   NLK.carregarFamilia = carregarFamilia;
+  NLK.conselheiroDe = conselheiroDe;
   NLK.datasDoCartao = datasDoCartao;
   NLK.etiquetaDaPessoa = etiquetaDaPessoa;
   NLK.fichaDaPessoa = fichaDaPessoa;
+  NLK.idadeDe = idadeDe;
 })(window.NLK);

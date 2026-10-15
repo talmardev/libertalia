@@ -11,6 +11,10 @@
   const familia = NLK.carregarFamilia(NLK.dadosFamilia);
   const arvore = NLK.criarArvore(raiz, familia);
 
+  // A lista da linha de sucessão, por baixo da árvore, não tem interação.
+  const sucessao = document.getElementById('sucessao');
+  if (sucessao) NLK.criarSucessao(sucessao, familia);
+
   // Em ecrãs estreitos a ficha é uma gaveta fixa por baixo do ecrã (ver familia.css).
   const gaveta = window.matchMedia('(max-width: 720px)');
 
@@ -39,7 +43,8 @@
   // Ficha
 
   function preencherFicha(id, fixada) {
-    const dados = NLK.fichaDaPessoa(familia.porId[id]);
+    // As idades dos vivos contam com o ano do relógio de quem abre o site.
+    const dados = NLK.fichaDaPessoa(familia.porId[id], NLK.anoAtual());
     const coroa = NLK.criarIconeCoroa(dados.papel);
     const linhas = NLK.criar(
       'dl',

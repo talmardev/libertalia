@@ -7,9 +7,6 @@
   const inicio = document.getElementById('inicio');
   if (!inicio) return;
 
-  // Menor ano que a mensagem mostra, e o que fica quando a data não se pode determinar.
-  const ANO_MINIMO = 2026;
-
   const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const frases = Array.from(inicio.querySelectorAll('.inicio-frase'));
   const descer = inicio.querySelector('.inicio-descer');
@@ -44,19 +41,9 @@
     });
   }
 
-  // Ano da mensagem: o do relógio do dispositivo de quem abre o site, nunca abaixo de ANO_MINIMO.
-  // Se não for possível saber a data, fica o ano que já está escrito no HTML (o mesmo ANO_MINIMO).
-  function anoAtual() {
-    try {
-      const ano = new Date().getFullYear();
-      return Number.isFinite(ano) ? Math.max(ANO_MINIMO, ano) : ANO_MINIMO;
-    } catch (erro) {
-      return ANO_MINIMO;
-    }
-  }
-
+  // Ano da mensagem: o do relógio do dispositivo de quem abre o site (NLK.anoAtual, em util.js).
   document.querySelectorAll('.ano-atual').forEach((elemento) => {
-    elemento.textContent = String(anoAtual());
+    elemento.textContent = String(NLK.anoAtual());
   });
 
   // A mensagem de Sua Majestade aparece quando chega ao ecrã.

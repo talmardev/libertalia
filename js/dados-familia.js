@@ -9,14 +9,14 @@ NLK.dadosFamilia = {
   // nome: uma ou duas linhas do cartão. sexo: 'm' ou 'f'. morte: null se vive. linha: 0 é a de cima.
   // x: centro do cartão na árvore, em píxeis (os dois cônjuges ficam a 190 de distância).
   pessoas: [
-    { id: 'charlotte', nome: ['Charlotte'], sexo: 'f', nasc: 1895, morte: 1947, local: 'Inglaterra',
+    { id: 'charlotte', nome: ['Charlotte'], sexo: 'f', nasc: 1892, morte: 1947, local: 'Inglaterra',
       linha: 0, x: 606 },
-    { id: 'antonio', nome: ['D. António'], sexo: 'm', nasc: 1894, morte: 1945, local: 'Portugal',
+    { id: 'antonio', nome: ['D. António'], sexo: 'm', nasc: 1892, morte: 1945, local: 'Portugal',
       linha: 0, x: 796 },
 
-    { id: 'carolina', nome: ['Carolina'], sexo: 'f', nasc: 1922, morte: 1978, local: 'Portugal',
+    { id: 'carolina', nome: ['Carolina'], sexo: 'f', nasc: 1912, morte: 1978, local: 'Portugal',
       linha: 1, x: 511 },
-    { id: 'edwards1', nome: ['D. Edwards I'], sexo: 'm', nasc: 1915, morte: 1973, local: 'Portugal',
+    { id: 'edwards1', nome: ['D. Edwards I'], sexo: 'm', nasc: 1912, morte: 1973, local: 'Portugal',
       linha: 1, x: 701 },
 
     { id: 'beatriz', nome: ['Beatriz'], sexo: 'f', nasc: 1935, morte: 2009, local: 'Portugal',
@@ -72,8 +72,8 @@ NLK.dadosFamilia = {
     { conjuges: ['carolina', 'edwards1'], ano: 1930, filhos: ['edwards2', 'isabel'] },
     { conjuges: ['beatriz', 'edwards2'], ano: 1953, filhos: ['ines'] },
     { conjuges: ['isabel', 'rafael'], ano: 1960, filhos: ['helena'] },
-    { conjuges: ['ines', 'joao'], ano: 1970, filhos: ['edwards3', 'clara'] },
-    { conjuges: ['helena', 'guilherme'], ano: 1985, filhos: ['patricia', 'gustavo', 'mariana'] },
+    { conjuges: ['ines', 'joao'], ano: 1976, filhos: ['edwards3', 'clara'] },
+    { conjuges: ['helena', 'guilherme'], ano: 1981, filhos: ['patricia', 'gustavo', 'mariana'] },
     { conjuges: ['julia', 'edwards3'], ano: 2008, filhos: ['joana', 'ricardo', 'goncalo'] },
     { conjuges: ['clara', 'lucas'], ano: 2005, filhos: ['diogo'] },
     { conjuges: ['sofia', 'diogo'] },
@@ -89,24 +89,32 @@ NLK.dadosFamilia = {
     { pessoa: 'edwards3', nome: 'Edwards III', inicio: 2014, fim: null },
   ],
 
-  // Lista da Família Real: posição na linha de sucessão e se é Conselheiro de Estado (ce).
-  // O Rei não tem posição. A posição 1 é a do herdeiro.
+  // Lista da Família Real: posição na linha de sucessão, se é Conselheiro de Estado (ce) e o grupo em
+  // que aparece por baixo da árvore (índice em gruposDaLista). O Rei não tem posição nem grupo.
+  // A posição 1 é a do herdeiro.
   lista: [
     { pessoa: 'edwards3', posicao: null, ce: true },
-    { pessoa: 'joana', posicao: 1, ce: true },
-    { pessoa: 'ricardo', posicao: 2, ce: true },
-    { pessoa: 'goncalo', posicao: 3, ce: false },
-    { pessoa: 'julia', posicao: 4, ce: true },
-    { pessoa: 'clara', posicao: 5, ce: true },
-    { pessoa: 'diogo', posicao: 6, ce: true },
-    { pessoa: 'lucas', posicao: 7, ce: false },
-    { pessoa: 'sofia', posicao: 8, ce: false },
-    { pessoa: 'helena', posicao: 9, ce: false },
-    { pessoa: 'gustavo', posicao: 10, ce: false },
-    { pessoa: 'rui', posicao: 11, ce: false },
-    { pessoa: 'mariana', posicao: 12, ce: false },
-    { pessoa: 'guilherme', posicao: 13, ce: false },
-    { pessoa: 'patricia', posicao: 14, ce: false },
-    { pessoa: 'joao', posicao: 15, ce: false },
+    { pessoa: 'joana', posicao: 1, ce: true, grupo: 0 },
+    { pessoa: 'ricardo', posicao: 2, ce: true, grupo: 0 },
+    { pessoa: 'goncalo', posicao: 3, ce: false, grupo: 0 },
+    { pessoa: 'julia', posicao: 4, ce: true, grupo: 0 },
+    { pessoa: 'clara', posicao: 5, ce: true, grupo: 1 },
+    { pessoa: 'diogo', posicao: 6, ce: true, grupo: 1 },
+    { pessoa: 'lucas', posicao: 7, ce: false, grupo: 1 },
+    { pessoa: 'sofia', posicao: 8, ce: false, grupo: 1 },
+    { pessoa: 'helena', posicao: 9, ce: false, grupo: 2 },
+    { pessoa: 'gustavo', posicao: 10, ce: false, grupo: 2 },
+    { pessoa: 'rui', posicao: 11, ce: false, grupo: 2 },
+    { pessoa: 'mariana', posicao: 12, ce: false, grupo: 2 },
+    { pessoa: 'guilherme', posicao: 13, ce: false, grupo: 2 },
+    { pessoa: 'patricia', posicao: 14, ce: false, grupo: 2 },
+    { pessoa: 'joao', posicao: 15, ce: false, grupo: 2 },
+  ],
+
+  // Títulos dos grupos da lista, pela ordem em que aparecem (os do despacho).
+  gruposDaLista: [
+    'Descendentes e Esposa do Rei',
+    'Irmã do Rei, filhos e parceiros',
+    'Restante Família Real',
   ],
 };

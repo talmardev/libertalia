@@ -34,4 +34,18 @@ window.NLK = window.NLK || {};
 
   NLK.formatarInteiro = (n) => formatoInteiro.format(n);
   NLK.formatarDecimal = (n) => formatoDecimal.format(n);
+
+  // Menor ano que o site assume, e o que fica quando a data não se pode determinar.
+  NLK.ANO_MINIMO = 2026;
+
+  // Ano do relógio de quem abre o site, nunca abaixo de ANO_MINIMO. Serve para o ano da mensagem de
+  // Sua Majestade e para as idades dos vivos na árvore da Família Real.
+  NLK.anoAtual = () => {
+    try {
+      const ano = new Date().getFullYear();
+      return Number.isFinite(ano) ? Math.max(NLK.ANO_MINIMO, ano) : NLK.ANO_MINIMO;
+    } catch (erro) {
+      return NLK.ANO_MINIMO;
+    }
+  };
 })(window.NLK);

@@ -21,7 +21,7 @@
     ]);
   }
 
-  // Coroa de bronze do herdeiro, com pérolas e uma cruz (40 x 28).
+  // Coroa de bronze do herdeiro, com pérolas (40 x 28). Sem cruz: Libertalia é um estado laico.
   function coroaHerdeiro() {
     const perolas = [
       [1.8, 9],
@@ -40,7 +40,6 @@
           d: 'M3 22 L1.8 10.5 L9.5 15.5 L14 8.2 L20 14.5 L26 8.2 L30.5 15.5 L38.2 10.5 L37 22 Z',
         }),
         NLK.criarSvg('rect', { class: 'coroa-corpo', x: '2.8', y: '21.2', width: '34.4', height: '4.6', rx: '1.2' }),
-        NLK.criarSvg('path', { class: 'coroa-cruz', d: 'M20 0.8 V8.6 M17.4 3.4 H22.6' }),
       ].concat(perolas)
     );
   }

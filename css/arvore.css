@@ -120,13 +120,6 @@
   stroke-width: 0.8;
 }
 
-.coroa-cruz {
-  fill: none;
-  stroke: #4f3508;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-}
-
 /* Destaque ao passar o rato, tocar ou focar (classe posta por familia.js). */
 
 .pessoa.ativa .pessoa-corpo {
