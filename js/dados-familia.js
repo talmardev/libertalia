@@ -24,18 +24,18 @@ NLK.dadosFamilia = {
     { id: 'edwards2', nome: ['D. Edwards II'], sexo: 'm', nasc: 1931, morte: 1980, local: 'Portugal',
       linha: 2, x: 394 },
     { id: 'isabel', nome: ['Isabel'], sexo: 'f', nasc: 1940, morte: 2016, local: 'Portugal',
-      linha: 2, x: 818 },
+      linha: 2, x: 841 },
     { id: 'rafael', nome: ['Rafael', 'Godinho'], sexo: 'm', nasc: 1942, morte: 2018, local: 'Libertalia',
-      linha: 2, x: 1008 },
+      linha: 2, x: 1031 },
 
     { id: 'ines', nome: ['D. Inês'], sexo: 'f', nasc: 1955, morte: null, local: 'Libertalia',
       linha: 3, x: 299 },
     { id: 'joao', nome: ['D. João'], sexo: 'm', nasc: 1957, morte: null, local: 'Libertalia',
       linha: 3, x: 489 },
     { id: 'helena', nome: ['Helena', 'Godinho'], sexo: 'f', nasc: 1961, morte: null, local: 'Libertalia',
-      linha: 3, x: 913 },
+      linha: 3, x: 936 },
     { id: 'guilherme', nome: ['Guilherme'], sexo: 'm', nasc: 1960, morte: null, local: 'Libertalia',
-      linha: 3, x: 1103 },
+      linha: 3, x: 1126 },
 
     { id: 'julia', nome: ['Júlia Moura'], sexo: 'f', nasc: 1984, morte: null, local: 'Libertalia',
       linha: 4, x: 131 },
@@ -46,11 +46,11 @@ NLK.dadosFamilia = {
     { id: 'lucas', nome: ['Lucas'], sexo: 'm', nasc: 1986, morte: null, local: 'Libertalia',
       linha: 4, x: 657 },
     { id: 'patricia', nome: ['Patrícia'], sexo: 'f', nasc: 1981, morte: null, local: 'Portugal',
-      linha: 4, x: 860 },
+      linha: 4, x: 805 },
     { id: 'gustavo', nome: ['Gustavo', 'Godinho'], sexo: 'm', nasc: 1987, morte: null, local: 'Libertalia',
-      linha: 4, x: 1008 },
+      linha: 4, x: 957 },
     { id: 'mariana', nome: ['Mariana', 'Godinho'], sexo: 'f', nasc: 1990, morte: null, local: 'Libertalia',
-      linha: 4, x: 1156 },
+      linha: 4, x: 1105 },
 
     { id: 'joana', nome: ['Joana de', 'Lourenço'], sexo: 'f', nasc: 2004, morte: null, local: 'Libertalia',
       linha: 5, x: 78 },
@@ -63,7 +63,7 @@ NLK.dadosFamilia = {
     { id: 'sofia', nome: ['Sofia'], sexo: 'f', nasc: 2006, morte: null, local: 'Brasil',
       linha: 5, x: 714 },
     { id: 'rui', nome: ['Rui Godinho'], sexo: 'm', nasc: 2005, morte: null, local: 'Libertalia',
-      linha: 5, x: 860 },
+      linha: 5, x: 881 },
   ],
 
   // Casais e famílias. conjuges: um ou dois. ano: do casamento (sem ano: parceiros). filhos: por ordem.
@@ -73,11 +73,11 @@ NLK.dadosFamilia = {
     { conjuges: ['beatriz', 'edwards2'], ano: 1953, filhos: ['ines'] },
     { conjuges: ['isabel', 'rafael'], ano: 1960, filhos: ['helena'] },
     { conjuges: ['ines', 'joao'], ano: 1976, filhos: ['edwards3', 'clara'] },
-    { conjuges: ['helena', 'guilherme'], ano: 1981, filhos: ['patricia', 'gustavo', 'mariana'] },
+    { conjuges: ['helena', 'guilherme'], ano: 1985, filhos: ['gustavo', 'mariana'] },
     { conjuges: ['julia', 'edwards3'], ano: 2008, filhos: ['joana', 'ricardo', 'goncalo'] },
     { conjuges: ['clara', 'lucas'], ano: 2005, filhos: ['diogo'] },
     { conjuges: ['sofia', 'diogo'] },
-    { conjuges: ['patricia'], filhos: ['rui'] },
+    { conjuges: ['patricia', 'gustavo'], filhos: ['rui'] },
   ],
 
   // Reinados. nome: o que vem a seguir a "Rei" ou "Rainha" (nunca "D." nem "Dona"). fim: null enquanto reina.
@@ -91,7 +91,8 @@ NLK.dadosFamilia = {
 
   // Lista da Família Real: posição na linha de sucessão, se é Conselheiro de Estado (ce) e o grupo em
   // que aparece por baixo da árvore (índice em gruposDaLista). O Rei não tem posição nem grupo.
-  // A posição 1 é a do herdeiro.
+  // A posição 1 é a do herdeiro. Os lugares 9 a 15 seguem o artigo 7.º (d); ultimo: true deixa a
+  // pessoa sempre no fim da linha (exceção só para o D. João).
   lista: [
     { pessoa: 'edwards3', posicao: null, ce: true },
     { pessoa: 'joana', posicao: 1, ce: true, grupo: 0 },
@@ -108,7 +109,7 @@ NLK.dadosFamilia = {
     { pessoa: 'mariana', posicao: 12, ce: false, grupo: 2 },
     { pessoa: 'guilherme', posicao: 13, ce: false, grupo: 2 },
     { pessoa: 'patricia', posicao: 14, ce: false, grupo: 2 },
-    { pessoa: 'joao', posicao: 15, ce: false, grupo: 2 },
+    { pessoa: 'joao', posicao: 15, ce: false, grupo: 2, ultimo: true },
   ],
 
   // Títulos dos grupos da lista, pela ordem em que aparecem (os do despacho).

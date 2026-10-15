@@ -9,9 +9,15 @@
     consorte: { m: 'Sua Majestade o Consorte', f: 'Sua Majestade a Rainha Consorte' },
     herdeiro: { m: 'Sua Alteza o Príncipe Herdeiro', f: 'Sua Alteza a Princesa Herdeira' },
     herdeiroConsorte: { m: 'Sua Alteza o Herdeiro Consorte', f: 'Sua Alteza a Herdeira Consorte' },
+    heranca: { m: 'Sua Alteza o Príncipe da Herança', f: 'Sua Alteza a Princesa da Herança' },
     principe: { m: 'Sua Alteza o Príncipe', f: 'Sua Alteza a Princesa' },
   };
-  const ORDEM_TITULOS = ['monarca', 'consorte', 'herdeiro', 'herdeiroConsorte', 'principe'];
+  const ORDEM_TITULOS = ['monarca', 'consorte', 'herdeiro', 'herdeiroConsorte', 'heranca', 'principe'];
+
+  // O mais velho de um grupo de pessoas (em empate fica o primeiro).
+  function maisVelho(pessoas) {
+    return pessoas.reduce((a, b) => (b.nasc < a.nasc ? b : a));
+  }
 
   function carregarFamilia(dados) {
     const porId = {};
@@ -24,6 +30,7 @@
         reinado: null,
         posicao: null,
         ce: null,
+        ultimo: false,
       });
       porId[pessoa.id] = pessoa;
       return pessoa;
@@ -61,6 +68,7 @@
       const pessoa = obter(entrada.pessoa);
       pessoa.posicao = entrada.posicao;
       pessoa.ce = entrada.ce;
+      pessoa.ultimo = entrada.ultimo === true;
       if (entrada.posicao === null) {
         sucessao.rei = pessoa;
       } else {
@@ -77,6 +85,8 @@
       if (pessoa.conjuges.some((conjuge) => conjuge.reinado)) papeis.push('consorte');
       if (pessoa.posicao === 1) papeis.push('herdeiro');
       if (pessoa.conjuges.some((conjuge) => conjuge.posicao === 1)) papeis.push('herdeiroConsorte');
+      // O mais velho dos filhos do Herdeiro é Príncipe ou Princesa da Herança (artigo 7.º, alínea e).
+      if (pessoa.pais.some((pai) => pai.posicao === 1 && maisVelho(pai.filhos) === pessoa)) papeis.push('heranca');
       papeis.push('principe');
       pessoa.papel = ORDEM_TITULOS.find((papel) => papeis.indexOf(papel) >= 0);
       pessoa.titulo =
@@ -141,4 +151,5 @@
   NLK.etiquetaDaPessoa = etiquetaDaPessoa;
   NLK.fichaDaPessoa = fichaDaPessoa;
   NLK.idadeDe = idadeDe;
+  NLK.textoDaIdade = textoDaIdade;
 })(window.NLK);

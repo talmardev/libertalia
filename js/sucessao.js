@@ -29,22 +29,28 @@
     ]);
   }
 
-  function criarLinha(pessoa) {
-    return NLK.criar('li', { class: 'sucessao-linha' + (pessoa.papel === 'herdeiro' ? ' sucessao-herdeiro' : '') }, [
+  // "destaque": id da pessoa a realçar (a da simulação).
+  function criarLinha(pessoa, destaque) {
+    const nova = pessoa.id === destaque;
+    const classe = 'sucessao-linha' + (pessoa.papel === 'herdeiro' ? ' sucessao-herdeiro' : '') + (nova ? ' sucessao-nova' : '');
+    return NLK.criar('li', { class: classe }, [
       NLK.criar('span', { class: 'sucessao-posicao' }, [
         NLK.criar('span', { class: 'so-leitor' }, ['Posição ']),
         String(pessoa.posicao),
       ]),
-      NLK.criar('span', { class: 'sucessao-nome' }, [pessoa.nomeCompleto]),
+      NLK.criar('span', { class: 'sucessao-nome' }, [
+        pessoa.nomeCompleto,
+        nova ? NLK.criar('span', { class: 'sucessao-etiqueta' }, ['Novo']) : null,
+      ]),
       criarAno(pessoa),
       criarCe(pessoa),
     ]);
   }
 
-  function criarGrupo(grupo) {
+  function criarGrupo(grupo, destaque) {
     return NLK.criar('div', { class: 'sucessao-grupo' }, [
       NLK.criar('h3', { class: 'sucessao-grupo-titulo' }, [grupo.titulo]),
-      NLK.criar('ol', { class: 'sucessao-lista', role: 'list' }, grupo.pessoas.map(criarLinha)),
+      NLK.criar('ol', { class: 'sucessao-lista', role: 'list' }, grupo.pessoas.map((pessoa) => criarLinha(pessoa, destaque))),
     ]);
   }
 
@@ -62,12 +68,14 @@
     ]);
   }
 
-  NLK.criarSucessao = (contentor, familia) => {
+  // opcoes.destaque: id de uma pessoa a realçar na lista (usado pelo simulador).
+  NLK.criarSucessao = (contentor, familia, opcoes) => {
     const sucessao = familia.sucessao;
+    const destaque = opcoes ? opcoes.destaque : null;
     contentor.textContent = '';
     [
       sucessao.rei ? criarRei(sucessao.rei) : null,
-      NLK.criar('div', { class: 'sucessao-grupos' }, sucessao.grupos.map(criarGrupo)),
+      NLK.criar('div', { class: 'sucessao-grupos' }, sucessao.grupos.map((grupo) => criarGrupo(grupo, destaque))),
       criarLegenda(),
     ].forEach((no) => {
       if (no) contentor.appendChild(no);

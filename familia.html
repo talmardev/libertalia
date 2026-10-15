@@ -23,7 +23,7 @@
     </div>
 
     <noscript>
-      <p class="aviso">Esta página precisa de JavaScript para mostrar a árvore genealógica e a linha de sucessão.</p>
+      <p class="aviso">Esta página precisa de JavaScript para mostrar a árvore genealógica, a linha de sucessão e o simulador.</p>
     </noscript>
 
     <section class="cartao arvore-cartao" aria-label="Árvore genealógica da Família Real">
@@ -40,6 +40,14 @@
       </div>
       <div id="sucessao"></div>
     </section>
+
+    <section class="cartao simulador-cartao" aria-labelledby="titulo-simulador">
+      <div class="cartao-cabecalho">
+        <h2 class="cartao-titulo" id="titulo-simulador">Simulador</h2>
+        <p class="cartao-meta">Simule o nascimento de um filho ou um casamento de um membro vivo da Família Real.</p>
+      </div>
+      <div id="simulador"></div>
+    </section>
   </main>
 
   <footer class="rodape" id="rodape"></footer>
@@ -51,6 +59,8 @@
   <script src="js/modelo-familia.js" defer></script>
   <script src="js/arvore.js" defer></script>
   <script src="js/sucessao.js" defer></script>
+  <script src="js/regras-sucessao.js" defer></script>
+  <script src="js/simulador.js" defer></script>
   <script src="js/familia.js" defer></script>
 </body>
 </html>

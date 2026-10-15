@@ -15,6 +15,10 @@
   const sucessao = document.getElementById('sucessao');
   if (sucessao) NLK.criarSucessao(sucessao, familia);
 
+  // O simulador, por baixo da lista, tem os seus próprios controlos.
+  const simulador = document.getElementById('simulador');
+  if (simulador) NLK.criarSimulador(simulador, familia, NLK.dadosFamilia);
+
   // Em ecrãs estreitos a ficha é uma gaveta fixa por baixo do ecrã (ver familia.css).
   const gaveta = window.matchMedia('(max-width: 720px)');
 
