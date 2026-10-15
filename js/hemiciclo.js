@@ -77,12 +77,13 @@ window.NLK = window.NLK || {};
     return melhor;
   }
 
-  // Posições dos lugares, ordenadas da esquerda para a direita.
-  function calcular(total, largura) {
+  // Posições dos lugares, ordenadas da esquerda para a direita. "margemTopo" é o espaço por cima
+  // dos lugares (onde cabe a legenda da maioria).
+  function calcular(total, largura, margemTopo = MARGEM.topo) {
     const raioExterior = (largura - 2 * MARGEM.lados) / 2;
     const raioInterior = raioExterior * razaoInterior(largura);
     const cx = largura / 2;
-    const cy = MARGEM.topo + raioExterior;
+    const cy = margemTopo + raioExterior;
     const geometria = {
       largura,
       altura: cy + MARGEM.base,
@@ -378,7 +379,9 @@ window.NLK = window.NLK || {};
   }
 
   // Desenha um hemiciclo dentro de "contentor". O desenho usa pixéis reais e refaz-se ao redimensionar.
-  NLK.criarHemiciclo = function (contentor) {
+  // Opções: margemTopo, o espaço por cima dos lugares (por omissão o que dá para a legenda da maioria).
+  NLK.criarHemiciclo = function (contentor, opcoes) {
+    const margemTopo = opcoes && typeof opcoes.margemTopo === 'number' ? opcoes.margemTopo : MARGEM.topo;
     const svg = NLK.criarSvg('svg', { class: 'hemiciclo-svg', role: 'img' });
     const numero = NLK.criar('strong', { class: 'hemiciclo-numero' });
     const nome = NLK.criar('span', { class: 'hemiciclo-nome' });
@@ -468,7 +471,7 @@ window.NLK = window.NLK || {};
       if (!dados || largura < 40) return;
       larguraDesenhada = largura;
 
-      const g = calcular(dados.total, largura);
+      const g = calcular(dados.total, largura, margemTopo);
       svg.setAttribute('viewBox', '0 0 ' + largura + ' ' + g.altura);
       svg.style.height = g.altura + 'px';
       svg.textContent = '';

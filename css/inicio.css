@@ -370,6 +370,175 @@
   }
 }
 
+/* Ligações para as páginas do site: um cartão por página, com a imagem em cima e o nome por baixo.
+   Só existe a Assembleia do Reino (o 1.º, que fica no meio em ecrãs largos): os cartões dos lados
+   são lugares vazios. */
+
+.ligacoes {
+  padding: clamp(48px, 7vw, 88px) 24px clamp(56px, 8vw, 104px);
+  background: #f7f5ee;
+}
+
+.ligacoes-lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 16px;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.ligacao {
+  min-width: 0;
+}
+
+/* Em ecrãs estreitos a página fica por cima, a toda a largura, e os lugares vazios lado a lado. */
+.ligacao-ativa {
+  grid-column: 1 / -1;
+}
+
+.ligacao-cartao {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Instrução pequena por cima da imagem. */
+.ligacao-dica {
+  color: #5a6482;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.ligacao-imagem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  padding: 12px;
+  overflow: hidden;
+  border: 1px solid #e3dfd1;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(16, 27, 61, 0.04), 0 8px 24px rgba(16, 27, 61, 0.07);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ligacao-imagem .hemiciclo {
+  width: 100%;
+}
+
+/* Para as próximas páginas: uma fotografia ou ilustração em vez do hemiciclo. */
+.ligacao-imagem img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.ligacao-nome {
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style", Georgia, serif;
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  color: #00228e;
+}
+
+.ligacao-ativa .ligacao-cartao:hover .ligacao-imagem,
+.ligacao-ativa .ligacao-cartao:focus-visible .ligacao-imagem {
+  border-color: #e8be1a;
+  box-shadow: 0 2px 4px rgba(16, 27, 61, 0.06), 0 16px 36px rgba(16, 27, 61, 0.14);
+}
+
+.ligacao-ativa .ligacao-cartao:hover .ligacao-nome {
+  text-decoration: underline;
+  text-decoration-color: #e8be1a;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+@media (hover: hover) {
+  .ligacao-ativa .ligacao-cartao:hover .ligacao-imagem {
+    transform: translateY(-4px);
+  }
+}
+
+/* Lugares vazios: moldura a tracejado com um losango dourado, o mesmo dos ornamentos. */
+.ligacao-vazia .ligacao-dica {
+  display: none;
+}
+
+.ligacao-vazia .ligacao-imagem {
+  border: 2px dashed #d6cfb8;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: none;
+}
+
+.ligacao-vazia .ligacao-imagem::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: #c9a227;
+  opacity: 0.75;
+  transform: rotate(45deg);
+}
+
+.ligacao-vazia .ligacao-nome {
+  color: #8a92a8;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.ligacao-esquerda.revelar {
+  transition-delay: 0.12s;
+}
+
+.ligacao-direita.revelar {
+  transition-delay: 0.24s;
+}
+
+/* Ecrãs largos: três cartões lado a lado, o da Assembleia no meio. */
+@media (min-width: 900px) {
+  .ligacoes-lista {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 3vw, 32px);
+    max-width: 1100px;
+  }
+
+  .ligacao-ativa {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .ligacao-esquerda {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .ligacao-direita {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  /* A instrução fica escondida nos lugares vazios, mas ocupa o mesmo espaço, para alinhar as imagens. */
+  .ligacao-vazia .ligacao-dica {
+    display: block;
+    visibility: hidden;
+  }
+}
+
 @media (max-width: 640px) {
   .inicio {
     min-height: 420px;

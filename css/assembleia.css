@@ -132,47 +132,6 @@
   font-size: 0.9375rem;
 }
 
-/* Hemiciclo */
-
-.hemiciclo {
-  position: relative;
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
-.hemiciclo-svg {
-  display: block;
-  width: 100%;
-  overflow: visible;
-  touch-action: manipulation;
-}
-
-.lugar {
-  cursor: pointer;
-  transition: opacity 0.18s ease;
-}
-
-.hemiciclo-svg.com-destaque .lugar {
-  opacity: 0.14;
-}
-
-.hemiciclo-svg.com-destaque .lugar.destaque {
-  opacity: 1;
-}
-
-.hemiciclo-maioria,
-.hemiciclo-governo {
-  pointer-events: none;
-}
-
-.hemiciclo-maioria-linha,
-.hemiciclo-governo-linha {
-  fill: none;
-  stroke: #101b3d;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
 /* Legenda do recinto do governo, por baixo do hemiciclo */
 
 .governo-legenda {
@@ -195,40 +154,6 @@
   border: 2px solid #101b3d;
   border-radius: 6px;
   vertical-align: -1px;
-}
-
-.hemiciclo-maioria-texto {
-  fill: #101b3d;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-}
-
-.hemiciclo-centro {
-  position: absolute;
-  left: 50%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transform: translateX(-50%);
-  text-align: center;
-  pointer-events: none;
-}
-
-.hemiciclo-numero {
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
-  line-height: 1;
-  color: #101b3d;
-  transition: color 0.15s ease;
-}
-
-.hemiciclo-nome {
-  margin-top: 0.3em;
-  color: #3b4566;
-  font-weight: 500;
-  line-height: 1.2;
-  text-wrap: balance;
 }
 
 /* Tabela */

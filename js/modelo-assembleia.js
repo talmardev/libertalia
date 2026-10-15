@@ -195,4 +195,20 @@ window.NLK = window.NLK || {};
       semLugares,
     };
   };
+
+  // Os dados que o hemiciclo precisa para desenhar uma legislatura resumida (ver criarHemiciclo).
+  NLK.dadosDoHemiciclo = function (resumo) {
+    return {
+      grupos: resumo.hemiciclo.map((linha) => ({
+        id: linha.partido.id,
+        cor: linha.partido.cor,
+        rotulo: linha.partido.rotulo,
+        lugares: linha.lugares,
+      })),
+      total: resumo.total,
+      maioria: resumo.maioria,
+      governo: resumo.governo ? resumo.governo.partidos.map((partido) => partido.id) : [],
+      rotuloTotal: resumo.total === 1 ? 'deputado' : 'deputados',
+    };
+  };
 })(window.NLK);

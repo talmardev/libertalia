@@ -219,24 +219,12 @@
     estado.hover = null;
     estado.fixado = null;
     const resumo = NLK.resumirLegislatura(modelo, indice);
-    const palavra = resumo.total === 1 ? 'deputado' : 'deputados';
 
     entradas[indice].checked = true;
     centrarChip(entradas[indice]);
     titulo.textContent = resumo.legislatura.titulo;
 
-    hemiciclo.definir({
-      grupos: resumo.hemiciclo.map((l) => ({
-        id: l.partido.id,
-        cor: l.partido.cor,
-        rotulo: l.partido.rotulo,
-        lugares: l.lugares,
-      })),
-      total: resumo.total,
-      maioria: resumo.maioria,
-      governo: resumo.governo ? resumo.governo.partidos.map((partido) => partido.id) : [],
-      rotuloTotal: palavra,
-    });
+    hemiciclo.definir(NLK.dadosDoHemiciclo(resumo));
     construirGoverno(resumo.governo);
 
     legenda.textContent = resumo.anterior
