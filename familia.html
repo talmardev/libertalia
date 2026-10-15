@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#00228e">
+  <meta name="description" content="Árvore genealógica da Família Real de New Libertalia Kingdom.">
+  <title>Família Real · New Libertalia Kingdom</title>
+  <link rel="icon" type="image/png" href="media/esferaarmilar.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pagina.css">
+  <link rel="stylesheet" href="css/arvore.css">
+  <link rel="stylesheet" href="css/familia.css">
+</head>
+<body data-pagina="familia">
+  <header class="barra" id="barra"></header>
+
+  <main class="pagina pagina-familia" id="conteudo">
+    <div class="pagina-cabecalho">
+      <h1 class="pagina-titulo">Família Real</h1>
+      <p class="pagina-subtitulo">Árvore genealógica da Família Real de Libertalia. <span class="dica-rato">Passe o rato por cima de uma pessoa, ou clique nela,</span><span class="dica-toque">Toque numa pessoa</span> para ver os detalhes.</p>
+    </div>
+
+    <noscript>
+      <p class="aviso">Esta página precisa de JavaScript para mostrar a árvore genealógica.</p>
+    </noscript>
+
+    <section class="cartao arvore-cartao" aria-label="Árvore genealógica da Família Real">
+      <div class="arvore-quadro" id="quadro">
+        <div class="arvore-rolagem" id="arvore"></div>
+        <div class="ficha" id="ficha" role="tooltip" hidden></div>
+      </div>
+    </section>
+    <p class="arvore-dica" aria-hidden="true">Deslize na horizontal para ver toda a árvore.</p>
+  </main>
+
+  <footer class="rodape" id="rodape"></footer>
+
+  <script src="js/util.js" defer></script>
+  <script src="js/barra.js" defer></script>
+  <script src="js/rodape.js" defer></script>
+  <script src="js/dados-familia.js" defer></script>
+  <script src="js/modelo-familia.js" defer></script>
+  <script src="js/arvore.js" defer></script>
+  <script src="js/familia.js" defer></script>
+</body>
+</html>

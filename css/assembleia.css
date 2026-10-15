@@ -1,33 +1,5 @@
-/* Página da Assembleia do Reino. */
-
-.pagina {
-  width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 40px 24px 72px;
-}
-
-.pagina-titulo {
-  margin: 0;
-  font-family: "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style", Georgia, serif;
-  font-size: clamp(2rem, 5vw, 3rem);
-  font-weight: 600;
-  line-height: 1.1;
-  color: #00228e;
-}
-
-.pagina-subtitulo {
-  margin: 8px 0 0;
-  color: #5a6482;
-}
-
-.aviso {
-  margin: 24px 0 0;
-  padding: 12px 16px;
-  border-radius: 8px;
-  background: #fdecea;
-  color: #8c1d18;
-}
+/* Página da Assembleia do Reino. Os estilos partilhados com as outras páginas (coluna, título e
+   cartões) estão em pagina.css. */
 
 /* Seletor de legislatura */
 
@@ -96,40 +68,6 @@
 .chip input:focus-visible + span {
   outline: 3px solid #00228e;
   outline-offset: 2px;
-}
-
-/* Cartões */
-
-.cartao {
-  margin-bottom: 24px;
-  padding: 24px;
-  border: 1px solid #e3dfd1;
-  border-radius: 16px;
-  background: #ffffff;
-  box-shadow: 0 1px 2px rgba(16, 27, 61, 0.04), 0 8px 24px rgba(16, 27, 61, 0.05);
-}
-
-.cartao-cabecalho {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 16px;
-  margin-bottom: 8px;
-}
-
-.cartao-titulo {
-  margin: 0;
-  font-family: "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style", Georgia, serif;
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: #00228e;
-}
-
-.cartao-meta {
-  margin: 0;
-  color: #5a6482;
-  font-size: 0.9375rem;
 }
 
 /* Legenda do recinto do governo, por baixo do hemiciclo */
@@ -314,10 +252,6 @@
 /* Ecrãs estreitos */
 
 @media (max-width: 640px) {
-  .pagina {
-    padding: 24px 12px 56px;
-  }
-
   .seletor {
     margin: 24px 0 16px;
   }
@@ -332,16 +266,6 @@
 
   .chip {
     flex: 0 0 auto;
-  }
-
-  .cartao {
-    margin-bottom: 16px;
-    padding: 16px 12px;
-    border-radius: 12px;
-  }
-
-  .cartao-titulo {
-    font-size: 1.25rem;
   }
 
   .tabela-partidos,

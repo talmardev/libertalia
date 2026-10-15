@@ -1,0 +1,271 @@
+/* Página da Família Real: quadro da árvore, ficha de cada pessoa, ecrãs estreitos e impressão. */
+
+/* A árvore é larga, por isso esta página usa uma coluna maior do que as outras. */
+.pagina-familia {
+  max-width: 1280px;
+}
+
+.arvore-cartao {
+  margin-bottom: 0;
+  padding: 16px;
+}
+
+.arvore-quadro {
+  position: relative;
+}
+
+/* Instrução do título: uma para o rato e outra para o toque. */
+.dica-toque {
+  display: none;
+}
+
+@media (hover: none) {
+  .dica-rato {
+    display: none;
+  }
+
+  .dica-toque {
+    display: inline;
+  }
+}
+
+/* Só aparece onde a árvore rola na horizontal. */
+.arvore-dica {
+  display: none;
+  margin: 12px 0 0;
+  color: #5a6482;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* Ficha da pessoa: aparece ao passar o rato, tocar ou focar um cartão. */
+
+.ficha {
+  position: absolute;
+  z-index: 6;
+  width: 320px;
+  max-width: calc(100% - 16px);
+  padding: 16px 18px 14px;
+  border: 1px solid #e3dfd1;
+  border-top: 4px solid #e8be1a;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 2px 4px rgba(16, 27, 61, 0.08), 0 16px 40px rgba(16, 27, 61, 0.24);
+  pointer-events: none;
+  animation: ficha-entrada 0.15s ease-out;
+}
+
+.ficha[hidden] {
+  display: none;
+}
+
+/* Fixada com um clique ou toque: já se pode carregar nela (para a fechar). */
+.ficha.fixada {
+  pointer-events: auto;
+}
+
+@keyframes ficha-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.ficha-cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: 28px;
+}
+
+.ficha-coroa {
+  flex: none;
+  width: 40px;
+}
+
+.ficha-coroa svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ficha-nome {
+  margin: 0;
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style", Georgia, serif;
+  font-size: 1.3125rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #00228e;
+}
+
+.ficha-titulo {
+  margin: 6px 0 0;
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style", Georgia, serif;
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.3;
+  color: #7a5b00;
+}
+
+.ficha-linhas {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #ece8db;
+}
+
+.ficha-linha {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ficha-linha dt {
+  color: #5a6482;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ficha-linha dd {
+  margin: 0;
+  color: #101b3d;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.ficha-fechar {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #5a6482;
+  cursor: pointer;
+}
+
+.ficha-fechar:hover {
+  background: #eef1fb;
+  color: #00228e;
+}
+
+.ficha-fechar svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.ficha.fixada .ficha-fechar {
+  display: flex;
+}
+
+/* Em ecrãs largos a árvore cabe inteira no ecrã (para tirar uma captura): a altura não passa do que
+   sobra por baixo da barra e do título, e o desenho fica centrado no cartão. */
+
+@media (min-width: 961px) {
+  .arvore-svg {
+    max-height: max(560px, calc(100vh - 250px));
+    max-height: max(560px, calc(100svh - 250px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ficha {
+    animation: none;
+  }
+}
+
+/* Ecrãs estreitos: a árvore rola na horizontal, para os cartões continuarem legíveis. */
+
+@media (max-width: 960px) {
+  .arvore-rolagem {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #c9d0e6 transparent;
+  }
+
+  .arvore-svg {
+    min-width: 880px;
+  }
+
+  .arvore-dica {
+    display: block;
+  }
+}
+
+/* Em telemóvel a ficha é uma gaveta fixa por baixo do ecrã, para não tapar a árvore ao lado. */
+
+@media (max-width: 720px) {
+  .arvore-cartao {
+    padding: 8px;
+  }
+
+  .ficha {
+    position: fixed;
+    right: 8px;
+    bottom: 8px;
+    left: 8px;
+    width: auto;
+    max-width: none;
+    max-height: 60vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Impressão: só a árvore, deitada, sem a barra nem o rodapé. */
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  .barra,
+  .menu-fundo,
+  .menu-lateral,
+  .rodape,
+  .pagina-cabecalho,
+  .ficha {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .pagina {
+    max-width: none;
+    padding: 0;
+  }
+
+  .arvore-cartao {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .arvore-rolagem {
+    overflow: visible;
+  }
+
+  .arvore-svg {
+    min-width: 0;
+    max-height: 185mm;
+  }
+}

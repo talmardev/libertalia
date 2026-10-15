@@ -1,0 +1,155 @@
+/* Árvore genealógica: cartões, fios e coroas.
+   Usada na página da Família Real e no cartão da página inicial. */
+
+.arvore-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  text-rendering: geometricPrecision;
+  touch-action: manipulation;
+}
+
+/* Fios: o dos casais é grosso e o dos filhos mais fino. */
+
+.fio {
+  fill: none;
+  stroke: #6f5e56;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.fio-casal {
+  stroke-width: 5;
+}
+
+.fio-filhos {
+  stroke-width: 2.5;
+}
+
+.casal-rotulo {
+  fill: #5f5049;
+  font-size: 11px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+/* Cartões: azul para os homens e rosa para as mulheres. */
+
+.pessoa {
+  outline: none;
+}
+
+.pessoa-corpo {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.16s ease;
+}
+
+.pessoa-sombra {
+  fill: rgba(16, 27, 61, 0.34);
+  transition: fill 0.16s ease;
+}
+
+.pessoa-fundo {
+  fill: #d2e3f5;
+  stroke: #7a675f;
+  stroke-width: 1.5;
+  transition: stroke 0.16s ease, stroke-width 0.16s ease;
+}
+
+.pessoa-feminino .pessoa-fundo {
+  fill: #f8d4d9;
+}
+
+/* Monarcas com contorno dourado e o herdeiro com contorno de bronze. */
+.pessoa-monarca .pessoa-fundo {
+  stroke: #e3cf4a;
+  stroke-width: 3;
+}
+
+.pessoa-herdeiro .pessoa-fundo {
+  stroke: #c28a2e;
+  stroke-width: 3;
+}
+
+.pessoa-nome,
+.pessoa-datas,
+.pessoa-local {
+  text-anchor: middle;
+}
+
+.pessoa-nome {
+  fill: #1a2238;
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+.pessoa-datas {
+  fill: #1a2238;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pessoa-local {
+  fill: #2e3752;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+/* Coroas */
+
+.coroa-monarca .coroa-corpo {
+  fill: #f9d402;
+  stroke: #2a2410;
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+
+.coroa-herdeiro .coroa-corpo {
+  fill: #c58a2e;
+  stroke: #4f3508;
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+
+.coroa-perola {
+  fill: #f6e2a0;
+  stroke: #4f3508;
+  stroke-width: 0.8;
+}
+
+.coroa-cruz {
+  fill: none;
+  stroke: #4f3508;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+/* Destaque ao passar o rato, tocar ou focar (classe posta por familia.js). */
+
+.pessoa.ativa .pessoa-corpo {
+  transform: scale(1.08);
+}
+
+.pessoa.ativa .pessoa-sombra {
+  fill: rgba(16, 27, 61, 0.5);
+}
+
+.pessoa.ativa .pessoa-fundo,
+.pessoa:focus-visible .pessoa-fundo {
+  stroke: #00228e;
+  stroke-width: 3;
+}
+
+/* Só a página da Família Real tem cartões clicáveis. */
+.arvore-interativa {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.arvore-interativa .pessoa {
+  cursor: pointer;
+}

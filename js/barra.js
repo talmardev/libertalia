@@ -2,7 +2,10 @@
 
 (function (NLK) {
   // Ligações de cada lado da esfera armilar. Acrescentar páginas novas aqui.
-  const ESQUERDA = [{ pagina: 'inicio', texto: 'Início', href: 'index.html' }];
+  const ESQUERDA = [
+    { pagina: 'inicio', texto: 'Início', href: 'index.html' },
+    { pagina: 'familia', texto: 'Família Real', href: 'familia.html' },
+  ];
   const DIREITA = [{ pagina: 'assembleia', texto: 'Assembleia do Reino', href: 'assembleia.html' }];
 
   const barra = document.getElementById('barra');
