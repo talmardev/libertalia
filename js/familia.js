@@ -19,6 +19,20 @@
   const simulador = document.getElementById('simulador');
   if (simulador) NLK.criarSimulador(simulador, familia, NLK.dadosFamilia);
 
+  // Retratos pequenos, um por pessoa que tenha retrato. Pedem-se logo, para já estarem prontos quando
+  // a ficha abre, e a mesma imagem volta a ser usada de cada vez.
+  const retratos = {};
+  familia.pessoas.forEach((pessoa) => {
+    if (!pessoa.retrato) return;
+    retratos[pessoa.id] = NLK.criar('img', {
+      class: 'ficha-retrato',
+      src: pessoa.retrato,
+      alt: 'Retrato de ' + pessoa.nomeCompleto,
+      width: '480',
+      height: '720',
+    });
+  });
+
   // Em ecrãs estreitos a ficha é uma gaveta fixa por baixo do ecrã (ver familia.css).
   const gaveta = window.matchMedia('(max-width: 720px)');
 
@@ -61,16 +75,28 @@
       )
     );
 
-    ficha.textContent = '';
-    [
-      NLK.criar('button', { class: 'ficha-fechar', type: 'button', 'aria-label': 'Fechar' }, [iconeFechar()]),
+    const detalhes = [
       NLK.criar('div', { class: 'ficha-cabecalho' }, [
         coroa ? NLK.criar('span', { class: 'ficha-coroa' }, [coroa]) : null,
         NLK.criar('p', { class: 'ficha-nome' }, [dados.nome]),
       ]),
       NLK.criar('p', { class: 'ficha-titulo' }, [dados.titulo]),
       linhas,
-    ].forEach((no) => ficha.appendChild(no));
+    ];
+    const retrato = retratos[id] || null;
+
+    ficha.textContent = '';
+    ficha.appendChild(
+      NLK.criar('button', { class: 'ficha-fechar', type: 'button', 'aria-label': 'Fechar' }, [iconeFechar()])
+    );
+    // Com retrato, o texto vai numa coluna ao lado dele. Sem retrato, a ficha fica como sempre foi.
+    if (retrato) {
+      ficha.appendChild(retrato);
+      ficha.appendChild(NLK.criar('div', { class: 'ficha-texto' }, detalhes));
+    } else {
+      detalhes.forEach((no) => ficha.appendChild(no));
+    }
+    ficha.classList.toggle('com-retrato', retrato !== null);
     ficha.classList.toggle('fixada', fixada);
   }
 

@@ -8,6 +8,8 @@ window.NLK = window.NLK || {};
 NLK.dadosFamilia = {
   // nome: uma ou duas linhas do cartão. sexo: 'm' ou 'f'. morte: null se vive. linha: 0 é a de cima.
   // x: centro do cartão na árvore, em píxeis (os dois cônjuges ficam a 190 de distância).
+  // retrato (opcional): JPG pequeno (480x720) em media/retratos/ficha, com o id da pessoa como nome
+  // (por exemplo ficha/joana.jpg), que aparece ao lado esquerdo da ficha. Sem retrato, a ficha é a normal.
   pessoas: [
     { id: 'charlotte', nome: ['Charlotte'], sexo: 'f', nasc: 1892, morte: 1947, local: 'Inglaterra',
       linha: 0, x: 606 },
@@ -38,9 +40,11 @@ NLK.dadosFamilia = {
       linha: 3, x: 1126 },
 
     { id: 'julia', nome: ['Júlia Moura'], sexo: 'f', nasc: 1984, morte: null, local: 'Libertalia',
-      linha: 4, x: 131 },
+      linha: 4, x: 131,
+      retrato: 'media/retratos/ficha/julia.jpg' },
     { id: 'edwards3', nome: ['D. Edwards III'], sexo: 'm', nasc: 1979, morte: null, local: 'Libertalia',
-      linha: 4, x: 321 },
+      linha: 4, x: 321,
+      retrato: 'media/retratos/ficha/edwards3.jpg' },
     { id: 'clara', nome: ['Clara'], sexo: 'f', nasc: 1983, morte: null, local: 'Libertalia',
       linha: 4, x: 467 },
     { id: 'lucas', nome: ['Lucas'], sexo: 'm', nasc: 1986, morte: null, local: 'Libertalia',
@@ -53,7 +57,8 @@ NLK.dadosFamilia = {
       linha: 4, x: 1105 },
 
     { id: 'joana', nome: ['Joana de', 'Lourenço'], sexo: 'f', nasc: 2004, morte: null, local: 'Libertalia',
-      linha: 5, x: 78 },
+      linha: 5, x: 78,
+      retrato: 'media/retratos/ficha/joana.jpg' },
     { id: 'ricardo', nome: ['Ricardo de', 'Lourenço'], sexo: 'm', nasc: 2007, morte: null, local: 'Libertalia',
       linha: 5, x: 226 },
     { id: 'goncalo', nome: ['Gonçalo de', 'Lourenço'], sexo: 'm', nasc: 2010, morte: null, local: 'Libertalia',

@@ -171,6 +171,101 @@
   display: flex;
 }
 
+/* Ficha com retrato: o retrato fica encostado ao lado esquerdo, de alto a baixo, e o texto à direita.
+   Quem não tem retrato mantém a ficha de cima. O :not([hidden]) impede que o flex vença o hidden.
+   Os tamanhos vêm a seguir (computador, a partir de 721px) e no fim do ficheiro (gaveta, até 720px). */
+
+.ficha.com-retrato {
+  padding: 0;
+}
+
+.ficha.com-retrato:not([hidden]) {
+  display: flex;
+}
+
+.ficha-retrato {
+  display: block;
+  flex: none;
+  align-self: stretch;
+  height: auto;
+  border-radius: 11px 0 0 11px;
+  background: #eef1fb;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.ficha-texto {
+  flex: 1;
+  min-width: 0;
+  padding: 16px 18px 14px;
+}
+
+/* No computador a ficha com retrato é cerca de 30% maior do que a normal, para se ver melhor o retrato. */
+
+@media (min-width: 721px) {
+  .ficha.com-retrato {
+    width: 610px;
+    border-radius: 14px;
+  }
+
+  .ficha.com-retrato .ficha-retrato {
+    width: 195px;
+    border-radius: 13px 0 0 13px;
+  }
+
+  .ficha.com-retrato .ficha-texto {
+    padding: 21px 23px 18px;
+  }
+
+  .ficha.com-retrato .ficha-cabecalho {
+    gap: 16px;
+    padding-right: 36px;
+  }
+
+  .ficha.com-retrato .ficha-coroa {
+    width: 52px;
+  }
+
+  .ficha.com-retrato .ficha-nome {
+    font-size: 1.7rem;
+  }
+
+  .ficha.com-retrato .ficha-titulo {
+    margin-top: 8px;
+    font-size: 1.3rem;
+  }
+
+  .ficha.com-retrato .ficha-linhas {
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 16px;
+  }
+
+  .ficha.com-retrato .ficha-linha {
+    gap: 21px;
+  }
+
+  .ficha.com-retrato .ficha-linha dt {
+    font-size: 0.9rem;
+  }
+
+  .ficha.com-retrato .ficha-linha dd {
+    font-size: 1.2rem;
+  }
+
+  .ficha.com-retrato .ficha-fechar {
+    top: 10px;
+    right: 10px;
+    width: 42px;
+    height: 42px;
+  }
+
+  .ficha.com-retrato .ficha-fechar svg {
+    width: 23px;
+    height: 23px;
+  }
+}
+
 /* Linha de sucessão: o Rei por cima e, por baixo, os grupos da lista (três colunas em ecrãs largos). */
 
 .sucessao-cartao {
@@ -673,6 +768,38 @@
     max-height: 60vh;
     overflow-y: auto;
     overscroll-behavior: contain;
+  }
+
+  .ficha-retrato {
+    width: clamp(88px, 30vw, 132px);
+  }
+
+  .ficha-texto {
+    padding: 14px 14px 12px;
+  }
+
+  /* Com o retrato ao lado sobra pouca largura: o valor que não cabe passa, inteiro, para a linha de baixo. */
+  .ficha-texto .ficha-linha {
+    flex-wrap: wrap;
+    gap: 2px 12px;
+  }
+
+  .ficha-texto .ficha-linha dd {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 400px) {
+  .ficha-texto .ficha-cabecalho {
+    gap: 8px;
+  }
+
+  .ficha-texto .ficha-coroa {
+    width: 32px;
+  }
+
+  .ficha-texto .ficha-nome {
+    font-size: 1.125rem;
   }
 }
 
