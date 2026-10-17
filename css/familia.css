@@ -749,6 +749,16 @@
   .arvore-dica {
     display: block;
   }
+
+  /* A árvore rola por baixo do botão de descarregar: fica com uma faixa só dele, por cima. */
+  .arvore-cartao.com-descarga {
+    padding-top: 52px;
+  }
+
+  .arvore-cartao .botao-descarregar {
+    top: 8px;
+    right: 8px;
+  }
 }
 
 /* Em telemóvel a ficha é uma gaveta fixa por baixo do ecrã, para não tapar a árvore ao lado. */
@@ -818,6 +828,7 @@
   .pagina-cabecalho,
   .sucessao-cartao,
   .simulador-cartao,
+  .botao-descarregar,
   .ficha {
     display: none !important;
   }
@@ -833,7 +844,8 @@
     padding: 0;
   }
 
-  .arvore-cartao {
+  .arvore-cartao,
+  .arvore-cartao.com-descarga {
     padding: 0;
     border: 0;
     box-shadow: none;

@@ -15,6 +15,11 @@
   const sucessao = document.getElementById('sucessao');
   if (sucessao) NLK.criarSucessao(sucessao, familia);
 
+  // Botão redondo, no canto do cartão, que descarrega a árvore em PNG.
+  NLK.criarBotaoDescarregar(quadro.closest('.cartao'), 'Descarregar a árvore em PNG', () =>
+    NLK.descarregarArvore(familia)
+  );
+
   // O simulador, por baixo da lista, tem os seus próprios controlos.
   const simulador = document.getElementById('simulador');
   if (simulador) NLK.criarSimulador(simulador, familia, NLK.dadosFamilia);

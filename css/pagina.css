@@ -64,9 +64,64 @@
   font-size: 0.9375rem;
 }
 
+/* Botão redondo e meio transparente que descarrega a imagem do cartão (canto de cima à direita) */
+
+.com-descarga {
+  position: relative;
+}
+
+.com-descarga .cartao-cabecalho {
+  padding-right: 52px;
+}
+
+.botao-descarregar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(0, 34, 142, 0.25);
+  border-radius: 50%;
+  background: rgba(0, 34, 142, 0.06);
+  color: #00228e;
+  opacity: 0.7;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.botao-descarregar svg {
+  width: 20px;
+  height: 20px;
+}
+
+.botao-descarregar:hover,
+.botao-descarregar:focus-visible {
+  opacity: 1;
+  background: rgba(0, 34, 142, 0.12);
+}
+
+.botao-descarregar:disabled {
+  cursor: progress;
+  opacity: 0.45;
+}
+
 /* Ecrãs estreitos */
 
 @media (max-width: 640px) {
+  .botao-descarregar {
+    top: 8px;
+    right: 8px;
+  }
+
+  .com-descarga .cartao-cabecalho {
+    padding-right: 48px;
+  }
+
   .pagina {
     padding: 24px 12px 56px;
   }

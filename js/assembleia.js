@@ -13,6 +13,14 @@
   const legendaGoverno = document.getElementById('legenda-governo');
   const hemiciclo = NLK.criarHemiciclo(document.getElementById('hemiciclo'));
 
+  // Legislatura mostrada neste momento: é a que o botão de descarregar guarda em PNG.
+  let resumoAtual = null;
+  NLK.criarBotaoDescarregar(
+    document.getElementById('hemiciclo').closest('.cartao'),
+    'Descarregar a legislatura em PNG',
+    () => NLK.descarregarHemiciclo(resumoAtual)
+  );
+
   // hover: rato por cima. fixado: partido escolhido com um toque (ecrãs de toque).
   const estado = { indice: -1, hover: null, fixado: null };
   const entradas = [];
@@ -219,6 +227,7 @@
     estado.hover = null;
     estado.fixado = null;
     const resumo = NLK.resumirLegislatura(modelo, indice);
+    resumoAtual = resumo;
 
     entradas[indice].checked = true;
     centrarChip(entradas[indice]);
