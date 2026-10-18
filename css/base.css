@@ -129,6 +129,15 @@ a {
   border-bottom-color: #ffe14f;
 }
 
+/* Telemóvel deitado e tablets pequenos (641px a 680px): com duas ligações de cada lado a lista da
+   direita já não cabia numa linha, por isso o espaçamento aperta um pouco. */
+@media (min-width: 641px) and (max-width: 680px) {
+  .barra-ligacao {
+    padding: 8px 8px;
+    letter-spacing: 0.1em;
+  }
+}
+
 /* Menu lateral: só existe em telemóvel (até 640px), onde substitui as ligações da barra.
    No computador a barra é a de sempre. */
 

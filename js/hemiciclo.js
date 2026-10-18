@@ -389,9 +389,10 @@ window.NLK = window.NLK || {};
     contentor.appendChild(svg);
     contentor.appendChild(centro);
 
-    let dados = null; // { grupos: [{ id, cor, rotulo, lugares }], total, maioria, governo: [ids], rotuloTotal }
+    let dados = null; // { grupos: [{ id, cor, rotulo, lugares }], total, maioria, governo: [ids], rotuloTotal, semMaioria }
     let larguraDesenhada = 0;
-    let destaque = null;
+    let destaque = []; // ids dos grupos destacados
+    let rotuloDestaque = null; // nome do conjunto destacado (por exemplo, uma nação), se houver
     let circulos = {};
     let tamanhos = null; // tamanhos máximos do texto do centro, em pixéis
 
@@ -450,25 +451,45 @@ window.NLK = window.NLK || {};
       }
     }
 
+    // Sem destaque, o centro mostra o total. Com destaque, a soma dos lugares dos grupos e o nome do
+    // conjunto (ou, num grupo só, o nome dele). A cor do número só se usa num grupo sozinho.
     function atualizarCentro() {
-      const grupo = destaque ? grupoPorId(destaque) : null;
-      numero.textContent = NLK.formatarInteiro(grupo ? grupo.lugares : dados.total);
-      nome.textContent = grupo ? grupo.rotulo : dados.rotuloTotal;
-      pintarNumero(grupo ? grupo.cor : null);
+      const grupos = destaque.map(grupoPorId);
+      if (grupos.length === 0) {
+        numero.textContent = NLK.formatarInteiro(dados.total);
+        nome.textContent = dados.rotuloTotal;
+        pintarNumero(null);
+      } else {
+        numero.textContent = NLK.formatarInteiro(grupos.reduce((soma, g) => soma + g.lugares, 0));
+        nome.textContent = rotuloDestaque !== null ? rotuloDestaque : grupos.map((g) => g.rotulo).join(', ');
+        pintarNumero(grupos.length === 1 && rotuloDestaque === null ? grupos[0].cor : null);
+      }
       ajustarCentro();
     }
 
     function aplicarDestaque() {
       Object.keys(circulos).forEach((id) => {
-        circulos[id].forEach((c) => c.classList.toggle('destaque', id === destaque));
+        const destacado = destaque.indexOf(id) >= 0;
+        circulos[id].forEach((c) => c.classList.toggle('destaque', destacado));
       });
-      svg.classList.toggle('com-destaque', destaque !== null);
+      svg.classList.toggle('com-destaque', destaque.length > 0);
       atualizarCentro();
+    }
+
+    // Ids de grupos que existem, sem repetições. Aceita um id, uma lista ou um conjunto de ids.
+    function idsValidos(ids) {
+      const lista = typeof ids === 'string' ? [ids] : ids ? Array.from(ids) : [];
+      return lista.filter((id, i) => lista.indexOf(id) === i && grupoPorId(id) !== null);
     }
 
     function desenhar() {
       const largura = Math.floor(contentor.getBoundingClientRect().width);
-      if (!dados || largura < 40) return;
+      if (!dados) return;
+      // Contentor escondido: fica por desenhar e desenha-se quando voltar a ter largura.
+      if (largura < 40) {
+        larguraDesenhada = 0;
+        return;
+      }
       larguraDesenhada = largura;
 
       const g = calcular(dados.total, largura, margemTopo);
@@ -506,8 +527,10 @@ window.NLK = window.NLK || {};
       // Governo: uma linha fechada à volta dos lugares dos seus partidos.
       if (dados.governo.length > 0) svg.appendChild(recintosDoGoverno(g));
 
-      // Sem governo definido: linha da maioria, que separa a metade esquerda da direita.
-      const contorno = dados.governo.length > 0 ? [] : calcularContorno(g, Math.floor(dados.total / 2));
+      // Sem governo definido: linha da maioria, que separa a metade esquerda da direita. Quem pede
+      // "semMaioria" (por exemplo numa votação, onde a linha não quer dizer nada) fica sem ela.
+      const semLinha = dados.governo.length > 0 || dados.semMaioria;
+      const contorno = semLinha ? [] : calcularContorno(g, Math.floor(dados.total / 2));
       if (contorno.length > 0) {
         const fim = contorno[contorno.length - 1];
         svg.appendChild(
@@ -553,7 +576,8 @@ window.NLK = window.NLK || {};
       // Substitui os dados e redesenha. Esquece qualquer destaque anterior.
       definir(novosDados) {
         dados = Object.assign({ governo: [] }, novosDados);
-        destaque = null;
+        destaque = [];
+        rotuloDestaque = null;
         const descricao = dados.grupos.map((g) => g.rotulo + ' ' + g.lugares).join(', ');
         svg.setAttribute(
           'aria-label',
@@ -561,12 +585,17 @@ window.NLK = window.NLK || {};
         );
         desenhar();
       },
-      // Destaca um partido (pelo id) e mostra os seus dados ao centro. Sem id, mostra o total.
-      destacar(id) {
+      // Destaca um ou mais partidos e mostra ao centro a soma dos seus lugares. "ids" é o id de um
+      // partido, uma lista ou um conjunto de ids; sem ids, mostra o total. "rotulo" é o nome do
+      // conjunto (por exemplo, uma nação) e, sem ele, o centro mostra o nome do partido.
+      destacar(ids, rotulo) {
         if (!dados) return;
-        const novo = id && circulos[id] ? id : null;
-        if (novo === destaque) return;
-        destaque = novo;
+        const novos = idsValidos(ids);
+        const novoRotulo = novos.length > 0 && rotulo ? String(rotulo) : null;
+        const igual = novos.length === destaque.length && novos.every((id, i) => id === destaque[i]);
+        if (igual && novoRotulo === rotuloDestaque) return;
+        destaque = novos;
+        rotuloDestaque = novoRotulo;
         aplicarDestaque();
       },
     };

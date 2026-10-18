@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#00228e">
+  <meta name="description" content="Os deputados da ASAF e o resultado de cada votação, em hemiciclo.">
+  <title>ASAF · New Libertalia Kingdom</title>
+  <link rel="icon" type="image/png" href="media/esferaarmilar.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pagina.css">
+  <link rel="stylesheet" href="css/hemiciclo.css">
+  <link rel="stylesheet" href="css/asaf.css">
+</head>
+<body data-pagina="asaf">
+  <header class="barra" id="barra"></header>
+
+  <main class="pagina" id="conteudo">
+    <div class="pagina-cabecalho">
+      <h1 class="pagina-titulo">ASAF</h1>
+      <p class="pagina-subtitulo">Os deputados das nações representadas e o resultado de cada votação.</p>
+    </div>
+
+    <noscript>
+      <p class="aviso">Esta página precisa de JavaScript para mostrar o hemiciclo e as tabelas.</p>
+    </noscript>
+
+    <div class="separadores" role="tablist" aria-label="Vista" id="separadores">
+      <button type="button" class="separador" role="tab" id="separador-votacoes" aria-controls="painel-votacoes" aria-selected="true">Votações</button>
+      <button type="button" class="separador" role="tab" id="separador-deputados" aria-controls="painel-deputados" aria-selected="false" tabindex="-1">Deputados</button>
+    </div>
+
+    <div role="tabpanel" id="painel-votacoes" aria-labelledby="separador-votacoes">
+      <fieldset class="seletor" id="caixa-votacao">
+        <legend class="seletor-titulo">Votação</legend>
+        <div class="seletor-lista" id="seletor-votacao"></div>
+      </fieldset>
+      <fieldset class="seletor seletor-proposta" id="caixa-proposta">
+        <legend class="seletor-titulo">Proposta</legend>
+        <div class="seletor-lista" id="seletor-proposta"></div>
+      </fieldset>
+
+      <section class="cartao" aria-labelledby="titulo-proposta">
+        <div class="cartao-cabecalho">
+          <h2 class="cartao-titulo" id="titulo-proposta"></h2>
+          <p class="cartao-meta" id="meta-proposta"></p>
+        </div>
+        <p class="votacao-estado" id="estado-votacao"></p>
+        <div class="hemiciclo" id="hemiciclo-votos"></div>
+        <ul class="legenda-hemiciclo" id="legenda-votos"></ul>
+        <details class="proposta" id="proposta">
+          <summary>Ler a proposta</summary>
+          <div class="proposta-texto" id="texto-proposta"></div>
+        </details>
+      </section>
+
+      <section class="cartao" aria-labelledby="titulo-tabela-votos">
+        <div class="cartao-cabecalho">
+          <h2 class="cartao-titulo" id="titulo-tabela-votos">Como votou cada nação</h2>
+          <p class="cartao-meta">Clique ou toque numa nação para ver os partidos e os seus lugares no hemiciclo.</p>
+        </div>
+        <div class="tabela-rolavel">
+          <table class="tabela-asaf" id="tabela-votos">
+            <thead>
+              <tr>
+                <th scope="col" class="col-nome">Nação</th>
+                <th scope="col">Deputados</th>
+                <th scope="col">A favor</th>
+                <th scope="col">Contra</th>
+                <th scope="col">Abstenção</th>
+                <th scope="col" class="col-falta">Em falta</th>
+                <th scope="col" class="col-barra"><span class="so-leitor">Resumo</span></th>
+              </tr>
+            </thead>
+            <tbody id="corpo-votos"></tbody>
+            <tfoot id="rodape-votos"></tfoot>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <div role="tabpanel" id="painel-deputados" aria-labelledby="separador-deputados" hidden>
+      <fieldset class="seletor" id="caixa-legislatura" hidden>
+        <legend class="seletor-titulo">Legislatura</legend>
+        <div class="seletor-lista" id="seletor-legislatura"></div>
+      </fieldset>
+
+      <section class="cartao" aria-labelledby="titulo-deputados">
+        <div class="cartao-cabecalho">
+          <h2 class="cartao-titulo" id="titulo-deputados"></h2>
+        </div>
+        <div class="hemiciclo" id="hemiciclo-deputados"></div>
+        <ul class="legenda-hemiciclo legenda-aliancas" id="legenda-aliancas"></ul>
+      </section>
+
+      <section class="cartao" aria-labelledby="titulo-tabela-deputados">
+        <div class="cartao-cabecalho">
+          <h2 class="cartao-titulo" id="titulo-tabela-deputados">Deputados por nação</h2>
+          <p class="cartao-meta">Clique ou toque numa nação para ver os partidos e os seus lugares no hemiciclo.</p>
+        </div>
+        <div class="tabela-rolavel">
+          <table class="tabela-asaf tabela-deputados" id="tabela-deputados">
+            <thead>
+              <tr>
+                <th scope="col" class="col-nome">Nação</th>
+                <th scope="col">Deputados</th>
+                <th scope="col" class="col-influencia">Influência</th>
+              </tr>
+            </thead>
+            <tbody id="corpo-deputados"></tbody>
+            <tfoot id="rodape-deputados"></tfoot>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="rodape" id="rodape"></footer>
+
+  <script src="js/util.js" defer></script>
+  <script src="js/barra.js" defer></script>
+  <script src="js/rodape.js" defer></script>
+  <script src="js/dados-asaf.js" defer></script>
+  <script src="js/modelo-asaf.js" defer></script>
+  <script src="js/hemiciclo.js" defer></script>
+  <script src="js/exportar.js" defer></script>
+  <script src="js/exportar-hemiciclo.js" defer></script>
+  <script src="js/exportar-asaf.js" defer></script>
+  <script src="js/asaf.js" defer></script>
+</body>
+</html>

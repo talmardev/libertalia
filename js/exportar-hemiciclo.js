@@ -2,6 +2,7 @@
 
 // Imagem PNG de uma legislatura: título, hemiciclo com o total ao centro, governo e partidos.
 // O hemiciclo é desenhado de novo numa largura fixa, por isso a imagem não depende do ecrã.
+// As peças comuns ficam em NLK.imagemHemiciclo, para a imagem da ASAF (js/exportar-asaf.js).
 (function (NLK) {
   const LARGURA = 1000; // largura do hemiciclo na imagem
   const MARGEM = 40;
@@ -21,11 +22,13 @@
   const amostra = () => ({ tipo: 'amostra' });
   const folga = (largura) => ({ tipo: 'folga', largura });
 
+  function medirTexto(conteudo, peso, tamanho, fonte) {
+    tela.font = peso + ' ' + tamanho + 'px ' + fonte;
+    return tela.measureText(conteudo).width;
+  }
+
   function larguraDe(parte, fonte) {
-    if (parte.tipo === 'texto') {
-      tela.font = (parte.negrito ? '700 ' : '400 ') + TAMANHO_LEGENDA + 'px ' + fonte;
-      return tela.measureText(parte.conteudo).width;
-    }
+    if (parte.tipo === 'texto') return medirTexto(parte.conteudo, parte.negrito ? 700 : 400, TAMANHO_LEGENDA, fonte);
     if (parte.tipo === 'bolinha') return DIAMETRO + 6;
     if (parte.tipo === 'amostra') return AMOSTRA + 8;
     return parte.largura;
@@ -133,14 +136,14 @@
     ]);
   }
 
-  // Desenha a legislatura numa largura fixa e devolve o SVG do hemiciclo, a altura e o texto do centro.
-  function prepararHemiciclo(resumo) {
+  // Desenha os dados numa largura fixa e devolve o SVG do hemiciclo, a altura e o texto do centro.
+  function prepararHemiciclo(dados, margemTopo) {
     const hospedeiro = NLK.criarHospedeiro(LARGURA);
     const contentor = NLK.criar('div', { class: 'hemiciclo' });
     hospedeiro.appendChild(contentor);
     try {
-      const hemiciclo = NLK.criarHemiciclo(contentor, { margemTopo: resumo.governo ? 12 : 40 });
-      hemiciclo.definir(NLK.dadosDoHemiciclo(resumo));
+      const hemiciclo = NLK.criarHemiciclo(contentor, { margemTopo });
+      hemiciclo.definir(dados);
       const caixa = contentor.getBoundingClientRect();
       const centro = ['.hemiciclo-numero', '.hemiciclo-nome'].map((seletor) => {
         const elemento = contentor.querySelector(seletor);
@@ -164,21 +167,60 @@
     }
   }
 
+  // O hemiciclo aninhado a partir de "topo" e, por cima, o texto do centro (o total).
+  function camadasDoHemiciclo(hemiciclo, topo, fonte) {
+    hemiciclo.svg.removeAttribute('class');
+    hemiciclo.svg.style.removeProperty('height');
+    hemiciclo.svg.setAttribute('x', MARGEM);
+    hemiciclo.svg.setAttribute('y', topo);
+    hemiciclo.svg.setAttribute('width', LARGURA);
+    hemiciclo.svg.setAttribute('height', hemiciclo.altura);
+    hemiciclo.svg.setAttribute('overflow', 'visible');
+
+    const camadas = [hemiciclo.svg];
+    hemiciclo.centro.forEach((parte) => {
+      camadas.push(
+        NLK.criarSvg(
+          'text',
+          {
+            x: MARGEM + parte.x,
+            y: topo + parte.y,
+            'text-anchor': 'middle',
+            'dominant-baseline': 'central',
+            'font-family': fonte,
+            'font-size': parte.tamanho,
+            'font-weight': parte.peso,
+            'letter-spacing': parte.espacamento,
+            fill: parte.cor,
+            style: 'font-variant-numeric: tabular-nums',
+          },
+          [parte.conteudo]
+        )
+      );
+    });
+    return camadas;
+  }
+
+  // O SVG da imagem: fundo branco e as camadas dadas. "fim" é onde acaba o último conteúdo.
+  function criarRaiz(camadas, fim) {
+    const largura = LARGURA + 2 * MARGEM;
+    const altura = fim + MARGEM - 10;
+    const raiz = NLK.criarSvg(
+      'svg',
+      { width: largura, height: altura, viewBox: '0 0 ' + largura + ' ' + altura },
+      [NLK.criarSvg('rect', { width: largura, height: altura, fill: '#ffffff' })].concat(camadas)
+    );
+    return { raiz, largura, altura };
+  }
+
   NLK.descarregarHemiciclo = function (resumo) {
     const fonte = window.getComputedStyle(document.body).fontFamily;
     const fonteTitulo = window.getComputedStyle(document.querySelector('.cartao-titulo')).fontFamily;
-    const hemiciclo = prepararHemiciclo(resumo);
+    const hemiciclo = prepararHemiciclo(NLK.dadosDoHemiciclo(resumo), resumo.governo ? 12 : 40);
 
     // Hemiciclo aninhado, por baixo do título.
     const baseTitulo = MARGEM + TAMANHO_TITULO - 6;
     const topoHemiciclo = baseTitulo + 20;
-    hemiciclo.svg.removeAttribute('class');
-    hemiciclo.svg.style.removeProperty('height');
-    hemiciclo.svg.setAttribute('x', MARGEM);
-    hemiciclo.svg.setAttribute('y', topoHemiciclo);
-    hemiciclo.svg.setAttribute('width', LARGURA);
-    hemiciclo.svg.setAttribute('height', hemiciclo.altura);
-    hemiciclo.svg.setAttribute('overflow', 'visible');
 
     const camadas = [
       NLK.criarSvg(
@@ -194,30 +236,7 @@
         },
         [resumo.legislatura.titulo]
       ),
-      hemiciclo.svg,
-    ];
-
-    // Total ao centro do hemiciclo.
-    hemiciclo.centro.forEach((parte) => {
-      camadas.push(
-        NLK.criarSvg(
-          'text',
-          {
-            x: MARGEM + parte.x,
-            y: topoHemiciclo + parte.y,
-            'text-anchor': 'middle',
-            'dominant-baseline': 'central',
-            'font-family': fonte,
-            'font-size': parte.tamanho,
-            'font-weight': parte.peso,
-            'letter-spacing': parte.espacamento,
-            fill: parte.cor,
-            style: 'font-variant-numeric: tabular-nums',
-          },
-          [parte.conteudo]
-        )
-      );
-    });
+    ].concat(camadasDoHemiciclo(hemiciclo, topoHemiciclo, fonte));
 
     // Legendas: o governo (se houver) e os partidos.
     const legendas = NLK.criarSvg('g');
@@ -228,14 +247,22 @@
     fim = desenharLinhas(legendas, distribuir(unidadesDosPartidos(resumo), 28, fonte), fim + (resumo.governo ? 10 : 18), fonte);
     camadas.push(legendas);
 
-    const largura = LARGURA + 2 * MARGEM;
-    const altura = fim + MARGEM - 10;
-    const raiz = NLK.criarSvg(
-      'svg',
-      { width: largura, height: altura, viewBox: '0 0 ' + largura + ' ' + altura },
-      [NLK.criarSvg('rect', { width: largura, height: altura, fill: '#ffffff' })].concat(camadas)
-    );
+    const imagem = criarRaiz(camadas, fim);
     const id = resumo.legislatura.id.replace(/[^a-z0-9]+/g, '-');
-    return NLK.descarregarSvgComoPng(raiz, largura, altura, 'assembleia-' + id + '.png');
+    return NLK.descarregarSvgComoPng(imagem.raiz, imagem.largura, imagem.altura, 'assembleia-' + id + '.png');
+  };
+
+  // Peças comuns às imagens de hemiciclos.
+  NLK.imagemHemiciclo = {
+    LARGURA,
+    MARGEM,
+    TAMANHO_TITULO,
+    COR_TITULO,
+    COR_FORTE,
+    COR_TEXTO,
+    medirTexto,
+    preparar: prepararHemiciclo,
+    camadas: camadasDoHemiciclo,
+    criarRaiz,
   };
 })(window.NLK);

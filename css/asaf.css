@@ -1,0 +1,492 @@
+/* Página da ASAF. Os estilos partilhados com as outras páginas (coluna, título, cartões, seletor,
+   bolinha e sigla) estão em pagina.css e o hemiciclo em hemiciclo.css. */
+
+/* Separadores: Votações e Deputados */
+
+.separadores {
+  display: inline-flex;
+  gap: 4px;
+  margin-top: 32px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #e9edfa;
+}
+
+.separador {
+  min-height: 40px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #00228e;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.separador:hover {
+  background: rgba(0, 34, 142, 0.08);
+}
+
+.separador[aria-selected="true"] {
+  background: #00228e;
+  color: #ffe14f;
+}
+
+.separador:focus-visible {
+  outline: 3px solid #00228e;
+  outline-offset: 2px;
+}
+
+[role="tabpanel"]:focus-visible {
+  outline: none;
+}
+
+.seletor-proposta {
+  margin-top: 0;
+}
+
+/* Estado da votação, por cima do hemiciclo */
+
+.votacao-estado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 4px 0 0;
+  color: #3b4566;
+}
+
+.selo {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.selo-aprovada {
+  background: #e4f4ea;
+  color: #17803d;
+}
+
+.selo-rejeitada {
+  background: #fdecea;
+  color: #b3261e;
+}
+
+.selo-em-curso {
+  background: #fff4d6;
+  color: #8a6100;
+}
+
+/* Legenda por baixo do hemiciclo: votos ou alianças */
+
+.legenda-hemiciclo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 22px;
+  max-width: 1000px;
+  margin: 16px auto 0;
+  padding: 0;
+  list-style: none;
+  color: #3b4566;
+}
+
+.legenda-hemiciclo li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legenda-hemiciclo strong {
+  color: #101b3d;
+  font-variant-numeric: tabular-nums;
+}
+
+.legenda-hemiciclo .bolinha {
+  width: 12px;
+  height: 12px;
+}
+
+/* Legenda das alianças: ao passar, tocar ou focar num item, o hemiciclo destaca os lugares da aliança. */
+
+.legenda-aliancas {
+  gap: 4px 2px;
+}
+
+.legenda-aliancas li {
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease;
+}
+
+.legenda-aliancas li.destaque {
+  background: #eef1fb;
+}
+
+.legenda-aliancas li:focus-visible {
+  outline: 3px solid #00228e;
+  outline-offset: 0;
+}
+
+/* Texto da proposta */
+
+.proposta {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #ece8db;
+}
+
+.proposta summary {
+  display: inline-block;
+  padding: 6px 2px;
+  color: #00228e;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.proposta summary:focus-visible {
+  outline: 3px solid #00228e;
+  outline-offset: 2px;
+}
+
+.proposta-texto {
+  max-width: 72ch;
+  margin-top: 8px;
+  color: #232c4b;
+  line-height: 1.65;
+}
+
+.proposta-texto p {
+  margin: 0 0 1em;
+  white-space: pre-line;
+}
+
+.proposta-texto p:last-child {
+  margin-bottom: 0;
+}
+
+/* Tabelas: uma linha por nação, que abre nos partidos */
+
+.tabela-rolavel {
+  margin-top: 8px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #c9d0e6 transparent;
+}
+
+.tabela-asaf {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabela-asaf th {
+  padding: 10px 12px;
+  border-bottom: 2px solid #dcd7c6;
+  color: #5a6482;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: right;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tabela-asaf td {
+  padding: 11px 12px;
+  border-bottom: 1px solid #ece8db;
+  text-align: right;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.tabela-asaf th.col-nome,
+.tabela-asaf td.col-nome {
+  text-align: left;
+}
+
+.tabela-asaf tbody tr,
+.tabela-asaf tfoot tr {
+  background: #ffffff;
+  transition: background-color 0.15s ease;
+}
+
+.tabela-asaf tbody tr.destaque {
+  background: #eef1fb;
+}
+
+.tabela-asaf tbody tr:focus-visible {
+  outline-offset: -3px;
+}
+
+.tabela-asaf tbody .linha-nacao td {
+  font-weight: 600;
+}
+
+.tabela-asaf tbody .linha-partido {
+  background: #fafaf6;
+}
+
+.tabela-asaf tbody .linha-partido td {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  font-size: 0.9375rem;
+}
+
+.tabela-asaf tbody .linha-partido td.col-nome {
+  padding-left: 36px;
+}
+
+.tabela-asaf tbody .linha-partido[hidden] {
+  display: none;
+}
+
+.tabela-asaf tfoot td {
+  border-top: 2px solid #dcd7c6;
+  border-bottom: 0;
+  color: #101b3d;
+  font-weight: 700;
+}
+
+.tabela-asaf .zero {
+  color: #aab0c4;
+  font-weight: 400;
+}
+
+.tabela-asaf.sem-falta .col-falta {
+  display: none;
+}
+
+.tabela-deputados {
+  min-width: 420px;
+}
+
+.tabela-deputados.sem-influencia .col-influencia {
+  display: none;
+}
+
+.col-barra {
+  width: 120px;
+}
+
+/* Botão que abre e fecha os partidos de uma nação */
+
+.nacao-botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: #101b3d;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nacao-botao::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid #5a6482;
+  border-bottom: 2px solid #5a6482;
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+}
+
+.nacao-botao[aria-expanded="true"]::before {
+  transform: rotate(45deg);
+}
+
+.nacao-botao:focus-visible {
+  outline: 3px solid #00228e;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.partido-nome {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.partido-voto {
+  display: none;
+  color: #5a6482;
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+/* Barra pequena com a proporção dos votos de uma nação */
+
+.barra-votos {
+  display: flex;
+  width: 100px;
+  height: 8px;
+  margin-left: auto;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #ece8db;
+}
+
+.barra-votos span {
+  display: block;
+  height: 100%;
+}
+
+/* Tablets: a barra dos votos é só um enfeite e não cabe ao lado dos números. */
+
+@media (min-width: 641px) and (max-width: 900px) {
+  .tabela-asaf .col-barra {
+    display: none;
+  }
+
+  .tabela-asaf {
+    min-width: 480px;
+  }
+}
+
+/* Ecrãs estreitos */
+
+@media (max-width: 640px) {
+  .separadores {
+    display: flex;
+    margin-top: 24px;
+  }
+
+  .separador {
+    flex: 1 1 0;
+    padding: 0 12px;
+  }
+
+  .legenda-hemiciclo {
+    gap: 6px 16px;
+    font-size: 0.9375rem;
+  }
+
+  .legenda-aliancas {
+    gap: 2px 0;
+  }
+
+  .legenda-aliancas li {
+    padding: 6px 8px;
+  }
+
+  /* A tabela passa a linhas empilhadas: nação e deputados em cima, votos por baixo. */
+  .tabela-rolavel {
+    overflow-x: visible;
+  }
+
+  .tabela-asaf,
+  .tabela-deputados {
+    min-width: 0;
+  }
+
+  .tabela-asaf,
+  .tabela-asaf tbody,
+  .tabela-asaf tfoot {
+    display: block;
+  }
+
+  .tabela-asaf thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .tabela-asaf tbody tr,
+  .tabela-asaf tfoot tr {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: center;
+    gap: 8px 12px;
+    padding: 12px 4px;
+    border-bottom: 1px solid #ece8db;
+  }
+
+  .tabela-asaf tfoot tr {
+    border-top: 2px solid #dcd7c6;
+    border-bottom: 0;
+  }
+
+  .tabela-asaf td,
+  .tabela-asaf tfoot td {
+    padding: 0;
+    border: 0;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .tabela-asaf td:empty {
+    display: none;
+  }
+
+  .tabela-asaf td.col-nome {
+    grid-column: 1 / 4;
+  }
+
+  .tabela-asaf td:nth-child(2) {
+    grid-column: 4;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  .tabela-asaf td[data-rotulo]::after {
+    content: attr(data-rotulo);
+    display: block;
+    color: #5a6482;
+    font-size: 0.6875rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .tabela-asaf td.col-influencia,
+  .tabela-asaf td.col-barra {
+    grid-column: 1 / -1;
+    width: auto;
+  }
+
+  .tabela-asaf tbody .linha-partido {
+    padding: 8px 4px 8px 24px;
+  }
+
+  .tabela-asaf tbody .linha-partido td.col-nome {
+    padding-left: 0;
+  }
+
+  .tabela-asaf tbody .linha-partido td {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  /* Nas linhas dos partidos o voto vem escrito ao lado da sigla, por isso as células dos votos saem. */
+  .tabela-asaf tbody .linha-partido td[data-rotulo] {
+    display: none;
+  }
+
+  .partido-voto {
+    display: inline;
+  }
+
+  .barra-votos {
+    width: 100%;
+    margin-left: 0;
+  }
+}

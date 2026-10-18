@@ -6,7 +6,10 @@
     { pagina: 'inicio', texto: 'Início', href: 'index.html' },
     { pagina: 'familia', texto: 'Família Real', href: 'familia.html' },
   ];
-  const DIREITA = [{ pagina: 'assembleia', texto: 'Assembleia do Reino', href: 'assembleia.html' }];
+  const DIREITA = [
+    { pagina: 'assembleia', texto: 'Assembleia do Reino', href: 'assembleia.html' },
+    { pagina: 'asaf', texto: 'ASAF', href: 'asaf.html' },
+  ];
 
   const barra = document.getElementById('barra');
   if (!barra) return;
