@@ -33,18 +33,10 @@
   }
 
   // Destaque partilhado entre um hemiciclo, a sua tabela e a sua legenda. Cada elemento que o aciona
-  // leva data-destaque com a chave de uma seleção: um partido, uma nação ou uma aliança. Rato:
-  // destaque ao passar (num lugar do hemiciclo dos Deputados, o da aliança do partido). Toque: fixa a
-  // seleção, toca de novo ou fora para libertar. Teclado: focar o elemento destaca-o.
-
-  let ultimoPonteiro = 'mouse';
-  document.addEventListener(
-    'pointerdown',
-    (e) => {
-      ultimoPonteiro = e.pointerType;
-    },
-    true
-  );
+  // leva data-destaque com a chave de uma seleção: um partido, uma nação ou uma aliança. Rato: destaque
+  // ao passar (num lugar do hemiciclo dos Deputados, o da aliança do partido). Clique ou toque: fixa a
+  // seleção, que fica mesmo que o rato saia ou a página role; clicar de novo, fora ou Esc liberta.
+  // Teclado: focar o elemento destaca-o.
 
   // Uma seleção diz que partidos destacar ("ids") e o nome que o centro do hemiciclo mostra. Sem
   // nome, o centro mostra o do partido.
@@ -70,7 +62,10 @@
     const chaveDe = (selecao) => (selecao ? selecao.chave : null);
 
     function aplicar() {
-      const selecao = estado.hover !== null ? estado.hover : estado.fixado;
+      // O que está fixado manda sobre o rato, para o destaque não mudar quando a página rola por baixo
+      // do cursor. O teclado manda sempre, para quem navega com Tab ver onde está.
+      const fixadoManda = estado.fixado !== null && !(estado.porFoco && estado.hover !== null);
+      const selecao = fixadoManda ? estado.fixado : estado.hover;
       const chave = chaveDe(selecao);
       hemiciclo.destacar(selecao ? selecao.ids : null, selecao ? selecao.rotulo : null);
       listas.forEach((lista) => {
@@ -110,8 +105,9 @@
       elemento.addEventListener('pointerleave', (e) => {
         if (e.pointerType === 'mouse') apontar(null);
       });
+      // Só cliques ou toques a sério (detail 0 é o Enter ou o espaço no teclado, que já destaca pelo foco).
       elemento.addEventListener('click', (e) => {
-        if (ultimoPonteiro !== 'mouse') alternarFixado(obterSelecao(e.target));
+        if (e.detail > 0) alternarFixado(obterSelecao(e.target));
       });
     }
 
@@ -129,6 +125,13 @@
 
     document.addEventListener('click', (e) => {
       if (estado.fixado !== null && !e.target.closest('.hemiciclo, .tabela-asaf, .legenda-aliancas')) {
+        estado.fixado = null;
+        aplicar();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && estado.fixado !== null) {
         estado.fixado = null;
         aplicar();
       }
@@ -410,34 +413,22 @@
   }
 
   function construirTabelaDeputados(resumo) {
-    porId('tabela-deputados').classList.toggle('sem-influencia', !resumo.ultima);
-
     preencherCorpo(porId('corpo-deputados'), resumo.porNacao, (nacao) => {
       const partidosTr = nacao.partidos.map((l) =>
-        linhaDoPartido(destaqueDeputados.registar(selecaoDoPartido(l.partido.id)), l.partido, l.partido.cor, [
-          numero(l.lugares),
-          NLK.criar('td', { class: 'col-influencia' }),
-        ])
+        linhaDoPartido(destaqueDeputados.registar(selecaoDoPartido(l.partido.id)), l.partido, l.partido.cor, [numero(l.lugares)])
       );
       const nacaoTr = linhaDaNacao(
         nacao.nacao,
         destaqueDeputados.registar(selecaoDaNacao(nacao)),
-        [numero(nacao.lugares), numero(nacao.influencia, 'col-influencia', 'Influência')],
+        [numero(nacao.lugares)],
         partidosTr
       );
       return { nacaoTr, partidosTr };
     });
 
-    const influenciaTotal = resumo.porNacao.reduce((s, n) => s + n.influencia, 0);
     const rodape = porId('rodape-deputados');
     rodape.textContent = '';
-    rodape.appendChild(
-      NLK.criar('tr', {}, [
-        NLK.criar('td', { class: 'col-nome' }, ['Total']),
-        numero(resumo.total),
-        numero(influenciaTotal, 'col-influencia', 'Influência'),
-      ])
-    );
+    rodape.appendChild(NLK.criar('tr', {}, [NLK.criar('td', { class: 'col-nome' }, ['Total']), numero(resumo.total)]));
   }
 
   function mostrarDeputados(idLegislatura) {

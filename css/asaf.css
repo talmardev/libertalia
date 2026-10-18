@@ -271,10 +271,6 @@
   min-width: 420px;
 }
 
-.tabela-deputados.sem-influencia .col-influencia {
-  display: none;
-}
-
 .col-barra {
   width: 120px;
 }
@@ -457,7 +453,6 @@
     text-transform: uppercase;
   }
 
-  .tabela-asaf td.col-influencia,
   .tabela-asaf td.col-barra {
     grid-column: 1 / -1;
     width: auto;

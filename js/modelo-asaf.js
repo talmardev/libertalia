@@ -59,7 +59,7 @@ window.NLK = window.NLK || {};
   // Agrupa partidos por nação, da que tem mais lugares para a que tem menos (empate: ordem da folha).
   // "ids" são os partidos da nação que o hemiciclo desenha, para destacar a nação inteira.
   function agruparPorNacao(modelo, linhas) {
-    const grupos = modelo.nacoes.map((n, i) => ({ nacao: n.nome, influencia: n.influencia, ordem: i, partidos: [] }));
+    const grupos = modelo.nacoes.map((n, i) => ({ nacao: n.nome, ordem: i, partidos: [] }));
     const porNome = new Map(grupos.map((g) => [g.nacao, g]));
     linhas.forEach((linha) => porNome.get(linha.partido.nacao).partidos.push(linha));
     grupos.forEach((g) => {
@@ -94,7 +94,6 @@ window.NLK = window.NLK || {};
     const total = linhas.reduce((s, l) => s + l.lugares, 0);
     return {
       legislatura: modelo.legislaturas[indiceDaLegislatura(modelo, idLegislatura)],
-      ultima: idLegislatura === modelo.legislaturas[modelo.legislaturas.length - 1].id,
       total,
       linhas,
       aliancas: agruparPorAlianca(modelo, linhas),
@@ -213,12 +212,5 @@ window.NLK = window.NLK || {};
     const itens = NLK.votosAsaf.map((v) => ({ cor: v.cor, nome: v.nome, lugares: resumo.totais[v.codigo] }));
     if (resumo.totais.faltam > 0) itens.push({ cor: COR_FALTA, nome: 'Ainda não votaram', lugares: resumo.totais.faltam });
     return itens;
-  };
-
-  // A votação mais recente que já tem todos os votos. Sem nenhuma, a mais recente de todas.
-  NLK.votacaoRecenteAsaf = function (modelo) {
-    const decididas = modelo.votacoes.filter((v) => NLK.resumirVotacaoAsaf(modelo, v).estado !== 'em-curso');
-    const lista = decididas.length > 0 ? decididas : modelo.votacoes;
-    return lista.length > 0 ? lista[lista.length - 1] : null;
   };
 })(window.NLK);
