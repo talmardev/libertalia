@@ -263,8 +263,43 @@
   font-weight: 400;
 }
 
-.tabela-asaf.sem-falta .col-falta {
-  display: none;
+/* Coluna Voto: um partido mostra a bolinha e o nome do voto, uma nação mostra uma bolinha com o
+   número de deputados por voto. O nome do voto de uma nação só se lê em ecrãs estreitos. */
+
+.tabela-asaf th.col-voto,
+.tabela-asaf td.col-voto {
+  padding-left: 28px;
+  text-align: left;
+}
+
+.voto-par {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 16px;
+}
+
+.voto-par:last-child {
+  margin-right: 0;
+}
+
+.voto-par .bolinha {
+  width: 12px;
+  height: 12px;
+}
+
+.voto-par.zero .bolinha {
+  opacity: 0.35;
+}
+
+.voto-nome {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 .tabela-deputados {
@@ -443,9 +478,29 @@
     text-align: right;
   }
 
-  .tabela-asaf td[data-rotulo]::after {
-    content: attr(data-rotulo);
-    display: block;
+  /* Nação e total: os votos ficam numa linha por baixo, cada um com o seu nome escrito. */
+  .tabela-asaf td.col-voto {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 8px 12px;
+    padding-left: 0;
+  }
+
+  .voto-par {
+    flex-wrap: wrap;
+    margin-right: 0;
+  }
+
+  .voto-nome {
+    position: static;
+    width: auto;
+    height: auto;
+    flex-basis: 100%;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
     color: #5a6482;
     font-size: 0.6875rem;
     font-weight: 400;
@@ -471,8 +526,8 @@
     padding-bottom: 0;
   }
 
-  /* Nas linhas dos partidos o voto vem escrito ao lado da sigla, por isso as células dos votos saem. */
-  .tabela-asaf tbody .linha-partido td[data-rotulo] {
+  /* Nas linhas dos partidos o voto vem escrito ao lado da sigla, por isso a célula do voto sai. */
+  .tabela-asaf tbody .linha-partido td.col-voto {
     display: none;
   }
 

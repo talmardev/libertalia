@@ -16,20 +16,35 @@
     return NLK.criar('span', { class: 'bolinha', estilo: { backgroundColor: cor } });
   }
 
-  // Célula numérica: o zero fica esmaecido. O rótulo só se vê em ecrãs estreitos, onde a tabela
-  // passa a linhas empilhadas e já não tem cabeçalho.
-  function numero(n, classe, rotulo) {
-    const classes = (n === 0 ? 'zero ' : '') + (classe || '');
-    return NLK.criar('td', { class: classes.trim() || null, 'data-rotulo': rotulo || null }, [NLK.formatarInteiro(n)]);
+  // Célula numérica: o zero fica esmaecido.
+  function numero(n) {
+    return NLK.criar('td', { class: n === 0 ? 'zero' : null }, [NLK.formatarInteiro(n)]);
   }
 
-  // Célula do voto de um partido: só a do voto que deu leva o número, as outras ficam vazias.
-  function celulaVoto(deuEsteVoto, lugares, rotulo, classe) {
-    return NLK.criar(
-      'td',
-      { class: classe || null, 'data-rotulo': rotulo },
-      deuEsteVoto ? [NLK.formatarInteiro(lugares)] : []
-    );
+  // Célula "Voto" de um partido: a bolinha da cor do voto e o seu nome. O partido vota todo da mesma
+  // maneira, por isso o número de deputados fica só na coluna Deputados.
+  function celulaVotoDoPartido(voto) {
+    return NLK.criar('td', { class: 'col-voto' }, [
+      NLK.criar('span', { class: 'voto-par' }, [bolinha(voto.cor), NLK.criar('span', {}, [voto.nome])]),
+    ]);
+  }
+
+  // Bolinha com a cor do voto e o número de deputados. O nome do voto só se lê em ecrãs estreitos e
+  // nos leitores de ecrã (nos largos o título da bolinha chega).
+  function parDeVoto(cor, nome, n) {
+    return NLK.criar('span', { class: n === 0 ? 'voto-par zero' : 'voto-par', title: nome }, [
+      bolinha(cor),
+      NLK.criar('span', { class: 'voto-n' }, [NLK.formatarInteiro(n)]),
+      NLK.criar('span', { class: 'voto-nome' }, [nome]),
+    ]);
+  }
+
+  // Célula "Voto" de uma nação ou do total: um par por voto e, se houver quem ainda não votou, mais um.
+  // "contagens" tem F, C, A e faltam.
+  function celulaVotosDaNacao(contagens, comFalta) {
+    const pares = NLK.votosAsaf.map((v) => parDeVoto(v.cor, v.nome, contagens[v.codigo]));
+    if (comFalta) pares.push(parDeVoto(NLK.corFaltaAsaf, 'Em falta', contagens.faltam));
+    return NLK.criar('td', { class: 'col-voto' }, pares);
   }
 
   // Destaque partilhado entre um hemiciclo, a sua tabela e a sua legenda. Cada elemento que o aciona
@@ -310,30 +325,20 @@
 
   function construirTabelaVotos(resumo) {
     const t = resumo.totais;
-    porId('tabela-votos').classList.toggle('sem-falta', t.faltam === 0);
+    const comFalta = t.faltam > 0;
 
     preencherCorpo(porId('corpo-votos'), resumo.porNacao, (nacao) => {
       const partidosTr = nacao.partidos.map((l) =>
         linhaDoPartido(destaqueVotos.registar(selecaoDoPartido(l.partido.id)), l.partido, l.voto.cor, [
           numero(l.lugares),
-          celulaVoto(l.voto.codigo === 'F', l.lugares, 'A favor'),
-          celulaVoto(l.voto.codigo === 'C', l.lugares, 'Contra'),
-          celulaVoto(l.voto.codigo === 'A', l.lugares, 'Abstenção'),
-          celulaVoto(l.voto.codigo === '', l.lugares, 'Em falta', 'col-falta'),
+          celulaVotoDoPartido(l.voto),
           NLK.criar('td', { class: 'col-barra' }),
         ], l.voto.nome)
       );
       const nacaoTr = linhaDaNacao(
         nacao.nacao,
         destaqueVotos.registar(selecaoDaNacao(nacao)),
-        [
-          numero(nacao.lugares),
-          numero(nacao.F, null, 'A favor'),
-          numero(nacao.C, null, 'Contra'),
-          numero(nacao.A, null, 'Abstenção'),
-          numero(nacao.faltam, 'col-falta', 'Em falta'),
-          celulaBarra(nacao),
-        ],
+        [numero(nacao.lugares), celulaVotosDaNacao(nacao, comFalta), celulaBarra(nacao)],
         partidosTr
       );
       return { nacaoTr, partidosTr };
@@ -345,10 +350,7 @@
       NLK.criar('tr', {}, [
         NLK.criar('td', { class: 'col-nome' }, ['Total']),
         numero(t.total),
-        numero(t.F, null, 'A favor'),
-        numero(t.C, null, 'Contra'),
-        numero(t.A, null, 'Abstenção'),
-        numero(t.faltam, 'col-falta', 'Em falta'),
+        celulaVotosDaNacao(t, comFalta),
         NLK.criar('td', { class: 'col-barra' }),
       ])
     );
