@@ -1,38 +1,32 @@
 'use strict';
 
-// Bandeiras da página inicial: três mastros com a bandeira de Libertalia, em cascata, que sobem um a um.
-// Cada mastro começa deitado e roda 90 graus em torno da base (no fundo da secção) até ficar
-// de pé, e depois ondula ao vento. A 1.ª fica à frente e mais acima, a 2.ª atrás dela e mais
-// abaixo, e a 3.ª atrás da 2.ª e ainda mais abaixo. O grupo ocupa o "palco", um elemento vazio
-// que o CSS põe no sítio certo (à esquerda em ecrãs largos, por baixo do lema nos outros).
-// O controlador da página (inicio.js) reage aos acontecimentos da entrada.
+// Bandeiras da entrada: três mastros em cascata
 (function (NLK) {
   const tela = document.getElementById('bandeiras');
+  // palco: elemento vazio posto pelo CSS
   const palco = document.getElementById('palco');
   if (!tela || !palco || !tela.getContext) return;
 
   const ctx = tela.getContext('2d');
   const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Ritmo (ondas por segundo) e desfasamento do vento de cada bandeira, pela ordem em que sobem.
-  // O número de entradas é o número de bandeiras.
+  // Vento de cada bandeira (uma entrada por bandeira)
   const VENTO = [
     { ritmo: 0.6, fase: 0.0 },
     { ritmo: 0.7, fase: 1.9 },
     { ritmo: 0.65, fase: 3.4 },
   ];
 
-  // Tempos da entrada, em segundos: até a 1.ª começar a rodar, entre o arranque de duas
-  // bandeiras seguidas, e o que cada mastro demora a levantar-se.
-  const INICIO = 0.3;
-  const INTERVALO = 1.5;
-  const DURACAO_SUBIDA = 2.6;
+  // tempos da entrada, em segundos
+  const INICIO = 0.3; // até a 1.ª arrancar
+  const INTERVALO = 1.5; // entre arranques
+  const DURACAO_SUBIDA = 2.6; // de cada mastro
   const FIM_ENTRADA = INICIO + (VENTO.length - 1) * INTERVALO + DURACAO_SUBIDA;
 
-  // Cada bandeira de trás fica mais à direita e mais abaixo (fração da largura e da altura da bandeira).
+  // cada bandeira de trás desloca-se (fração do tamanho)
   const DESLOCAMENTO_X = 0.11;
   const DESLOCAMENTO_Y = 0.1;
-  // 1: o mastro começa deitado para a direita da base. -1: deitado para a esquerda.
+  // Sentido: 1 direita, -1 esquerda
   const SENTIDO = 1;
 
   const LARGURA_FATIA = 3; // pixéis
@@ -64,12 +58,12 @@
     return (1 - Math.cos(Math.PI * p)) / 2;
   }
 
-  // O inverso de suavizar: em que fração da subida o mastro já girou a fração g dos seus 90 graus.
+  // inverso de suavizar (fração g dos 90 graus)
   function progressoDoGiro(g) {
     return Math.acos(1 - 2 * limitar(g, 0, 1)) / Math.PI;
   }
 
-  // Medidas que dependem da largura da bandeira (a proporção vem da imagem).
+  // Medidas a partir da largura da bandeira
   function medidas(largura) {
     const altura = Math.round(largura * (imagem.naturalHeight / imagem.naturalWidth));
     const espessura = Math.max(3, largura * 0.016);
@@ -78,17 +72,17 @@
     return { largura, altura, espessura, raioPonta, folgaTopo };
   }
 
-  // Altura que um grupo de bandeiras ocupa, da bola do mastro ao fundo da bandeira mais baixa.
+  // altura do grupo, da bola ao fundo
   function alturaDoGrupo(m, quantas, deslocamentoY) {
     return m.raioPonta + m.folgaTopo + m.altura * (1 + (quantas - 1) * deslocamentoY);
   }
 
-  // Altura do grupo por cada pixel de largura da bandeira (para saber o que cabe na altura do palco).
+  // Altura do grupo por pixel de largura
   function alturaPorPixel(quantas, deslocamentoY) {
     return alturaDoGrupo(medidas(1000), quantas, deslocamentoY) / 1000;
   }
 
-  // Bandeira já redimensionada para o tamanho final, para as fatias saírem nítidas e baratas.
+  // imagem no tamanho final (fatias nítidas e baratas)
   function prepararImagem(largura, altura) {
     const copia = document.createElement('canvas');
     copia.width = Math.round(largura * escalaPixeis);
@@ -99,7 +93,7 @@
     return copia;
   }
 
-  // O grupo em cascata, o maior que couber no palco e centrado nele.
+  // Maior grupo que cabe no palco, centrado
   function planear(area) {
     const n = VENTO.length;
     const margem = Math.max(12, area.largura * 0.03);
@@ -161,9 +155,9 @@
         gradiente,
         imagem: copia,
         mastroX: mastro.x,
-        // Os mastros vão até ao fundo da secção, onde ficam as bases.
+        // mastros vão até ao fundo da secção
         comprimento: alturaTela - mastro.topo,
-        // Buffers reutilizados em cada quadro: deslocamento vertical, posição x e largura de cada fatia.
+        // Buffers reutilizados a cada quadro
         dy: new Array(fatias + 1).fill(0),
         xs: new Array(fatias + 1).fill(0),
         larguras: new Array(fatias).fill(0),
@@ -171,14 +165,14 @@
     );
   }
 
-  // Deslocamento vertical do tecido a uma fração u do comprimento (zero junto ao mastro).
+  // deslocamento vertical do tecido (zero no mastro)
   function onda(u, t, item, vento) {
     const fase = 2 * Math.PI * (u * ONDAS - t * item.ritmo) + item.fase;
     const amplitude = item.alturaBandeira * 0.085 * Math.pow(u, 1.2) * vento;
     return amplitude * (Math.sin(fase) + 0.35 * Math.sin(2.3 * fase + 1.3));
   }
 
-  // Desenha em coordenadas locais: origem na base do mastro, y para cima é negativo.
+  // Coordenadas locais: origem na base do mastro
   function desenharMastro(item) {
     const opacidade = ctx.globalAlpha;
     ctx.globalAlpha = opacidade * 0.75;
@@ -212,7 +206,7 @@
 
     for (let j = 0; j <= n; j += 1) dy[j] = onda(j / n, t, item, vento);
 
-    // O tecido não estica: quanto mais inclinada a fatia, menos largura ocupa no ecrã.
+    // o tecido não estica: fatia inclinada ocupa menos
     xs[0] = item.espessura / 2;
     for (let i = 0; i < n; i += 1) {
       const subida = dy[i + 1] - dy[i];
@@ -220,7 +214,7 @@
       xs[i + 1] = xs[i] + larguras[i];
     }
 
-    // Sombra suave, para o contorno se ler mesmo sobre o fundo claro.
+    // Sombra suave para ler o contorno
     ctx.beginPath();
     ctx.moveTo(xs[0], topoY + dy[0]);
     for (let j = 1; j <= n; j += 1) ctx.lineTo(xs[j], topoY + dy[j]);
@@ -237,7 +231,7 @@
     ctx.shadowOffsetX = 0;
     ctx.shadowOffsetY = 0;
 
-    // Cada fatia é um paralelogramo: a inclinação vem do deslocamento das fronteiras.
+    // cada fatia é um paralelogramo
     const larguraOrigem = item.imagem.width / n;
     for (let i = 0; i < n; i += 1) {
       const inclinacao = (dy[i + 1] - dy[i]) / larguras[i];
@@ -256,7 +250,7 @@
         larguras[i] + (sobreposicao ? 0.7 : 0),
         item.alturaBandeira
       );
-      // Luz vinda da esquerda: as fatias viradas para ela clareiam e as outras escurecem.
+      // Luz da esquerda: clareia ou escurece a fatia
       const luz = -inclinacao;
       if (Math.abs(luz) > 0.05) {
         ctx.fillStyle =
@@ -272,9 +266,9 @@
   function desenharItem(item, t) {
     const progresso = semMovimento ? 1 : limitar((t - item.inicio) / DURACAO_SUBIDA, 0, 1);
     if (progresso === 0) return;
-    // De 90 graus (mastro deitado) a 0 (de pé), em torno da base, que fica no fundo da secção.
+    // de 90 graus (deitado) a 0 (de pé)
     const angulo = SENTIDO * (Math.PI / 2) * (1 - suavizar(progresso));
-    // O vento sopra por rajadas e a bandeira enche à medida que sobe.
+    // Vento em rajadas, enche à medida que sobe
     const vento = (0.8 + 0.2 * Math.sin(0.45 * t + item.fase)) * (0.55 + 0.45 * progresso);
 
     ctx.setTransform(escalaPixeis, 0, 0, escalaPixeis, 0, 0);
@@ -290,11 +284,11 @@
   function desenhar(t) {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, tela.width, tela.height);
-    // De trás para a frente: a última bandeira primeiro, a 1.ª por cima de todas.
+    // desenha de trás para a frente
     for (let i = itens.length - 1; i >= 0; i -= 1) desenharItem(itens[i], t);
   }
 
-  // Avisa o controlador de cada marco da entrada (uma só vez por arranque).
+  // Avisa o controlador de cada marco
   function avisar(nome, indice) {
     if (typeof ouvintes[nome] === 'function') ouvintes[nome](indice);
   }
@@ -342,7 +336,7 @@
     terminou = false;
     anunciadas = [];
     if (semMovimento) {
-      // Sem movimento: bandeiras já içadas e paradas, e tudo o resto já à vista.
+      // sem movimento: bandeiras içadas e paradas
       desenhar(2);
       seguirEntrada(FIM_ENTRADA);
     } else {
@@ -351,23 +345,22 @@
   }
 
   NLK.bandeiras = {
-    // eventos: aoSubir(indice), quando a bandeira indice começa a subir, e aoTerminar().
+    // Eventos: aoSubir(indice) e aoTerminar()
     iniciar(eventos) {
       ouvintes = eventos || {};
       pedido = true;
       arrancar();
     },
-    // Milissegundos que faltam para o mastro da bandeira indice (0 é a 1.ª) completar a fração giro
-    // (0 a 1) dos seus 90 graus. Conta pelo relógio, mesmo com a secção fora do ecrã. Dá 0 se já
-    // completou, se não há movimento ou se a entrada ainda não arrancou.
+    // Milissegundos até o mastro girar a fração dada
     faltaParaGirar(indice, giro) {
+      // devolve 0 sem movimento ou antes de arrancar
       if (semMovimento || origem === null || indice < 0 || indice >= VENTO.length) return 0;
       const segundos = INICIO + indice * INTERVALO + progressoDoGiro(giro) * DURACAO_SUBIDA;
       return Math.max(0, origem + segundos * 1000 - performance.now());
     },
   };
 
-  // Ao mudar o tamanho da secção ou do palco, as bandeiras são calculadas de novo.
+  // recalcula se a secção ou o palco mudar
   const secao = tela.parentElement;
   const medidor = new ResizeObserver(() => {
     if (!imagem.naturalWidth) return;
@@ -385,7 +378,7 @@
     if (visivel) retomar();
   }).observe(secao);
 
-  // Com a imagem já em cache, o arranque pode ter começado antes deste aviso.
+  // imagem em cache: pode já ter arrancado
   imagem.addEventListener('load', () => {
     if (!iniciado) arrancar();
   });

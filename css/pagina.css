@@ -1,5 +1,4 @@
-/* Estilos partilhados pelas páginas interiores (Assembleia do Reino, ASAF e Família Real):
-   coluna central, título da página, aviso sem JavaScript, cartões, seletor, bolinha e sigla. */
+/* Estilos partilhados pelas páginas interiores */
 
 .pagina {
   width: 100%;
@@ -22,12 +21,49 @@
   color: #5a6482;
 }
 
+.estado-dados {
+  margin: 24px 0 0;
+  color: #5a6482;
+}
+
 .aviso {
   margin: 24px 0 0;
   padding: 12px 16px;
   border-radius: 8px;
   background: #fdecea;
   color: #8c1d18;
+}
+
+/* enquanto carrega, só o cabeçalho e o estado */
+
+.pagina[data-estado] > :not(.pagina-cabecalho):not(.estado-dados):not(noscript) {
+  display: none;
+}
+
+/* caixa de avisos sobre os dados */
+
+.avisos-dados {
+  margin: 0 0 24px;
+  padding: 12px 16px;
+  border: 1px solid #ecd9a0;
+  border-radius: 12px;
+  background: #fff8e1;
+  color: #5c4710;
+  font-size: 0.9375rem;
+}
+
+.avisos-dados summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.avisos-dados ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.avisos-dados li + li {
+  margin-top: 4px;
 }
 
 /* Cartões */
@@ -64,7 +100,7 @@
   font-size: 0.9375rem;
 }
 
-/* Seletor de opções (legislatura, votação, proposta): botões redondos de escolha única */
+/* seletor: botões redondos de escolha única */
 
 .seletor {
   min-width: 0;
@@ -133,7 +169,7 @@
   outline-offset: 2px;
 }
 
-/* Bolinha com a cor de um partido e sigla em etiqueta */
+/* Bolinha de partido e sigla em etiqueta */
 
 .bolinha {
   display: inline-block;
@@ -154,7 +190,7 @@
   letter-spacing: 0.04em;
 }
 
-/* Botão redondo e meio transparente que descarrega a imagem do cartão (canto de cima à direita) */
+/* botão de descarga, no canto do cartão */
 
 .com-descarga {
   position: relative;

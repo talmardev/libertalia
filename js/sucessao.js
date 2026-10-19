@@ -1,13 +1,12 @@
 'use strict';
 
-// Lista da linha de sucessão, por baixo da árvore: o Rei e, por grupos, a posição, o nome, o ano
-// de nascimento e se é Conselheiro de Estado. Vem dos mesmos dados da árvore.
+// Linha de sucessão, por baixo da árvore
 (function (NLK) {
   function criarAno(pessoa) {
     return NLK.criar('span', { class: 'sucessao-ano' }, ['n. ' + pessoa.nasc]);
   }
 
-  // Etiqueta "CE", com o texto por extenso para os leitores de ecrã. Quem não é conselheiro fica sem ela.
+  // etiqueta CE, por extenso para leitores
   function criarCe(pessoa) {
     if (!pessoa.ce) return null;
     return NLK.criar('span', { class: 'sucessao-ce' }, [
@@ -29,7 +28,7 @@
     ]);
   }
 
-  // "destaque": id da pessoa a realçar (a da simulação).
+  // destaque: id da pessoa a realçar
   function criarLinha(pessoa, destaque) {
     const nova = pessoa.id === destaque;
     const classe = 'sucessao-linha' + (pessoa.papel === 'herdeiro' ? ' sucessao-herdeiro' : '') + (nova ? ' sucessao-nova' : '');
@@ -54,7 +53,7 @@
     ]);
   }
 
-  // Legenda com os mesmos desenhos da lista: o ano de nascimento e a etiqueta CE.
+  // Legenda com os desenhos da lista
   function criarLegenda() {
     return NLK.criar('p', { class: 'sucessao-legenda' }, [
       NLK.criar('span', { class: 'sucessao-legenda-item' }, [
@@ -68,7 +67,7 @@
     ]);
   }
 
-  // opcoes.destaque: id de uma pessoa a realçar na lista (usado pelo simulador).
+  // opcoes.destaque: pessoa realçada pelo simulador
   NLK.criarSucessao = (contentor, familia, opcoes) => {
     const sucessao = familia.sucessao;
     const destaque = opcoes ? opcoes.destaque : null;

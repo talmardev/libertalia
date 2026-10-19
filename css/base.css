@@ -1,6 +1,4 @@
-/* Base comum: reposição, tipografia e barra de navegação.
-   Paleta: azul #00228e (igual ao dos logótipos), dourado #ffe14f e #e8be1a,
-   fundo #f7f5ee, texto #101b3d, texto suave #5a6482. */
+/* Base comum: reposição, tipografia e barra */
 
 *,
 *::before,
@@ -129,8 +127,7 @@ a {
   border-bottom-color: #ffe14f;
 }
 
-/* Telemóvel deitado e tablets pequenos (641px a 680px): com duas ligações de cada lado a lista da
-   direita já não cabia numa linha, por isso o espaçamento aperta um pouco. */
+/* 641px a 680px: ligações mais juntas para caber */
 @media (min-width: 641px) and (max-width: 680px) {
   .barra-ligacao {
     padding: 8px 8px;
@@ -138,8 +135,7 @@ a {
   }
 }
 
-/* Menu lateral: só existe em telemóvel (até 640px), onde substitui as ligações da barra.
-   No computador a barra é a de sempre. */
+/* Menu lateral: só em telemóvel (até 640px) */
 
 .barra-menu-botao,
 .menu-fundo,
@@ -238,7 +234,7 @@ a {
     outline-color: #ffe14f;
   }
 
-  /* Com o menu aberto a página por trás não se mexe. */
+  /* menu aberto: a página por trás não rola */
   html.menu-aberto,
   html.menu-aberto body {
     overflow: hidden;
@@ -256,7 +252,7 @@ a {
     transition-delay: 0s;
   }
 
-  /* O cabeçalho do menu tem a altura da barra, e o botão de fechar fica onde estava o dos três traços. */
+  /* cabeçalho do menu: mesma altura da barra */
   .menu-cabecalho {
     display: flex;
     align-items: center;
@@ -337,7 +333,7 @@ a {
   border-top: 3px solid #e8be1a;
 }
 
-/* Uma só linha: logótipos à esquerda, texto ao centro, ligações à direita. */
+/* uma linha: logótipos, texto ao centro, ligações */
 .rodape-conteudo {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -418,7 +414,7 @@ a {
   height: 22px;
 }
 
-/* Ecrãs estreitos: logótipos e ligações na primeira linha, texto por baixo. */
+/* ecrã estreito: texto passa para baixo */
 @media (max-width: 720px) {
   .rodape-conteudo {
     grid-template-columns: 1fr auto;

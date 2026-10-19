@@ -1,8 +1,6 @@
 'use strict';
 
-// Imagem PNG de uma legislatura: título, hemiciclo com o total ao centro, governo e partidos.
-// O hemiciclo é desenhado de novo numa largura fixa, por isso a imagem não depende do ecrã.
-// As peças comuns ficam em NLK.imagemHemiciclo, para a imagem da ASAF (js/exportar-asaf.js).
+// Imagem PNG de uma legislatura da Assembleia
 (function (NLK) {
   const LARGURA = 1000; // largura do hemiciclo na imagem
   const MARGEM = 40;
@@ -34,8 +32,7 @@
     return parte.largura;
   }
 
-  // Reparte as unidades (listas de partes que não se separam) por linhas de, no máximo, LARGURA.
-  // "espaco" é a distância entre unidades.
+  // reparte unidades por linhas (sem as partir)
   function distribuir(unidades, espaco, fonte) {
     const linhas = [];
     let atual = null;
@@ -52,7 +49,7 @@
     return linhas;
   }
 
-  // Desenha as linhas, centradas, a partir de "topo", e devolve o fim da última.
+  // Desenha linhas centradas, devolve o fim
   function desenharLinhas(destino, linhas, topo, fonte) {
     linhas.forEach((linha, i) => {
       const y = topo + i * LINHA + LINHA / 2;
@@ -108,7 +105,7 @@
     return topo + linhas.length * LINHA;
   }
 
-  // "Governo: A, B e C, com N deputados." em unidades que não se partem a meio.
+  // legenda do governo em unidades inteiras
   function unidadesDoGoverno(governo) {
     const partidos = governo.partidos;
     const unidades = [[amostra(), texto('Governo:', true)]];
@@ -126,7 +123,7 @@
     return unidades;
   }
 
-  // Um item por partido com lugares, pela ordem do hemiciclo: bolinha, nome e deputados.
+  // Um item por partido, pela ordem do hemiciclo
   function unidadesDosPartidos(resumo) {
     return resumo.hemiciclo.map((linha) => [
       bolinha(linha.partido.cor),
@@ -136,7 +133,7 @@
     ]);
   }
 
-  // Desenha os dados numa largura fixa e devolve o SVG do hemiciclo, a altura e o texto do centro.
+  // desenha em largura fixa; devolve SVG e altura
   function prepararHemiciclo(dados, margemTopo) {
     const hospedeiro = NLK.criarHospedeiro(LARGURA);
     const contentor = NLK.criar('div', { class: 'hemiciclo' });
@@ -167,7 +164,7 @@
     }
   }
 
-  // O hemiciclo aninhado a partir de "topo" e, por cima, o texto do centro (o total).
+  // Hemiciclo aninhado, com o texto do centro
   function camadasDoHemiciclo(hemiciclo, topo, fonte) {
     hemiciclo.svg.removeAttribute('class');
     hemiciclo.svg.style.removeProperty('height');
@@ -201,7 +198,7 @@
     return camadas;
   }
 
-  // O SVG da imagem: fundo branco e as camadas dadas. "fim" é onde acaba o último conteúdo.
+  // SVG da imagem: fundo branco e camadas
   function criarRaiz(camadas, fim) {
     const largura = LARGURA + 2 * MARGEM;
     const altura = fim + MARGEM - 10;

@@ -1,9 +1,6 @@
 'use strict';
 
-// Página inicial: cada declaração do lema aparece com a sua bandeira, a etiqueta "Desça para
-// continuar" aparece no fim da entrada, a mensagem de Sua Majestade surge ao descer e o ano da
-// mensagem vem do relógio de quem abre o site. Durante a entrada, sair para outra página espera
-// pelas bandeiras.
+// Página inicial: entrada animada e mensagem
 (function (NLK) {
   const inicio = document.getElementById('inicio');
   if (!inicio) return;
@@ -18,7 +15,7 @@
 
   // Marcos da entrada, avisados por bandeiras.js.
   const eventos = {
-    // Cada declaração aparece ao mesmo tempo que a sua bandeira começa a subir.
+    // frase aparece quando a sua bandeira sobe
     aoSubir(indice) {
       if (frases[indice]) mostrarFrase(frases[indice]);
     },
@@ -27,7 +24,7 @@
     },
   };
 
-  // Etiqueta para continuar: desce até à mensagem, por baixo da barra fixa.
+  // etiqueta desce até à mensagem
   if (descer) {
     descer.addEventListener('click', (evento) => {
       const alvo = document.getElementById('mensagem');
@@ -42,9 +39,7 @@
     });
   }
 
-  // Para dar tempo a ver as bandeiras a subir, um clique numa ligação para outra página, feito antes
-  // de a 2.ª bandeira girar 45 graus, só abre a página quando ela completar os 90 graus. Depois dos
-  // 45 graus os cliques funcionam como sempre. Não muda nada na interface.
+  // Cliques cedo esperam pela 2.ª bandeira
   const BANDEIRA_DE_REFERENCIA = 1; // a 2.ª
   const GIRO_LIVRE = 0.5; // 45 dos 90 graus
   const GIRO_COMPLETO = 1; // 90 graus
@@ -54,9 +49,7 @@
     return endereco.pathname.split('/').pop() || 'index.html';
   }
 
-  // A ligação em que se clicou, se o clique levaria a outra página neste separador. Ficam de fora as
-  // âncoras da própria página, as ligações para a página inicial, os novos separadores e os cliques
-  // com teclas (Ctrl, Maiúsculas...) que também os abrem.
+  // ligação clicada, se leva a outra página
   function ligacaoParaOutraPagina(evento) {
     const comTecla = evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey;
     if (evento.button !== 0 || comTecla) return null;
@@ -85,16 +78,15 @@
     },
     true
   );
-  // Se a página for deixada por outro meio (botão de voltar, endereço), o clique adiado cai: ao
-  // regressar (a página pode vir da cache do browser) não deve levar a lado nenhum.
+  // pagehide cancela o clique adiado (cache do browser)
   window.addEventListener('pagehide', () => window.clearTimeout(temporizador));
 
-  // Ano da mensagem: o do relógio do dispositivo de quem abre o site (NLK.anoAtual, em util.js).
+  // ano da mensagem vem de NLK.anoAtual
   document.querySelectorAll('.ano-atual').forEach((elemento) => {
     elemento.textContent = String(NLK.anoAtual());
   });
 
-  // A mensagem de Sua Majestade aparece quando chega ao ecrã.
+  // mensagem entra suave ao chegar ao ecrã
   const aRevelar = Array.from(document.querySelectorAll('.revelar'));
   if (semMovimento || !('IntersectionObserver' in window)) {
     aRevelar.forEach((elemento) => elemento.classList.add('visivel'));

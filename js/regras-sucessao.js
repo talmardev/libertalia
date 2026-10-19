@@ -1,12 +1,9 @@
 'use strict';
 
-// Regras da sucessão ao trono (artigo 7.º da Constituição) para o simulador: onde ficaria na linha
-// quem ainda não está na lista e quem seria Conselheiro de Estado. A lista do escritor manda: quem já
-// lá está nunca muda de ordem, e a pessoa nova entra logo a seguir à última que, pelo artigo, tem de
-// vir antes dela.
+// Regras do artigo 7.º para o simulador
 (function (NLK) {
   const MAIORIDADE = 18;
-  // Conselheiros de Estado: o Rei e a Consorte, sempre, e os 4 primeiros adultos da linha.
+  // Conselheiros: Rei, Consorte e 4 adultos da linha
   const CONSELHEIROS_DA_LINHA = 4;
   const ID_SIMULADO = 'hipotetico';
   const NOMES_SIMULADOS = { m: 'Hipotético Príncipe', f: 'Hipotética Princesa' };
@@ -15,8 +12,7 @@
     return familia.pessoas.find((pessoa) => pessoa.reinado && pessoa.reinado.fim === null) || null;
   }
 
-  // Anos de nascimento da cadeia de descendentes que vai de "raiz" até "pessoa" (sem a raiz), ou
-  // null se "pessoa" não descende de "raiz".
+  // anos da cadeia raiz até pessoa, ou null
   function descida(raiz, pessoa) {
     if (pessoa.pais.indexOf(raiz) >= 0) return [pessoa.nasc];
     for (let i = 0; i < pessoa.pais.length; i += 1) {
@@ -26,7 +22,7 @@
     return null;
   }
 
-  // O mesmo para o cônjuge ou parceiro de "pessoa" que descende de "raiz".
+  // o mesmo, via cônjuge ou parceiro
   function descidaDoParceiro(raiz, pessoa) {
     for (let i = 0; i < pessoa.conjuges.length; i += 1) {
       const via = descida(raiz, pessoa.conjuges[i]);
@@ -45,15 +41,9 @@
     return irmaos;
   }
 
-  // Chave de ordenação pelo artigo 7.º (quanto menor, mais perto do trono) e a regra que a deu:
-  //   1 descendentes do Rei, cada um seguido dos seus (alíneas a, e e f)
-  //   2 cônjuge do Rei (alínea b)
-  //   3 cônjuges e parceiros dos descendentes do Rei, pela ordem dos parceiros
-  //   4 ramo colateral: irmão do Rei, descendentes, cônjuge e parceiros dos descendentes (alínea c)
-  //   5 restantes ramos: primeiro quem nasceu na família, do mais velho ao mais novo e cada um seguido
-  //     dos seus descendentes; depois quem entrou por casamento, pela ordem do parceiro (alínea d)
-  //   6 quem está marcado como último na lista (só o D. João), sempre no fim: exceção ao artigo
+  // chave pelo artigo 7.º (menor chega primeiro)
   function chaveDe(familia, pessoa) {
+    // exceção: sempre em último
     if (pessoa.ultimo) return { chave: [6], regra: 'ultimo' };
 
     const rei = monarcaAtual(familia);
@@ -63,17 +53,21 @@
     if (direta) {
       let regra = 'filho-do-rei';
       if (direta.length > 1) regra = herdeiro && descida(herdeiro, pessoa) ? 'descendente-do-herdeiro' : 'descendente-do-rei';
+      // descendentes do Rei (a, e, f)
       return { chave: [1].concat(direta), regra };
     }
 
+    // consorte do Rei (b)
     if (rei.conjuges.indexOf(pessoa) >= 0) return { chave: [2], regra: 'consorte-do-rei' };
 
     const viaParceiro = descidaDoParceiro(rei, pessoa);
     if (viaParceiro) {
       const doHerdeiro = herdeiro !== null && pessoa.conjuges.indexOf(herdeiro) >= 0;
+      // parceiros dos descendentes
       return { chave: [3].concat(viaParceiro), regra: doHerdeiro ? 'consorte-do-herdeiro' : 'parceiro-de-descendente' };
     }
 
+    // ramo colateral (c)
     const irmaos = irmaosDe(rei);
     for (let i = 0; i < irmaos.length; i += 1) {
       const irmao = irmaos[i];
@@ -86,8 +80,7 @@
       if (parceiro) return { chave: base.concat(3, parceiro), regra: 'ramo-colateral' };
     }
 
-    // Restantes ramos: primeiro quem nasceu na família, cada um seguido dos seus descendentes, e depois
-    // quem entrou por casamento, pela ordem do parceiro.
+    // restantes ramos (d): família primeiro, depois casados
     const ramo = caminhoDoRamo(pessoa, rei);
     if (ramo) return { chave: [5, 0].concat(ramo), regra: 'restantes' };
     const doParceiro = pessoa.conjuges.map((conjuge) => caminhoDoRamo(conjuge, rei)).find(Boolean);
@@ -95,7 +88,7 @@
     return { chave: [5, 2, pessoa.nasc], regra: 'restantes' };
   }
 
-  // Compara duas chaves da esquerda para a direita (um prefixo vem antes).
+  // compara chaves da esquerda para a direita
   function comparar(a, b) {
     const n = Math.min(a.length, b.length);
     for (let i = 0; i < n; i += 1) {
@@ -104,8 +97,7 @@
     return a.length - b.length;
   }
 
-  // Lugar (a contar do zero) onde "novo" entra na linha: logo a seguir à última pessoa cuja chave
-  // não é maior do que a dele.
+  // entra após a última chave igual ou menor
   function indiceDeInsercao(familia, linha, novo) {
     const chaveNovo = chaveDe(familia, novo).chave;
     let indice = 0;
@@ -115,14 +107,13 @@
     return indice;
   }
 
-  // O Rei e a Consorte (a Rainha) são sempre Conselheiros de Estado.
+  // Rei e Consorte são sempre conselheiros
   function permanentesDe(familia) {
     const rei = monarcaAtual(familia);
     return [rei].concat(rei.conjuges.filter((conjuge) => conjuge.morte === null));
   }
 
-  // Conselheiros de Estado: o Rei e a Consorte (a Rainha), sempre, e os primeiros adultos da linha, sem
-  // contar os dois anteriores. Os menores são saltados.
+  // conselheiros da linha: só adultos, menores saltados
   function conselheirosDaLinha(familia, linha, ano) {
     const permanentes = permanentesDe(familia);
     const escolhidos = permanentes.slice();
@@ -137,7 +128,7 @@
     return escolhidos;
   }
 
-  // Antepassados de "pessoa" (ela incluída), cada um com a distância em gerações.
+  // antepassados (ela incluída) e distância em gerações
   function antepassados(pessoa) {
     const distancias = new Map();
     let atuais = [pessoa];
@@ -153,8 +144,7 @@
     return distancias;
   }
 
-  // Gerações do Rei até ao antepassado comum mais próximo ("acima") e dele até "pessoa" ("abaixo"), com
-  // esse antepassado, ou null se não têm antepassados comuns.
+  // gerações até ao antepassado comum (acima, abaixo)
   function distanciaAoRei(pessoa, rei) {
     const doRei = antepassados(rei);
     let melhor = null;
@@ -168,8 +158,7 @@
     return melhor;
   }
 
-  // Anos de nascimento da cadeia que vai do filho do antepassado comum com o Rei até "pessoa" (sem o
-  // antepassado), ou null se "pessoa" não descende de um antepassado comum com o Rei.
+  // anos da cadeia desde o antepassado comum
   function caminhoDoRamo(pessoa, rei) {
     const distancia = distanciaAoRei(pessoa, rei);
     return distancia && distancia.abaixo > 0 ? descida(distancia.ancestral, pessoa) : null;
@@ -177,7 +166,7 @@
 
   const ORDINAIS = ['', 'primeiro', 'segundo', 'terceiro', 'quarto', 'quinto'];
 
-  // Nome do parentesco de sangue com o Rei e, para os primos de outra geração, uma nota a seguir.
+  // nome do parentesco de sangue com o Rei
   function nomeDoParentesco(acima, abaixo, sexo) {
     const g = (masculino, feminino) => (sexo === 'f' ? feminino : masculino);
     if (acima === 0) {
@@ -206,8 +195,7 @@
     return texto.charAt(0).toLowerCase() + texto.slice(1);
   }
 
-  // Parentesco de "novo" com o Rei: { texto, grau }. Quem entra por casamento (sem antepassados) não é
-  // parente de sangue: é genro ou nora do Rei, se casa com um filho, ou cônjuge de um parente.
+  // parentesco com o Rei: texto e grau
   function parentescoComORei(familia, novo, membro) {
     const rei = monarcaAtual(familia);
     const monarca = rei.sexo === 'f' ? 'da Rainha' : 'do Rei';
@@ -221,6 +209,7 @@
       };
     }
 
+    // por casamento (sem sangue)
     const dele = distanciaAoRei(membro, rei);
     if (dele && dele.acima === 0 && dele.abaixo === 1) {
       return { texto: (novo.sexo === 'f' ? 'Nora ' : 'Genro ') + monarca, grau: '1.º grau por afinidade, linha reta' };
@@ -235,15 +224,13 @@
     return { texto: 'Sem parentesco ' + (rei.sexo === 'f' ? 'com a Rainha' : 'com o Rei'), grau: null };
   }
 
-  // Simula um nascimento ("nascimento") ou um casamento ("casamento") de um membro vivo.
-  // pedido: { tipo, membro (id), sexo ('m' ou 'f'), ano (o de hoje) }. Devolve a pessoa simulada com o
-  // lugar na linha, se seria Conselheiro de Estado, o que muda para os outros e a linha inteira.
+  // simula nascimento ou casamento de um membro vivo
   function simular(dados, pedido) {
     const copia = JSON.parse(JSON.stringify(dados));
     const membroDado = copia.pessoas.find((pessoa) => pessoa.id === pedido.membro);
     if (!membroDado) throw new Error('Simulador: membro desconhecido "' + pedido.membro + '"');
 
-    // O cônjuge simulado tem a idade do membro (só conta para ser adulto).
+    // cônjuge simulado tem a idade do membro
     copia.pessoas.push({
       id: ID_SIMULADO,
       nome: [NOMES_SIMULADOS[pedido.sexo]],
@@ -256,7 +243,7 @@
     });
 
     if (pedido.tipo === 'nascimento') {
-      // Os pais são o casal do membro ou, se não tem cônjuge, só ele.
+      // pais: o casal do membro, ou só ele
       const uniao =
         copia.unioes.find((u) => u.conjuges.length === 2 && u.conjuges.indexOf(pedido.membro) >= 0) ||
         copia.unioes.find((u) => u.conjuges.length === 1 && u.conjuges[0] === pedido.membro);
@@ -276,11 +263,11 @@
     const conselheiros = conselheirosDaLinha(familia, linha, pedido.ano);
     const conselheiro = conselheiros.indexOf(novo) >= 0;
     const menor = NLK.idadeDe(novo, pedido.ano) < MAIORIDADE;
-    // Pessoas à frente na linha, sem contar o Rei e a Rainha: com 4 ou mais, um menor nunca chega a conselheiro.
+    // quem está à frente (sem Rei nem Rainha)
     const permanentes = permanentesDe(familia);
     const aFrente = linha.slice(0, indice).filter((pessoa) => permanentes.indexOf(pessoa) < 0).length;
 
-    // O grupo da pessoa nova é o de quem fica logo antes dela.
+    // grupo igual ao de quem fica antes
     const grupoDe = {};
     familia.sucessao.grupos.forEach((grupo, i) => grupo.pessoas.forEach((pessoa) => { grupoDe[pessoa.id] = i; }));
     grupoDe[ID_SIMULADO] = indice > 0 ? grupoDe[linha[indice - 1].id] : 0;
@@ -302,11 +289,11 @@
       regra: chaveDe(familia, novo).regra,
       conselheiro,
       menor,
-      // "Aos 18 anos": ainda é menor, mas tem à frente menos de 4 pessoas, por isso chegaria a conselheiro.
+      // "Aos 18 anos" se ainda chegaria a conselheiro
       conselho: conselheiro ? 'Sim' : menor && aFrente < CONSELHEIROS_DA_LINHA ? 'Aos 18 anos' : 'Não',
       monarca: monarcaAtual(familia).sexo === 'f' ? 'Rainha' : 'Rei',
       parentesco: parentescoComORei(familia, novo, membro),
-      // Quem desce um lugar e quem entra ou sai dos Conselheiros de Estado, em relação à lista.
+      // quem desce e quem entra ou sai
       desceram: linhaBase.slice(indice),
       perdem: linhaBase.filter((pessoa) => pessoa.ce && conselheiros.indexOf(pessoa) < 0),
       ganham: linhaBase.filter((pessoa) => !pessoa.ce && conselheiros.indexOf(pessoa) >= 0),

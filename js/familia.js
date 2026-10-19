@@ -1,7 +1,6 @@
 'use strict';
 
-// Página da Família Real: desenha a árvore e mostra a ficha da pessoa ao passar o rato, ao tocar ou
-// ao focar com o teclado. Um clique ou toque fixa a ficha; outro clique, tocar fora ou Esc liberta-a.
+// Página da Família Real: árvore e ficha
 (function (NLK) {
   const raiz = document.getElementById('arvore');
   const quadro = document.getElementById('quadro');
@@ -11,21 +10,20 @@
   const familia = NLK.carregarFamilia(NLK.dadosFamilia);
   const arvore = NLK.criarArvore(raiz, familia);
 
-  // A lista da linha de sucessão, por baixo da árvore, não tem interação.
+  // lista de sucessão, sem interação
   const sucessao = document.getElementById('sucessao');
   if (sucessao) NLK.criarSucessao(sucessao, familia);
 
-  // Botão redondo, no canto do cartão, que descarrega a árvore em PNG.
+  // botão que descarrega a árvore em PNG
   NLK.criarBotaoDescarregar(quadro.closest('.cartao'), 'Descarregar a árvore em PNG', () =>
     NLK.descarregarArvore(familia)
   );
 
-  // O simulador, por baixo da lista, tem os seus próprios controlos.
+  // simulador com controlos próprios
   const simulador = document.getElementById('simulador');
   if (simulador) NLK.criarSimulador(simulador, familia, NLK.dadosFamilia);
 
-  // Retratos pequenos, um por pessoa que tenha retrato. Pedem-se logo, para já estarem prontos quando
-  // a ficha abre, e a mesma imagem volta a ser usada de cada vez.
+  // retratos pedidos logo, para não piscarem
   const retratos = {};
   familia.pessoas.forEach((pessoa) => {
     if (!pessoa.retrato) return;
@@ -38,10 +36,10 @@
     });
   });
 
-  // Em ecrãs estreitos a ficha é uma gaveta fixa por baixo do ecrã (ver familia.css).
+  // ecrã estreito: ficha em gaveta
   const gaveta = window.matchMedia('(max-width: 720px)');
 
-  // rato: pessoa sob o rato. foco: pessoa focada com o teclado. fixada: escolhida com um clique ou toque.
+  // rato, foco (teclado) e fixada (clique)
   const estado = { rato: null, foco: null, fixada: null };
   let exibida = null;
   let exibidaFixada = false;
@@ -66,7 +64,7 @@
   // Ficha
 
   function preencherFicha(id, fixada) {
-    // As idades dos vivos contam com o ano do relógio de quem abre o site.
+    // idades dos vivos: ano do relógio
     const dados = NLK.fichaDaPessoa(familia.porId[id], NLK.anoAtual());
     const coroa = NLK.criarIconeCoroa(dados.papel);
     const linhas = NLK.criar(
@@ -94,7 +92,7 @@
     ficha.appendChild(
       NLK.criar('button', { class: 'ficha-fechar', type: 'button', 'aria-label': 'Fechar' }, [iconeFechar()])
     );
-    // Com retrato, o texto vai numa coluna ao lado dele. Sem retrato, a ficha fica como sempre foi.
+    // com retrato, texto numa coluna ao lado
     if (retrato) {
       ficha.appendChild(retrato);
       ficha.appendChild(NLK.criar('div', { class: 'ficha-texto' }, detalhes));
@@ -105,7 +103,7 @@
     ficha.classList.toggle('fixada', fixada);
   }
 
-  // Põe a ficha por baixo do cartão (ou por cima, se não houver espaço), dentro do quadro.
+  // por baixo do cartão, ou por cima
   function posicionar(id) {
     if (gaveta.matches) {
       ficha.style.left = '';
@@ -125,7 +123,7 @@
     ficha.style.top = topo - caixaQuadro.top + 'px';
   }
 
-  // Na gaveta, se o cartão ficou tapado, a página sobe um pouco para o mostrar acima dela.
+  // gaveta tapou o cartão: a página sobe
   const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function garantirVisivel(id) {
@@ -184,7 +182,7 @@
     aplicar();
   }
 
-  // Rato: a ficha aparece ao passar por cima. Clique ou toque: fixa ou liberta.
+  // rato mostra, clique ou toque fixa
   arvore.svg.addEventListener('pointerover', (e) => {
     if (e.pointerType === 'mouse') apontar(idDe(e.target));
   });
@@ -196,7 +194,7 @@
     if (id !== null) alternarFixada(id);
   });
 
-  // Teclado: focar um cartão mostra a ficha, e Enter ou espaço fixam-na.
+  // Teclado: foco mostra, Enter ou espaço fixa
   arvore.svg.addEventListener('focusin', (e) => {
     if (!e.target.matches(':focus-visible')) return;
     estado.foco = idDe(e.target);
@@ -225,14 +223,14 @@
     if (e.key === 'Escape') libertar();
   });
 
-  // Se o ecrã mudar ou a árvore rolar na horizontal, o cartão mexe-se e a ficha acompanha-o.
+  // ficha acompanha o cartão ao rolar
   function reposicionar() {
     if (exibida !== null) posicionar(exibida);
   }
   window.addEventListener('resize', reposicionar);
   raiz.addEventListener('scroll', reposicionar, { passive: true });
 
-  // Em ecrãs estreitos a árvore rola na horizontal e começa a meio, onde está o trono.
+  // começa a meio, onde está o trono
   if (raiz.scrollWidth > raiz.clientWidth) {
     raiz.scrollLeft = (raiz.scrollWidth - raiz.clientWidth) / 2;
   }

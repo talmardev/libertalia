@@ -3,61 +3,23 @@
 window.NLK = window.NLK || {};
 
 (function (NLK) {
-  const COR_SEM_DEFINICAO = '#9aa3b2';
-  const TITULOS_ESPECIAIS = { constituintes: 'Assembleia Constituinte' };
+  const TOTAL = /^(total|totais|soma)$/;
 
-  // Lê CSV simples, com suporte a campos entre aspas.
-  function lerCsv(texto) {
-    const linhas = [];
-    let linha = [];
-    let campo = '';
-    let entreAspas = false;
-    for (let i = 0; i < texto.length; i += 1) {
-      const c = texto[i];
-      if (entreAspas) {
-        if (c === '"' && texto[i + 1] === '"') {
-          campo += '"';
-          i += 1;
-        } else if (c === '"') {
-          entreAspas = false;
-        } else {
-          campo += c;
-        }
-      } else if (c === '"') {
-        entreAspas = true;
-      } else if (c === ',') {
-        linha.push(campo);
-        campo = '';
-      } else if (c === '\n' || c === '\r') {
-        if (c === '\r' && texto[i + 1] === '\n') i += 1;
-        linha.push(campo);
-        campo = '';
-        linhas.push(linha);
-        linha = [];
-      } else {
-        campo += c;
-      }
-    }
-    if (campo !== '' || linha.length > 0) {
-      linha.push(campo);
-      linhas.push(linha);
-    }
-    return linhas.filter((l) => l.some((c) => c.trim() !== ''));
-  }
+  const tem = (objeto, chave) => Object.prototype.hasOwnProperty.call(objeto, chave);
 
-  // "Nome (SIGLA)" passa a nome e sigla. Parênteses com dígitos (anos) ficam no nome.
+  // separa "Nome (SIGLA)"; anos ficam no nome
   function separarNome(rotulo) {
     const partes = /^(.*?)\s*\(([^()0-9]+)\)\s*$/.exec(rotulo);
     return partes ? { nome: partes[1], sigla: partes[2].trim() } : { nome: rotulo, sigla: '' };
   }
 
-  // Célula vazia: null (partido inexistente). Zero: partido sem lugares.
-  function lerLugares(valor) {
-    const texto = (valor || '').trim();
+  // célula vazia: null; zero: sem lugares
+  function lerLugares(campo, linha, coluna, ficheiro, avisos) {
+    const texto = (campo || '').trim();
     if (texto === '') return null;
-    const n = Number(texto);
-    if (Number.isInteger(n) && n >= 0) return n;
-    console.warn('Assembleia: valor inválido "' + texto + '" ignorado.');
+    if (/^\d+$/.test(texto)) return Number(texto);
+    const onde = ficheiro + ', célula ' + NLK.csv.referencia(linha, coluna);
+    avisos.avisar(onde + ': «' + texto + '» não é um número de deputados (ignorado).');
     return null;
   }
 
@@ -78,15 +40,13 @@ window.NLK = window.NLK || {};
     return texto;
   }
 
-  function criarLegislatura(rotuloBruto) {
-    const rotulo = rotuloBruto.trim();
+  function criarLegislatura(rotulo, titulos) {
     const id = rotulo.toLowerCase();
     const numerica = /^\d+$/.test(rotulo);
-    return { id, rotulo, numerica, titulo: TITULOS_ESPECIAIS[id] || rotulo };
+    return { id, rotulo, numerica, titulo: tem(titulos, id) ? titulos[id] : rotulo };
   }
 
-  // Colunas com ano são numeradas pela ordem (I, II, ...) e vão do ano da coluna ao ano da seguinte.
-  // A última não tem fim conhecido: fica "desde" o seu ano.
+  // Numeração romana; a última fica "desde"
   function nomearLegislaturas(legislaturas) {
     let numero = 0;
     legislaturas.forEach((legislatura, i) => {
@@ -99,42 +59,131 @@ window.NLK = window.NLK || {};
     });
   }
 
-  // Remove o BOM que alguns editores põem no início do CSV.
-  function semBom(texto) {
-    return texto.charCodeAt(0) === 0xfeff ? texto.slice(1) : texto;
+  // cor da configuração, por rótulo, sigla ou nome
+  function corDoPartido(cores, rotulo, sigla, nome, avisos) {
+    const chave = [rotulo, sigla, nome].find((c) => c !== '' && tem(cores, c));
+    if (chave !== undefined) return cores[chave];
+    avisos.avisar('O partido «' + rotulo + '» não tem cor em js/configuracao.js (usa-se uma cor automática).');
+    return NLK.corAutomatica(rotulo);
   }
 
-  NLK.carregarAssembleia = function (csv, cores, governos) {
-    const linhas = lerCsv(semBom(csv));
-    const legislaturas = linhas[0].slice(1).map(criarLegislatura);
+  // colunas com título (as sem título só avisam)
+  function lerColunas(linhas, ficheiro, config, avisos) {
+    const csv = NLK.csv;
+    const cabecalho = linhas[0];
+    const largura = Math.max.apply(null, linhas.map((linha) => linha.length));
+    const colunas = [];
+    const ids = new Set();
+    for (let k = 1; k < largura; k += 1) {
+      const rotulo = csv.semTravessoes(csv.celula(cabecalho, k));
+      if (rotulo === '') {
+        if (linhas.slice(1).some((linha) => csv.celula(linha, k) !== '')) {
+          avisos.avisar(ficheiro + ': a coluna ' + csv.letraDaColuna(k) + ' tem valores mas não tem título (ignorada).');
+        }
+        continue;
+      }
+      const legislatura = criarLegislatura(rotulo, config.titulos);
+      if (ids.has(legislatura.id)) {
+        avisos.avisar(ficheiro + ', célula ' + csv.referencia(cabecalho, k) + ': a legislatura «' + rotulo + '» está repetida (ignorada).');
+        continue;
+      }
+      ids.add(legislatura.id);
+      colunas.push({ coluna: k, legislatura });
+    }
+    return colunas;
+  }
+
+  // um partido por linha; totais ficam fora
+  function lerLinhasDePartidos(linhas, colunas, ficheiro, avisos) {
+    const csv = NLK.csv;
+    const brutos = [];
+    linhas.slice(1).forEach((campos) => {
+      const rotulo = csv.semTravessoes(csv.celula(campos, 0));
+      if (rotulo === '') {
+        if (colunas.some(({ coluna }) => csv.celula(campos, coluna) !== '')) {
+          avisos.avisar(ficheiro + ', linha ' + campos.numero + ': há valores sem o nome do partido (linha ignorada).');
+        }
+        return;
+      }
+      if (TOTAL.test(csv.simplificar(rotulo))) {
+        avisos.anotar(ficheiro + ', linha ' + campos.numero + ': linha de total ignorada.');
+        return;
+      }
+      if (brutos.some((b) => b.rotulo === rotulo)) {
+        avisos.avisar(ficheiro + ', linha ' + campos.numero + ': o partido «' + rotulo + '» aparece duas vezes.');
+      }
+      const valores = colunas.map(({ coluna }) => lerLugares(campos[coluna], campos, coluna, ficheiro, avisos));
+      brutos.push({ rotulo, valores });
+    });
+    return brutos;
+  }
+
+  // lê o CSV e regista os avisos
+  NLK.lerAssembleia = function (texto, avisos) {
+    const csv = NLK.csv;
+    const config = NLK.configuracao.assembleia;
+    const ficheiro = NLK.configuracao.ficheiros.assembleia.split('/').pop();
+    // cabeçalho: primeira linha com duas células
+    const todas = csv.ler(texto);
+    const linhas = todas.slice(Math.max(0, todas.findIndex((l) => l.filter((c) => c.trim() !== '').length >= 2)));
+    if (linhas.length < 2) throw csv.erroDeDados(ficheiro + ' não tem legislaturas e partidos.');
+
+    const colunas = lerColunas(linhas, ficheiro, config, avisos);
+    if (colunas.length === 0) throw csv.erroDeDados(ficheiro + ' não tem colunas de legislaturas.');
+    const brutos = lerLinhasDePartidos(linhas, colunas, ficheiro, avisos);
+
+    // coluna sem nenhum lugar ainda não existe
+    const mantidas = colunas
+      .map((_, i) => i)
+      .filter((i) => brutos.reduce((soma, b) => soma + (b.valores[i] || 0), 0) > 0);
+    colunas.forEach((c, i) => {
+      if (!mantidas.includes(i)) avisos.anotar(ficheiro + ': a legislatura ' + c.legislatura.rotulo + ' ainda não tem lugares.');
+    });
+    if (mantidas.length === 0) throw csv.erroDeDados(ficheiro + ' não tem nenhuma legislatura com deputados.');
+
+    const legislaturas = mantidas.map((i) => colunas[i].legislatura);
     nomearLegislaturas(legislaturas);
     legislaturas.forEach((legislatura) => {
-      legislatura.governo = (governos && governos[legislatura.rotulo]) || null;
+      legislatura.governo = tem(config.governos, legislatura.rotulo) ? config.governos[legislatura.rotulo] : null;
     });
-    const partidos = linhas.slice(1).map((campos, indice) => {
-      const rotulo = campos[0].trim();
-      const { nome, sigla } = separarNome(rotulo);
+
+    const partidos = brutos.map((bruto, indice) => {
+      const { nome, sigla } = separarNome(bruto.rotulo);
       return {
         id: 'p' + indice,
         indice,
-        rotulo,
+        rotulo: bruto.rotulo,
         nome,
         sigla,
-        cor: cores[indice] || COR_SEM_DEFINICAO,
-        lugares: legislaturas.map((_, k) => lerLugares(campos[k + 1])),
+        cor: corDoPartido(config.cores, bruto.rotulo, sigla, nome, avisos),
+        lugares: mantidas.map((i) => bruto.valores[i]),
       };
     });
-    if (cores.length !== partidos.length) {
-      console.warn('Assembleia: ' + partidos.length + ' partidos para ' + cores.length + ' cores.');
-    }
+
     legislaturas.forEach((legislatura) => {
       (legislatura.governo || []).forEach((sigla) => {
         if (!partidos.some((partido) => partido.sigla === sigla)) {
-          console.warn('Assembleia: sigla de governo "' + sigla + '" desconhecida em ' + legislatura.rotulo + '.');
+          avisos.avisar('Governo de ' + legislatura.rotulo + ': o partido «' + sigla + '» não existe no CSV (js/configuracao.js).');
         }
       });
     });
+    Object.keys(config.governos).forEach((ano) => {
+      if (!legislaturas.some((legislatura) => legislatura.rotulo === ano)) {
+        avisos.anotar('js/configuracao.js: há um governo para ' + ano + ', mas essa legislatura não está no CSV.');
+      }
+    });
     return { legislaturas, partidos };
+  };
+
+  // lê o CSV e devolve o modelo
+  NLK.carregarAssembleia = function () {
+    return NLK.csv.carregar(NLK.configuracao.ficheiros.assembleia).then((texto) => {
+      const avisos = NLK.criarAvisos();
+      const modelo = NLK.lerAssembleia(texto, avisos);
+      modelo.avisos = avisos.lista;
+      modelo.notas = avisos.notas;
+      return modelo;
+    });
   };
 
   // Compara os lugares com a legislatura anterior.
@@ -152,7 +201,7 @@ window.NLK = window.NLK || {};
     return linha;
   }
 
-  // Partidos do governo com lugares, pela ordem dada nos dados, e o total de deputados. Null sem governo definido.
+  // partidos do governo e total de lugares
   function resumirGoverno(legislatura, tabela) {
     if (!legislatura.governo) return null;
     const linhas = legislatura.governo
@@ -165,7 +214,7 @@ window.NLK = window.NLK || {};
     };
   }
 
-  // Resume uma legislatura: hemiciclo (ordem do CSV), tabela (mais lugares primeiro) e partidos sem lugares.
+  // Resume: hemiciclo, tabela e partidos sem lugares
   NLK.resumirLegislatura = function (modelo, indice) {
     const comLugares = [];
     const semLugares = [];
@@ -196,7 +245,7 @@ window.NLK = window.NLK || {};
     };
   };
 
-  // Os dados que o hemiciclo precisa para desenhar uma legislatura resumida (ver criarHemiciclo).
+  // dados que o hemiciclo precisa para desenhar
   NLK.dadosDoHemiciclo = function (resumo) {
     return {
       grupos: resumo.hemiciclo.map((linha) => ({

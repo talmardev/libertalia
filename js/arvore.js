@@ -1,13 +1,12 @@
 'use strict';
 
-// Árvore genealógica em SVG: um cartão por pessoa, fios dos casais e dos filhos e coroas.
-// Usada na página da Família Real e, sem interação, no cartão da página inicial.
+// Árvore genealógica em SVG, com interação opcional
 (function (NLK) {
   const LARGURA = 124;
   const ALTURA = 76;
   const PASSO_LINHA = 128; // distância vertical entre linhas de cartões
   const MARGEM = 16;
-  const TOPO = 32; // espaço para as coroas por cima da primeira linha
+  const TOPO = 32; // espaço para as coroas em cima
   const RAIO = 10;
 
   // Coroa dourada dos monarcas (38 x 24).
@@ -21,7 +20,7 @@
     ]);
   }
 
-  // Coroa de bronze do herdeiro, com pérolas (40 x 28). Sem cruz: Libertalia é um estado laico.
+  // Coroa do herdeiro, sem cruz (estado laico)
   function coroaHerdeiro() {
     const perolas = [
       [1.8, 9],
@@ -44,7 +43,7 @@
     );
   }
 
-  // Coroa de cada papel (só os monarcas e o herdeiro têm).
+  // coroa por papel (só monarca e herdeiro)
   NLK.criarCoroa = (papel) => (papel === 'monarca' ? coroaMonarca() : papel === 'herdeiro' ? coroaHerdeiro() : null);
 
   // Coroa sozinha, como ícone (ficha da pessoa).
@@ -53,10 +52,10 @@
     return coroa ? NLK.criarSvg('svg', { viewBox: '0 0 40 28', 'aria-hidden': 'true', focusable: 'false' }, [coroa]) : null;
   };
 
-  // Onde a coroa assenta, por cima do canto esquerdo do cartão.
+  // onde a coroa assenta no cartão
   const POSICAO_COROA = { monarca: 'translate(10 -22)', herdeiro: 'translate(8 -26)' };
 
-  // Posições dos nomes (linha de base) conforme o cartão tem uma ou duas linhas de nome.
+  // posição dos nomes de uma ou duas linhas
   const BASE_NOME = { 1: [27], 2: [22, 38] };
   const BASE_DATAS = 56;
   const BASE_LOCAL = 70;
@@ -65,7 +64,7 @@
     return TOPO + pessoa.linha * PASSO_LINHA;
   }
 
-  // Sombra suave dos cartões: um desfoque definido uma vez por árvore (o id não pode repetir-se).
+  // sombra dos cartões (id único por árvore)
   let contadorDeArvores = 0;
 
   function criarSombra() {
@@ -132,8 +131,7 @@
     return { grupo: NLK.criarSvg('g', atributos, [corpo]), fundo };
   }
 
-  // Fios de uma união: linha grossa entre os cônjuges (com o ano do casamento) e, a partir do meio
-  // dela (ou de baixo do cartão, se for só um progenitor), a barra e as descidas até aos filhos.
+  // fios do casal e dos filhos
   function criarFios(uniao) {
     const fios = [];
     const etiquetas = [];
@@ -179,8 +177,7 @@
     return { fios, etiquetas };
   }
 
-  // Desenha a árvore dentro de "contentor". Opções: interativa (por omissão sim). Sem interação o
-  // desenho fica escondido dos leitores de ecrã (é só uma imagem).
+  // Desenha a árvore (interativa por omissão)
   NLK.criarArvore = function (contentor, familia, opcoes) {
     const interativa = !opcoes || opcoes.interativa !== false;
 

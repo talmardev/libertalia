@@ -1,7 +1,6 @@
 'use strict';
 
-// Descarregar desenhos do site como imagem PNG. A imagem não vê o CSS da página, por isso o SVG é
-// copiado com os estilos já escritos em cada elemento, desenhado numa tela e guardado como ficheiro.
+// Descarregar desenhos do site como PNG
 (function (NLK) {
   const ESCALA = 2; // pixéis da imagem por pixel do desenho
   const PROPRIEDADES = [
@@ -21,7 +20,7 @@
     'text-anchor',
   ];
 
-  // Copia o elemento e escreve em cada cópia os estilos que o CSS dá ao original.
+  // clona com os estilos do CSS escritos
   NLK.clonarComEstilos = function (raiz) {
     const copia = raiz.cloneNode(true);
     const originais = [raiz].concat(Array.from(raiz.querySelectorAll('*')));
@@ -35,7 +34,7 @@
     return copia;
   };
 
-  // Contentor fora do ecrã, mas dentro da página (para o CSS se aplicar), com a largura pedida.
+  // Fora do ecrã, mas na página (CSS aplica-se)
   NLK.criarHospedeiro = function (largura) {
     const hospedeiro = NLK.criar('div', {
       'aria-hidden': 'true',
@@ -52,7 +51,7 @@
     return hospedeiro;
   };
 
-  // Desenha o SVG (com largura e altura próprias) sobre fundo branco e devolve o PNG.
+  // SVG sobre fundo branco, devolve o PNG
   function criarPng(svg, largura, altura) {
     const texto = new XMLSerializer().serializeToString(svg);
     const endereco = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(texto);
@@ -82,12 +81,11 @@
     setTimeout(() => URL.revokeObjectURL(endereco), 10000);
   }
 
-  // Guarda o SVG como PNG com o nome dado. Devolve uma promessa.
+  // guarda o SVG como PNG (devolve promessa)
   NLK.descarregarSvgComoPng = (svg, largura, altura, nome) =>
     criarPng(svg, largura, altura).then((blob) => guardar(blob, nome));
 
-  // Botão redondo, meio transparente, no canto de cima à direita do cartão. "aoClicar" faz a
-  // descarga e devolve uma promessa; enquanto ela não acaba o botão fica parado.
+  // Botão de descarga; aoClicar devolve uma promessa
   NLK.criarBotaoDescarregar = function (cartao, rotulo, aoClicar) {
     const icone = NLK.criarSvg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', focusable: 'false' }, [
       NLK.criarSvg('path', {
@@ -121,8 +119,7 @@
     return botao;
   };
 
-  // A árvore genealógica tal como aparece na página, sem título, num desenho novo e fixo (não
-  // depende do tamanho do ecrã nem de nenhuma ficha aberta).
+  // Árvore redesenhada em tamanho fixo
   NLK.descarregarArvore = function (familia) {
     const hospedeiro = NLK.criarHospedeiro(1600);
     let svg;

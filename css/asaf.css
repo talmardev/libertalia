@@ -1,5 +1,4 @@
-/* Página da ASAF. Os estilos partilhados com as outras páginas (coluna, título, cartões, seletor,
-   bolinha e sigla) estão em pagina.css e o hemiciclo em hemiciclo.css. */
+/* Página da ASAF (o partilhado está em pagina.css) */
 
 /* Separadores: Votações e Deputados */
 
@@ -113,7 +112,7 @@
   height: 12px;
 }
 
-/* Legenda das alianças: ao passar, tocar ou focar num item, o hemiciclo destaca os lugares da aliança. */
+/* legenda das alianças: cada item destaca lugares */
 
 .legenda-aliancas {
   gap: 4px 2px;
@@ -174,7 +173,7 @@
   margin-bottom: 0;
 }
 
-/* Tabelas: uma linha por nação, que abre nos partidos */
+/* tabelas: nação que abre nos partidos */
 
 .tabela-rolavel {
   margin-top: 8px;
@@ -263,8 +262,7 @@
   font-weight: 400;
 }
 
-/* Coluna Voto: um partido mostra a bolinha e o nome do voto, uma nação mostra uma bolinha com o
-   número de deputados por voto. O nome do voto de uma nação só se lê em ecrãs estreitos. */
+/* Coluna Voto: partido tem nome, nação tem números */
 
 .tabela-asaf th.col-voto,
 .tabela-asaf td.col-voto {
@@ -310,7 +308,7 @@
   width: 120px;
 }
 
-/* Botão que abre e fecha os partidos de uma nação */
+/* botão que abre e fecha os partidos */
 
 .nacao-botao {
   display: inline-flex;
@@ -361,7 +359,7 @@
   font-weight: 400;
 }
 
-/* Barra pequena com a proporção dos votos de uma nação */
+/* Barra com a proporção dos votos */
 
 .barra-votos {
   display: flex;
@@ -378,7 +376,7 @@
   height: 100%;
 }
 
-/* Tablets: a barra dos votos é só um enfeite e não cabe ao lado dos números. */
+/* tablets: a barra não cabe, esconde-se */
 
 @media (min-width: 641px) and (max-width: 900px) {
   .tabela-asaf .col-barra {
@@ -416,7 +414,7 @@
     padding: 6px 8px;
   }
 
-  /* A tabela passa a linhas empilhadas: nação e deputados em cima, votos por baixo. */
+  /* linhas empilhadas: nação em cima, votos por baixo */
   .tabela-rolavel {
     overflow-x: visible;
   }
@@ -478,7 +476,7 @@
     text-align: right;
   }
 
-  /* Nação e total: os votos ficam numa linha por baixo, cada um com o seu nome escrito. */
+  /* nação e total: votos numa linha, com nomes */
   .tabela-asaf td.col-voto {
     grid-column: 1 / -1;
     display: grid;
@@ -526,7 +524,7 @@
     padding-bottom: 0;
   }
 
-  /* Nas linhas dos partidos o voto vem escrito ao lado da sigla, por isso a célula do voto sai. */
+  /* Partidos: voto escrito ao lado da sigla */
   .tabela-asaf tbody .linha-partido td.col-voto {
     display: none;
   }

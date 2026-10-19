@@ -1,5 +1,4 @@
-/* Árvore genealógica: cartões, fios e coroas.
-   Usada na página da Família Real e no cartão da página inicial. */
+/* Árvore genealógica: cartões, fios e coroas */
 
 .arvore-svg {
   display: block;
@@ -11,7 +10,7 @@
   touch-action: manipulation;
 }
 
-/* Fios: o dos casais é grosso e o dos filhos mais fino. */
+/* fios: casais grossos, filhos mais finos */
 
 .fio {
   fill: none;
@@ -35,7 +34,7 @@
   text-anchor: middle;
 }
 
-/* Cartões: azul para os homens e rosa para as mulheres. */
+/* Cartões: azul (homens) e rosa (mulheres) */
 
 .pessoa {
   outline: none;
@@ -63,7 +62,7 @@
   fill: #f8d4d9;
 }
 
-/* Monarcas com contorno dourado e o herdeiro com contorno de bronze. */
+/* monarcas a dourado, herdeiro a bronze */
 .pessoa-monarca .pessoa-fundo {
   stroke: #e3cf4a;
   stroke-width: 3;
@@ -120,7 +119,7 @@
   stroke-width: 0.8;
 }
 
-/* Destaque ao passar o rato, tocar ou focar (classe posta por familia.js). */
+/* destaque: classe posta por familia.js */
 
 .pessoa.ativa .pessoa-corpo {
   transform: scale(1.08);
@@ -136,7 +135,7 @@
   stroke-width: 3;
 }
 
-/* Só a página da Família Real tem cartões clicáveis. */
+/* só a Família Real tem cartões clicáveis */
 .arvore-interativa {
   -webkit-tap-highlight-color: transparent;
   -webkit-user-select: none;

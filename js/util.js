@@ -5,7 +5,7 @@ window.NLK = window.NLK || {};
 (function (NLK) {
   const NS_SVG = 'http://www.w3.org/2000/svg';
 
-  // Aplica atributos e filhos a um elemento. A chave "estilo" aceita um objeto.
+  // aplica atributos e filhos (estilo aceita objeto)
   function preencher(elemento, atributos, filhos) {
     Object.keys(atributos || {}).forEach((chave) => {
       const valor = atributos[chave];
@@ -35,11 +35,25 @@ window.NLK = window.NLK || {};
   NLK.formatarInteiro = (n) => formatoInteiro.format(n);
   NLK.formatarDecimal = (n) => formatoDecimal.format(n);
 
-  // Menor ano que o site assume, e o que fica quando a data não se pode determinar.
+  // cor estável (hexadecimal) a partir de um texto
+  NLK.corAutomatica = (texto) => {
+    let soma = 0;
+    for (let i = 0; i < texto.length; i += 1) soma = (soma * 31 + texto.charCodeAt(i)) >>> 0;
+    const matiz = (soma % 360) / 30;
+    const luz = 0.46;
+    const forca = 0.62 * Math.min(luz, 1 - luz);
+    const canal = (n) => {
+      const k = (n + matiz) % 12;
+      const valor = luz - forca * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+      return Math.round(valor * 255).toString(16).padStart(2, '0');
+    };
+    return '#' + canal(0) + canal(8) + canal(4);
+  };
+
+  // ano mínimo, também usado sem data válida
   NLK.ANO_MINIMO = 2026;
 
-  // Ano do relógio de quem abre o site, nunca abaixo de ANO_MINIMO. Serve para o ano da mensagem de
-  // Sua Majestade e para as idades dos vivos na árvore da Família Real.
+  // Ano do relógio, nunca abaixo do mínimo
   NLK.anoAtual = () => {
     try {
       const ano = new Date().getFullYear();

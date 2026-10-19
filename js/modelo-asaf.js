@@ -2,15 +2,16 @@
 
 window.NLK = window.NLK || {};
 
-// Modelo da ASAF: junta os dados (js/dados-asaf.js) e calcula o que as vistas mostram.
+// Modelo da ASAF: dados e contas das vistas
 (function (NLK) {
-  const COR_FALTA = '#9aa3b2';
+  const { coresDosVotos, corFalta } = NLK.configuracao.asaf;
+  const COR_FALTA = corFalta;
 
-  // Votos por ordem de legenda. O código é o que vem nos dados.
+  // votos pela ordem da legenda (código dos dados)
   NLK.votosAsaf = [
-    { codigo: 'F', nome: 'A favor', cor: '#1f9d55' },
-    { codigo: 'C', nome: 'Contra', cor: '#d93a35' },
-    { codigo: 'A', nome: 'Abstenção', cor: '#f2c200' },
+    { codigo: 'F', nome: 'A favor', cor: coresDosVotos.F },
+    { codigo: 'C', nome: 'Contra', cor: coresDosVotos.C },
+    { codigo: 'A', nome: 'Abstenção', cor: coresDosVotos.A },
   ];
   NLK.corFaltaAsaf = COR_FALTA;
 
@@ -24,12 +25,11 @@ window.NLK = window.NLK || {};
     return partido.lugares[legislatura] || 0;
   }
 
-  NLK.carregarAsaf = function (dados) {
+  NLK.criarModeloAsaf = function (dados) {
     const ordemAlianca = new Map(dados.aliancas.map((a, i) => [a.sigla, i]));
     const corAlianca = new Map(dados.aliancas.map((a) => [a.sigla, a.cor]));
 
-    // A ordem do hemiciclo é a das alianças (da esquerda para a direita) e, dentro de cada uma, a
-    // das alocações (por nação). A ordenação é estável.
+    // Ordem: aliança, depois nação, ordenação estável
     const partidos = dados.partidos
       .map((p, i) => ({
         id: p.id,
@@ -56,8 +56,7 @@ window.NLK = window.NLK || {};
     return modelo.legislaturas.findIndex((l) => l.id === id);
   }
 
-  // Agrupa partidos por nação, da que tem mais lugares para a que tem menos (empate: ordem da folha).
-  // "ids" são os partidos da nação que o hemiciclo desenha, para destacar a nação inteira.
+  // agrupa por nação, a maior primeiro
   function agruparPorNacao(modelo, linhas) {
     const grupos = modelo.nacoes.map((n, i) => ({ nacao: n.nome, ordem: i, partidos: [] }));
     const porNome = new Map(grupos.map((g) => [g.nacao, g]));
@@ -70,8 +69,7 @@ window.NLK = window.NLK || {};
     return grupos.filter((g) => g.lugares > 0).sort((a, b) => b.lugares - a.lugares || a.ordem - b.ordem);
   }
 
-  // Agrupa partidos por aliança, pela ordem das alianças (a do hemiciclo, da esquerda para a direita).
-  // "ids" são os partidos da aliança que o hemiciclo desenha, para destacar a aliança inteira.
+  // Agrupa por aliança, pela ordem do hemiciclo
   function agruparPorAlianca(modelo, linhas) {
     return modelo.aliancas
       .map((a) => {
@@ -86,7 +84,7 @@ window.NLK = window.NLK || {};
       .filter((a) => a.lugares > 0);
   }
 
-  // Deputados de uma legislatura: partidos com lugares, por nação e por aliança.
+  // deputados da legislatura, por nação e aliança
   NLK.resumirDeputadosAsaf = function (modelo, idLegislatura) {
     const linhas = modelo.partidos
       .map((partido) => ({ partido, lugares: lugaresDe(partido, idLegislatura) }))
@@ -101,7 +99,7 @@ window.NLK = window.NLK || {};
     };
   };
 
-  // Dados para NLK.criarHemiciclo: um grupo por partido, na cor da sua aliança.
+  // dados do hemiciclo, na cor da aliança
   NLK.dadosDosDeputadosAsaf = function (resumo) {
     return {
       grupos: resumo.linhas.map((l) => ({
@@ -116,7 +114,7 @@ window.NLK = window.NLK || {};
     };
   };
 
-  // Uma votação: totais, estado e como votou cada partido e cada nação.
+  // Uma votação: totais, estado e votos
   NLK.resumirVotacaoAsaf = function (modelo, votacao) {
     const linhas = modelo.partidos
       .map((partido) => ({
@@ -133,7 +131,7 @@ window.NLK = window.NLK || {};
       else totais[l.voto.codigo] += l.lugares;
     });
 
-    // Com lugares por votar o resultado da folha é só o de agora. Sem nenhum voto não há resultado.
+    // resultado da folha é provisório se faltam votos
     const daFolha = votacao.resultado === 'APROVADA' ? 'aprovada' : votacao.resultado === 'REJEITADA' ? 'rejeitada' : null;
     const resultado = daFolha || (totais.F > totais.C ? 'aprovada' : 'rejeitada');
     const decidido = totais.faltam === 0 && totais.total > 0;
@@ -163,7 +161,7 @@ window.NLK = window.NLK || {};
     };
   };
 
-  // Dados para NLK.criarHemiciclo: um grupo por partido, na cor do seu voto (cinzento se ainda não votou).
+  // dados do hemiciclo, na cor do voto
   NLK.dadosDaVotacaoAsaf = function (resumo) {
     return {
       grupos: resumo.linhas.map((l) => ({
@@ -181,15 +179,15 @@ window.NLK = window.NLK || {};
   const ROTULOS_ESTADO = { aprovada: 'Aprovada', rejeitada: 'Rejeitada', 'em-curso': 'Em curso' };
   const ESPACO_FIXO = String.fromCharCode(160);
 
-  // Textos de uma votação, na página e na imagem que se descarrega.
+  // textos partilhados pela página e pela imagem
 
-  // Por baixo do título da proposta: "I.2.3 · Proposta de LNH (Herya), aliança I&D".
+  // sob o título: "I.2.3 · Proposta de LNH"
   NLK.descreverVotacaoAsaf = (votacao) =>
     votacao.id +
     (votacao.proponente ? ' · Proposta de ' + votacao.proponente : '') +
     (votacao.alianca ? ', aliança ' + votacao.alianca : '');
 
-  // O selo do estado (Aprovada, Rejeitada ou Em curso) e a frase que o acompanha.
+  // Selo (Aprovada, Rejeitada, Em curso) e frase
   NLK.descreverEstadoAsaf = function (resumo) {
     const t = resumo.totais;
     let texto;
@@ -207,7 +205,7 @@ window.NLK = window.NLK || {};
     return { rotulo: ROTULOS_ESTADO[resumo.estado], texto };
   };
 
-  // Legenda dos votos: um item por voto e, se faltar alguém, os que ainda não votaram.
+  // legenda dos votos (mais os que faltam)
   NLK.legendaDosVotosAsaf = function (resumo) {
     const itens = NLK.votosAsaf.map((v) => ({ cor: v.cor, nome: v.nome, lugares: resumo.totais[v.codigo] }));
     if (resumo.totais.faltam > 0) itens.push({ cor: COR_FALTA, nome: 'Ainda não votaram', lugares: resumo.totais.faltam });

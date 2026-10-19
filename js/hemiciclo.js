@@ -4,15 +4,13 @@ window.NLK = window.NLK || {};
 
 (function (NLK) {
   const PI = Math.PI;
-  const PREENCHIMENTO = 0.43; // raio do lugar face ao espaço que lhe cabe
+  const PREENCHIMENTO = 0.43; // Raio do lugar face ao espaço
   const MARGEM = { topo: 40, lados: 6, base: 8 }; // em pixéis
-  const EXTENSAO_LINHA = 12; // quanto a linha da maioria ultrapassa o último círculo
-  // Fração de cada troço das linhas da maioria e do governo em que a linha fica reta junto a cada
-  // fila, da curva mais suave (0) à mais seca. Usa-se a mais suave que não toca em nenhum lugar.
+  const EXTENSAO_LINHA = 12; // quanto a linha passa do último círculo
+  // Fração reta: 0 é a curva mais suave
   const RETAS = [0, 0.08, 0.16, 0.24, 0.32, 0.4, 0.46];
   const AMOSTRAS_POR_TROCO = 24;
-  // Alisamento das linhas: número de passos, força de cada passo e distância entre pontos (em
-  // fração do passo entre lugares).
+  // Passos, força e distância do alisamento
   const PASSOS_ALISAMENTO = 62;
   const FORCA_ALISAMENTO = 0.6;
   const DISTANCIA_PONTOS = 1 / 6;
@@ -39,12 +37,12 @@ window.NLK = window.NLK || {};
     return pontos.map((p) => arredondar(p.x) + ',' + arredondar(p.y)).join(' ');
   }
 
-  // Em ecrãs estreitos o buraco central cresce, para caber o texto do centro.
+  // buraco central cresce em ecrãs estreitos
   function razaoInterior(largura) {
     return limitar(0.5 + (700 - largura) * 0.0003, 0.5, 0.58);
   }
 
-  // Reparte "total" por valores proporcionais, pelo método do maior resto.
+  // Repartição proporcional (maior resto)
   function repartir(valores, total) {
     const soma = valores.reduce((a, b) => a + b, 0);
     const escalados = valores.map((v) => (v * total) / soma);
@@ -60,7 +58,7 @@ window.NLK = window.NLK || {};
     return inteiros;
   }
 
-  // Escolhe o número de linhas que deixa os lugares o mais próximo possível de quadrados.
+  // linhas que deixam os lugares quase quadrados
   function escolherLinhas(total, raioInterior, raioExterior) {
     let melhor = 1;
     let menorErro = Infinity;
@@ -77,8 +75,7 @@ window.NLK = window.NLK || {};
     return melhor;
   }
 
-  // Posições dos lugares, ordenadas da esquerda para a direita. "margemTopo" é o espaço por cima
-  // dos lugares (onde cabe a legenda da maioria).
+  // Posições dos lugares, da esquerda à direita
   function calcular(total, largura, margemTopo = MARGEM.topo) {
     const raioExterior = (largura - 2 * MARGEM.lados) / 2;
     const raioInterior = raioExterior * razaoInterior(largura);
@@ -104,7 +101,7 @@ window.NLK = window.NLK || {};
     const raios = [];
     for (let i = 0; i < linhas; i += 1) raios.push(raioInterior + (i + 0.5) * passoRadial);
 
-    // O raio do lugar e a repartição dependem um do outro: algumas voltas bastam.
+    // raio e repartição: algumas voltas bastam
     let raioLugar = PREENCHIMENTO * passoRadial;
     let passo = passoRadial;
     let contagens = [];
@@ -151,7 +148,7 @@ window.NLK = window.NLK || {};
     return { x: g.cx + raio * Math.cos(angulo), y: g.cy - raio * Math.sin(angulo) };
   }
 
-  // Pontos de um arco de circunferência, sem os extremos (que já pertencem à linha).
+  // Pontos do arco, sem os extremos
   function arco(g, raio, de, ate) {
     const n = Math.max(1, Math.ceil((Math.abs(ate - de) * raio) / 3));
     const pontos = [];
@@ -159,7 +156,7 @@ window.NLK = window.NLK || {};
     return pontos;
   }
 
-  // Parte uma linha em troços de no máximo "maximo" pixéis, sem tirar os pontos que ela já tem.
+  // divide a linha, mantendo os pontos atuais
   function subdividir(pontos, maximo, fechada) {
     const saida = [];
     const trocos = fechada ? pontos.length : pontos.length - 1;
@@ -175,16 +172,14 @@ window.NLK = window.NLK || {};
     return saida;
   }
 
-  // Alisa uma linha: a cada passo, cada ponto aproxima-se do meio dos vizinhos, o que arredonda
-  // cantos e bicos, mas nunca entra na zona de um lugar (desliza junto a ele). Numa linha aberta,
-  // os extremos ficam onde estão.
+  // Alisa a linha sem nunca tocar nos lugares
   function alisar(g, pontos, fechada) {
     if (g.lugares.length === 0 || pontos.length < 3) return pontos;
     const linha = subdividir(pontos, g.passo * DISTANCIA_PONTOS, fechada);
     const n = linha.length;
     const minimo = Math.min(g.raioLugar + espessuraLinha(g) / 2, g.passo * 0.49);
 
-    // Lugares por células do tamanho do passo: perto de um ponto só interessam as 9 células à volta.
+    // grelha: só as 9 células vizinhas contam
     const lado = g.passo;
     const grelha = new Map();
     const chave = (cx, cy) => (cx + 2) * 4096 + (cy + 2);
@@ -231,16 +226,12 @@ window.NLK = window.NLK || {};
     return linha;
   }
 
-  // Distância entre os lugares e o recinto do governo, nas pontas da assembleia (fora e base).
+  // Folga do recinto do governo nas pontas
   function folgaRecinto(g) {
     return limitar(g.passo * 0.4, 3, 7);
   }
 
-  // Linha que separa os primeiros "corte" lugares dos restantes, de dentro para fora, nas filas
-  // "primeira" a "ultima". Passa pelo intervalo entre dois lugares de cada fila e curva suavemente
-  // de uma fila para a seguinte, sem tocar em nenhum lugar. "folgas" diz quanto a linha ultrapassa
-  // a fila de dentro e a de fora. Nas pontas da assembleia (corte 0 ou todos os lugares) é uma
-  // reta junto à base.
+  // separa os primeiros "corte" lugares dos restantes
   function calcularLado(g, corte, primeira, ultima, folgas) {
     const meio = g.passoRadial / 2;
     const folga = folgaRecinto(g);
@@ -269,7 +260,7 @@ window.NLK = window.NLK || {};
       if (ordem < corte) aEsquerda[lugar.linha] += 1;
     });
 
-    // Em cada fila: ângulo do intervalo entre o último lugar da esquerda e o primeiro da direita.
+    // Ângulo do intervalo de corte, por fila
     const cortes = angulos.map((lista, i) => {
       if (lista.length === 0) return PI / 2;
       const passoAngular = lista.length > 1 ? lista[0] - lista[1] : PI / 8;
@@ -279,7 +270,7 @@ window.NLK = window.NLK || {};
       return (antes + depois) / 2;
     });
 
-    // Pontos do troço entre as filas i e i+1: o ângulo passa de cortes[i] a cortes[i+1] ao subir.
+    // pontos do troço entre duas filas seguidas
     function amostrar(i, reta) {
       const pontos = [];
       for (let k = 1; k <= AMOSTRAS_POR_TROCO; k += 1) {
@@ -290,7 +281,7 @@ window.NLK = window.NLK || {};
       return pontos;
     }
 
-    // A curva mais suave do troço que deixa todos os lugares das duas filas de fora da linha.
+    // Curva mais suave que não toca em lugares
     function troco(i) {
       const vizinhos = g.lugares.filter((lugar) => lugar.linha === i || lugar.linha === i + 1);
       const distanciaMinima = g.raioLugar + espessuraLinha(g) / 2;
@@ -319,15 +310,14 @@ window.NLK = window.NLK || {};
     };
   }
 
-  // Linha fechada à volta dos lugares de ordem "de" (inclusive) a "ate" (exclusive), da esquerda para
-  // a direita. Só abrange as filas onde esses lugares existem.
+  // linha fechada à volta de um bloco
   function calcularRecinto(g, de, ate) {
     if (g.raiosLinhas.length === 0 || de >= ate) return [];
     const filas = g.lugares.slice(de, ate).map((lugar) => lugar.linha);
     const primeira = Math.min.apply(null, filas);
     const ultima = Math.max.apply(null, filas);
 
-    // Só as pontas da assembleia levam folga: entre filas a linha passa pelo corredor entre lugares.
+    // Só as pontas levam folga
     const folga = folgaRecinto(g);
     const folgas = {
       interior: primeira === 0 ? folga : 0,
@@ -343,8 +333,7 @@ window.NLK = window.NLK || {};
     return alisar(g, pontos, true);
   }
 
-  // Linha da maioria: separa os primeiros "corte" lugares dos restantes e ultrapassa a fila de fora,
-  // onde fica o rótulo.
+  // linha da maioria, ultrapassa a fila de fora
   function calcularContorno(g, corte) {
     const ultima = g.raiosLinhas.length - 1;
     if (ultima < 0 || corte < 1 || corte >= g.lugares.length) return [];
@@ -362,7 +351,7 @@ window.NLK = window.NLK || {};
     return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
   }
 
-  // Luminância relativa (0 a 1). Cores claras ficam mal legíveis em texto sobre fundo branco.
+  // Luminância relativa, de 0 a 1
   function luminancia(hex) {
     const cor = lerCor(hex);
     if (!cor) return 0;
@@ -378,8 +367,7 @@ window.NLK = window.NLK || {};
     return 'rgb(' + r + ', ' + g + ', ' + b + ')';
   }
 
-  // Desenha um hemiciclo dentro de "contentor". O desenho usa pixéis reais e refaz-se ao redimensionar.
-  // Opções: margemTopo, o espaço por cima dos lugares (por omissão o que dá para a legenda da maioria).
+  // Desenha o hemiciclo; refaz-se ao redimensionar
   NLK.criarHemiciclo = function (contentor, opcoes) {
     const margemTopo = opcoes && typeof opcoes.margemTopo === 'number' ? opcoes.margemTopo : MARGEM.topo;
     const svg = NLK.criarSvg('svg', { class: 'hemiciclo-svg', role: 'img' });
@@ -389,10 +377,10 @@ window.NLK = window.NLK || {};
     contentor.appendChild(svg);
     contentor.appendChild(centro);
 
-    let dados = null; // { grupos: [{ id, cor, rotulo, lugares }], total, maioria, governo: [ids], rotuloTotal, semMaioria }
+    let dados = null; // campos: grupos, total, maioria, governo, rotuloTotal, semMaioria
     let larguraDesenhada = 0;
     let destaque = []; // ids dos grupos destacados
-    let rotuloDestaque = null; // nome do conjunto destacado (por exemplo, uma nação), se houver
+    let rotuloDestaque = null; // nome do conjunto destacado (ex.: nação)
     let circulos = {};
     let tamanhos = null; // tamanhos máximos do texto do centro, em pixéis
 
@@ -400,8 +388,7 @@ window.NLK = window.NLK || {};
       return dados.grupos.find((g) => g.id === id) || null;
     }
 
-    // Partidos do governo seguidos no hemiciclo formam um bloco, com um recinto só. Cada bloco
-    // vai da ordem "de" à ordem "ate" (exclusive) dos lugares.
+    // Partidos seguidos do governo formam um bloco
     function blocosDoGoverno() {
       const blocos = [];
       let inicio = 0;
@@ -417,7 +404,7 @@ window.NLK = window.NLK || {};
       return blocos;
     }
 
-    // Uma linha fechada à volta de cada bloco do governo.
+    // linha fechada à volta de cada bloco
     function recintosDoGoverno(g) {
       return NLK.criarSvg(
         'g',
@@ -432,14 +419,14 @@ window.NLK = window.NLK || {};
       );
     }
 
-    // O número usa a cor do partido. Cores muito claras levam um contorno para se lerem bem.
+    // Número na cor do partido (claras levam contorno)
     function pintarNumero(cor) {
       numero.style.color = cor || '';
       const claro = cor && lerCor(cor) && luminancia(cor) > 0.3;
       numero.style.webkitTextStroke = claro ? '1px ' + escurecer(cor, 0.55) : '';
     }
 
-    // Maior tamanho de texto que cabe no buraco: reduz até o bloco caber na altura disponível.
+    // reduz o texto até caber no buraco
     function ajustarCentro() {
       if (!tamanhos) return;
       let fator = 1;
@@ -451,8 +438,7 @@ window.NLK = window.NLK || {};
       }
     }
 
-    // Sem destaque, o centro mostra o total. Com destaque, a soma dos lugares dos grupos e o nome do
-    // conjunto (ou, num grupo só, o nome dele). A cor do número só se usa num grupo sozinho.
+    // Sem destaque mostra o total, senão a soma
     function atualizarCentro() {
       const grupos = destaque.map(grupoPorId);
       if (grupos.length === 0) {
@@ -476,7 +462,7 @@ window.NLK = window.NLK || {};
       atualizarCentro();
     }
 
-    // Ids de grupos que existem, sem repetições. Aceita um id, uma lista ou um conjunto de ids.
+    // ids válidos e únicos (um, lista ou conjunto)
     function idsValidos(ids) {
       const lista = typeof ids === 'string' ? [ids] : ids ? Array.from(ids) : [];
       return lista.filter((id, i) => lista.indexOf(id) === i && grupoPorId(id) !== null);
@@ -485,7 +471,7 @@ window.NLK = window.NLK || {};
     function desenhar() {
       const largura = Math.floor(contentor.getBoundingClientRect().width);
       if (!dados) return;
-      // Contentor escondido: fica por desenhar e desenha-se quando voltar a ter largura.
+      // Escondido: desenha quando tiver largura
       if (largura < 40) {
         larguraDesenhada = 0;
         return;
@@ -506,7 +492,7 @@ window.NLK = window.NLK || {};
         for (let i = 0; i < grupo.lugares; i += 1) {
           const lugar = g.lugares[seguinte];
           seguinte += 1;
-          // O traço transparente alarga a área de contacto e evita falhas entre lugares.
+          // traço transparente alarga a área de contacto
           const circulo = NLK.criarSvg('circle', {
             class: 'lugar',
             cx: arredondar(lugar.x),
@@ -524,11 +510,10 @@ window.NLK = window.NLK || {};
       });
       svg.appendChild(camadaLugares);
 
-      // Governo: uma linha fechada à volta dos lugares dos seus partidos.
+      // Governo: linha fechada à volta dos partidos
       if (dados.governo.length > 0) svg.appendChild(recintosDoGoverno(g));
 
-      // Sem governo definido: linha da maioria, que separa a metade esquerda da direita. Quem pede
-      // "semMaioria" (por exemplo numa votação, onde a linha não quer dizer nada) fica sem ela.
+      // sem governo: linha da maioria (salvo semMaioria)
       const semLinha = dados.governo.length > 0 || dados.semMaioria;
       const contorno = semLinha ? [] : calcularContorno(g, Math.floor(dados.total / 2));
       if (contorno.length > 0) {
@@ -573,7 +558,7 @@ window.NLK = window.NLK || {};
 
     return {
       svg,
-      // Substitui os dados e redesenha. Esquece qualquer destaque anterior.
+      // Novos dados, redesenha e esquece o destaque
       definir(novosDados) {
         dados = Object.assign({ governo: [] }, novosDados);
         destaque = [];
@@ -585,9 +570,7 @@ window.NLK = window.NLK || {};
         );
         desenhar();
       },
-      // Destaca um ou mais partidos e mostra ao centro a soma dos seus lugares. "ids" é o id de um
-      // partido, uma lista ou um conjunto de ids; sem ids, mostra o total. "rotulo" é o nome do
-      // conjunto (por exemplo, uma nação) e, sem ele, o centro mostra o nome do partido.
+      // destaca um ou mais partidos (soma ao centro)
       destacar(ids, rotulo) {
         if (!dados) return;
         const novos = idsValidos(ids);

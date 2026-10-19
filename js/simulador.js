@@ -1,8 +1,6 @@
 'use strict';
 
-// Simulador de nascimentos e casamentos na Família Real. Escolhe-se o que simular, o membro e o sexo, e
-// vê-se o título, o lugar na linha de sucessão e se seria Conselheiro de Estado. As contas estão em
-// regras-sucessao.js; aqui só há o formulário e o desenho do resultado.
+// Simulador: formulário e desenho do resultado
 (function (NLK) {
   const TIPOS = [
     { valor: 'nascimento', texto: 'Nascimento' },
@@ -41,7 +39,7 @@
     return pessoa.conjuges.find((conjuge) => conjuge.morte === null) || null;
   }
 
-  // Membros vivos pela ordem da linha: o Rei, a lista e quem está fora dela (a Rainha mãe).
+  // vivos pela ordem da linha, Rei primeiro
   function membrosVivos(familia) {
     const naLinha = [familia.sucessao.rei].concat(
       familia.sucessao.grupos.reduce((todas, grupo) => todas.concat(grupo.pessoas), [])
@@ -50,8 +48,7 @@
     return naLinha.concat(fora).filter((pessoa) => pessoa.morte === null);
   }
 
-  // Quem pode ser escolhido: nos nascimentos, qualquer membro vivo; nos casamentos, só quem está sem
-  // parceiro. Os menores aparecem mas não se podem escolher.
+  // quem se pode escolher (menores aparecem desativados)
   function opcoesDoMembro(familia, tipo, ano) {
     return membrosVivos(familia)
       .filter((pessoa) => tipo === 'nascimento' || parceiroVivo(pessoa) === null)
@@ -66,7 +63,7 @@
       });
   }
 
-  // Até "maximo" nomes, e "e mais N" para os restantes.
+  // até "maximo" nomes, e mais N
   function nomes(pessoas, maximo) {
     const lista = pessoas.slice(0, maximo).map((pessoa) => pessoa.nomeCompleto);
     const resto = pessoas.length - lista.length;
@@ -101,7 +98,7 @@
     return filho + ' de ' + resultado.membro.nomeCompleto + ' e de ' + pais;
   }
 
-  // Frases sobre o que muda para os outros: os lugares e os Conselheiros de Estado.
+  // frases sobre o que muda para os outros
   function efeitosDe(resultado) {
     const frases = [];
     const desceram = resultado.desceram;
@@ -126,7 +123,7 @@
     return frases;
   }
 
-  // Estado do bloco "ver a linha completa", para não fechar sempre que se muda uma escolha.
+  // mantém o bloco aberto entre escolhas
   let linhaAberta = false;
 
   function criarResultado(resultado) {
@@ -169,8 +166,7 @@
     ]);
   }
 
-  // Monta o simulador dentro de "contentor". "dados" são os dados da família, que o simulador copia
-  // para cada simulação sem lhes mexer.
+  // Monta o simulador (os dados não mudam)
   NLK.criarSimulador = (contentor, familia, dados) => {
     const ano = NLK.anoAtual();
     const select = NLK.criar('select', { class: 'simulador-select', id: 'simulador-membro', name: 'membro' });

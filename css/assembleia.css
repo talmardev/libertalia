@@ -1,7 +1,6 @@
-/* Página da Assembleia do Reino. Os estilos partilhados com as outras páginas (coluna, título,
-   cartões, seletor, bolinha e sigla) estão em pagina.css. */
+/* Assembleia do Reino (o resto está em pagina.css) */
 
-/* Legenda do recinto do governo, por baixo do hemiciclo */
+/* Legenda do governo, por baixo do hemiciclo */
 
 .governo-legenda {
   max-width: 1000px;

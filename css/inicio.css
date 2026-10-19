@@ -1,6 +1,4 @@
-/* Página inicial: entrada com as bandeiras e o lema, e a mensagem de Sua Majestade.
-   Em ecrãs largos e deitados as bandeiras ficam à esquerda e o lema, uma declaração por linha,
-   à direita. Em ecrãs estreitos ou em pé o lema fica em cima e as bandeiras por baixo. */
+/* Página inicial: entrada e mensagem de Sua Majestade */
 
 /* Entrada */
 
@@ -39,7 +37,7 @@
   text-align: center;
 }
 
-/* Cada declaração sobe de baixo para dentro da sua linha, como a bandeira no mastro. */
+/* cada frase sobe de baixo, como a bandeira */
 .inicio-frase {
   display: block;
   margin-bottom: -0.14em;
@@ -122,7 +120,7 @@
   }
 }
 
-/* Ecrãs largos e deitados: bandeiras à esquerda, uma declaração por linha à direita. */
+/* largo e deitado: bandeiras à esquerda */
 
 @media (min-width: 721px) and (orientation: landscape) {
   .inicio {
@@ -139,7 +137,7 @@
     margin-top: 0;
   }
 
-  /* O bloco do lema fica a meio da coluna, com as linhas alinhadas à esquerda. */
+  /* lema a meio da coluna, alinhado à esquerda */
   .inicio-lema {
     grid-area: lema;
     justify-self: center;
@@ -150,7 +148,7 @@
   }
 }
 
-/* No computador (a partir de 1000px) o lema é um bocadinho maior e fica mais para a direita. */
+/* Computador (1000px ou mais): lema maior, à direita */
 
 @media (min-width: 1000px) and (orientation: landscape) {
   .inicio-lema {
@@ -244,7 +242,7 @@
   margin-bottom: 0;
 }
 
-/* A saudação e o fecho da mensagem destacam-se a azul e em itálico. */
+/* saudação e fecho a azul, em itálico */
 .mensagem-texto .mensagem-saudacao {
   font-style: italic;
   color: #00228e;
@@ -258,7 +256,7 @@
   color: #00228e;
 }
 
-/* Retrato com moldura e uma segunda moldura dourada, ligeiramente deslocada. */
+/* Moldura branca e contorno dourado deslocado */
 .mensagem-retrato {
   grid-area: retrato;
   width: min(100%, 340px);
@@ -305,7 +303,7 @@
   color: #00228e;
 }
 
-/* Entrada suave ao chegar ao ecrã (classe posta por inicio.js). */
+/* entrada suave (classe posta por inicio.js) */
 .revelar {
   opacity: 0;
   transform: translateY(28px);
@@ -335,7 +333,7 @@
     row-gap: 0;
   }
 
-  /* O título acaba onde o texto começa, e o conjunto fica a meio do retrato. */
+  /* Título junto ao texto, centrado no retrato */
   .mensagem-cabecalho {
     align-self: end;
     text-align: left;
@@ -354,8 +352,7 @@
     align-self: start;
   }
 
-  /* O retrato fica fixo ao lado do texto enquanto este se lê, e encolhe em ecrãs baixos
-     para caber inteiro (com a legenda) por baixo da barra. */
+  /* retrato fixo, encolhe em ecrãs baixos */
   .mensagem {
     padding-top: 56px;
     padding-bottom: 72px;
@@ -370,9 +367,7 @@
   }
 }
 
-/* Ligações para as páginas do site: um cartão por página, com a imagem em cima e o nome por baixo.
-   Em ecrãs largos ficam três lado a lado: a Família Real à esquerda, a Assembleia do Reino no meio
-   e à direita um lugar vazio, à espera de uma página nova. */
+/* Ligações: um cartão por página, imagem e nome */
 
 .ligacoes {
   padding: clamp(48px, 7vw, 88px) 24px clamp(56px, 8vw, 104px);
@@ -393,8 +388,7 @@
   min-width: 0;
 }
 
-/* Em ecrãs estreitos as páginas ficam uma por cima da outra, a toda a largura, e o lugar vazio
-   a meio, por baixo, com metade da largura. */
+/* estreito: cartões empilhados, a toda a largura */
 .ligacao-ativa {
   grid-column: 1 / -1;
 }
@@ -445,7 +439,7 @@
   width: 100%;
 }
 
-/* Para as próximas páginas: uma fotografia ou ilustração em vez do hemiciclo. */
+/* para páginas novas: foto em vez de hemiciclo */
 .ligacao-imagem img {
   display: block;
   width: 100%;
@@ -482,7 +476,7 @@
   }
 }
 
-/* Lugares vazios: moldura a tracejado com um losango dourado, o mesmo dos ornamentos. */
+/* Lugar vazio: moldura tracejada e losango dourado */
 .ligacao-vazia .ligacao-dica {
   display: none;
 }
@@ -517,7 +511,7 @@
   transition-delay: 0.24s;
 }
 
-/* Ecrãs largos: três cartões lado a lado, o da Assembleia no meio. */
+/* Ecrã largo: três cartões lado a lado */
 @media (min-width: 900px) {
   .ligacoes-lista {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -542,7 +536,7 @@
     width: auto;
   }
 
-  /* A instrução fica escondida nos lugares vazios, mas ocupa o mesmo espaço, para alinhar as imagens. */
+  /* instrução invisível mas com espaço, para alinhar */
   .ligacao-vazia .ligacao-dica {
     display: block;
     visibility: hidden;

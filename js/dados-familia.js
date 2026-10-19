@@ -2,14 +2,9 @@
 
 window.NLK = window.NLK || {};
 
-// Dados da Família Real, usados na árvore genealógica (página da Família Real e cartão da página inicial).
-// Para acrescentar alguém: uma entrada em "pessoas", a ligação em "unioes" e, se for caso disso, em
-// "reinados" ou "lista". Depois de mexer nas datas, correr .claude/verificar-familia.js.
+// Dados da Família Real (árvore e lista)
 NLK.dadosFamilia = {
-  // nome: uma ou duas linhas do cartão. sexo: 'm' ou 'f'. morte: null se vive. linha: 0 é a de cima.
-  // x: centro do cartão na árvore, em píxeis (os dois cônjuges ficam a 190 de distância).
-  // retrato (opcional): JPG pequeno (480x720) em media/retratos/ficha, com o id da pessoa como nome
-  // (por exemplo ficha/joana.jpg), que aparece ao lado esquerdo da ficha. Sem retrato, a ficha é a normal.
+  // x: cônjuges a 190, filhos centrados por baixo
   pessoas: [
     { id: 'charlotte', nome: ['Charlotte'], sexo: 'f', nasc: 1892, morte: 1947, local: 'Inglaterra',
       linha: 0, x: 606 },
@@ -71,7 +66,7 @@ NLK.dadosFamilia = {
       linha: 5, x: 881 },
   ],
 
-  // Casais e famílias. conjuges: um ou dois. ano: do casamento (sem ano: parceiros). filhos: por ordem.
+  // Casais e famílias (sem ano: parceiros)
   unioes: [
     { conjuges: ['charlotte', 'antonio'], ano: 1910, filhos: ['edwards1'] },
     { conjuges: ['carolina', 'edwards1'], ano: 1930, filhos: ['edwards2', 'isabel'] },
@@ -85,7 +80,7 @@ NLK.dadosFamilia = {
     { conjuges: ['patricia', 'gustavo'], filhos: ['rui'] },
   ],
 
-  // Reinados. nome: o que vem a seguir a "Rei" ou "Rainha" (nunca "D." nem "Dona"). fim: null enquanto reina.
+  // reinados: nome sem "D." nem "Dona"
   reinados: [
     { pessoa: 'antonio', nome: 'António', inicio: 1938, fim: 1945 },
     { pessoa: 'edwards1', nome: 'Edwards I', inicio: 1945, fim: 1973 },
@@ -94,10 +89,7 @@ NLK.dadosFamilia = {
     { pessoa: 'edwards3', nome: 'Edwards III', inicio: 2014, fim: null },
   ],
 
-  // Lista da Família Real: posição na linha de sucessão, se é Conselheiro de Estado (ce) e o grupo em
-  // que aparece por baixo da árvore (índice em gruposDaLista). O Rei não tem posição nem grupo.
-  // A posição 1 é a do herdeiro. Os lugares 9 a 15 seguem o artigo 7.º (d); ultimo: true deixa a
-  // pessoa sempre no fim da linha (exceção só para o D. João).
+  // Lista da Família Real, na ordem do despacho
   lista: [
     { pessoa: 'edwards3', posicao: null, ce: true },
     { pessoa: 'joana', posicao: 1, ce: true, grupo: 0 },
@@ -114,10 +106,10 @@ NLK.dadosFamilia = {
     { pessoa: 'mariana', posicao: 12, ce: false, grupo: 2 },
     { pessoa: 'guilherme', posicao: 13, ce: false, grupo: 2 },
     { pessoa: 'patricia', posicao: 14, ce: false, grupo: 2 },
-    { pessoa: 'joao', posicao: 15, ce: false, grupo: 2, ultimo: true },
+    { pessoa: 'joao', posicao: 15, ce: false, grupo: 2, ultimo: true }, // exceção, fica sempre em último
   ],
 
-  // Títulos dos grupos da lista, pela ordem em que aparecem (os do despacho).
+  // títulos dos grupos, pela ordem do despacho
   gruposDaLista: [
     'Descendentes e Esposa do Rei',
     'Irmã do Rei, filhos e parceiros',

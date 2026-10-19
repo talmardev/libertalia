@@ -1,7 +1,7 @@
 'use strict';
 
 (function (NLK) {
-  // Ligações de cada lado da esfera armilar. Acrescentar páginas novas aqui.
+  // Páginas novas entram nestas listas
   const ESQUERDA = [
     { pagina: 'inicio', texto: 'Início', href: 'index.html' },
     { pagina: 'familia', texto: 'Família Real', href: 'familia.html' },
@@ -43,8 +43,7 @@
     [NLK.criar('img', { src: 'media/esferaarmilar.png', alt: '', width: '60', height: '60' })]
   );
 
-  // Menu lateral, só em telemóvel (até 640px, ver base.css): tem as mesmas ligações das duas
-  // listas da barra, pela ordem, e abre com o botão dos três traços.
+  // Menu lateral, só em telemóvel (até 640px)
 
   function icone(desenho) {
     return NLK.criarSvg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', focusable: 'false' }, [
@@ -113,7 +112,7 @@
     window.requestAnimationFrame(() => fechar.focus());
   }
 
-  // devolverFoco: o foco volta ao botão que abriu o menu (não quando o ecrã deixa de ser de telemóvel).
+  // devolverFoco: o foco volta ao botão
   function encerrar(devolverFoco) {
     if (!aberto()) return;
     raiz.classList.remove('menu-aberto');
@@ -125,7 +124,7 @@
   fechar.addEventListener('click', () => encerrar(true));
   fundo.addEventListener('click', () => encerrar(true));
 
-  // A ligação da página em que já se está só fecha o menu, em vez de recarregar a página.
+  // ligação da página atual só fecha o menu
   menu.addEventListener('click', (evento) => {
     const ligacao = evento.target.closest('a');
     if (ligacao && ligacao.getAttribute('aria-current') === 'page') {
@@ -134,7 +133,7 @@
     }
   });
 
-  // Escape fecha o menu. O Tab não sai dele enquanto está aberto.
+  // Escape fecha, Tab não sai do menu
   document.addEventListener('keydown', (evento) => {
     if (!aberto()) return;
     if (evento.key === 'Escape') {
@@ -158,7 +157,7 @@
     }
   });
 
-  // Se o ecrã deixar de ser de telemóvel, ou se voltar a esta página pelo histórico, o menu fecha.
+  // fecha em ecrã largo ou ao voltar
   window.addEventListener('resize', () => {
     if (aberto() && !telemovel.matches) encerrar(false);
   });

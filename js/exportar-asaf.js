@@ -1,13 +1,10 @@
 'use strict';
 
-// Imagens PNG da ASAF. Votação: título, proponente, selo do resultado, hemiciclo pintado pelo voto
-// de cada partido e legenda com os números. Deputados: hemiciclo pintado por aliança e legenda das
-// alianças. São desenhadas de novo numa largura fixa, por isso não dependem do ecrã nem de
-// destaques. Usam as peças de js/exportar-hemiciclo.js.
+// Imagens PNG da ASAF, desenhadas em largura fixa
 (function (NLK) {
   const peca = NLK.imagemHemiciclo;
   const { LARGURA, MARGEM, TAMANHO_TITULO, COR_TITULO, COR_FORTE, COR_TEXTO } = peca;
-  const MARGEM_TOPO = 12; // sem linha da maioria não é preciso espaço por cima dos lugares
+  const MARGEM_TOPO = 12; // margem pequena: não há linha da maioria
   const LINHA_TITULO = 42; // distância entre linhas do título
   const TAMANHO_META = 20;
   const LINHA_META = 28;
@@ -27,8 +24,7 @@
 
   const escrever = (conteudo, atributos) => NLK.criarSvg('text', atributos, [conteudo]);
 
-  // Parte o texto em linhas de, no máximo, LARGURA e iguala-as: usa a menor largura que dá o mesmo
-  // número de linhas. "medir" devolve a largura de uma linha.
+  // parte o texto em linhas quase iguais
   function quebrar(conteudo, medir) {
     const palavras = conteudo.split(/\s+/).filter((palavra) => palavra !== '');
     const ajustar = (maximo) => {
@@ -52,7 +48,7 @@
     return ajustar(alto);
   }
 
-  // As cores do selo são as que o CSS da página lhe dá (css/asaf.css).
+  // Cores do selo vêm do CSS da página
   function coresDoSelo(estado) {
     const hospedeiro = NLK.criarHospedeiro(LARGURA);
     try {
@@ -65,7 +61,7 @@
     }
   }
 
-  // Reparte os itens da legenda por linhas de, no máximo, LARGURA e iguala-as, como o título.
+  // legenda em linhas iguais, como o título
   function repartirLegenda(medidas) {
     const ajustar = (maximo) => {
       const linhas = [];
@@ -93,8 +89,7 @@
     return ajustar(alto);
   }
 
-  // Legenda centrada: bolinha, nome e deputados de cada item, numa só linha ou, se não couber,
-  // em várias. Devolve o fim da última linha.
+  // Legenda centrada, em uma ou mais linhas
   function desenharLegenda(destino, itens, topo, fonte) {
     const medidas = itens.map((item) => {
       const lugares = NLK.formatarInteiro(item.lugares);
@@ -146,8 +141,7 @@
     return topo + linhas.length * LINHA_LEGENDA;
   }
 
-  // Título e linha de apoio, centrados, a partir do topo da imagem. Acrescenta-os a "camadas" e
-  // devolve a altura do centro da última linha de apoio.
+  // título e apoio centrados (devolve a altura final)
   function desenharCabecalho(camadas, titulo, apoio, fonte, fonteTitulo) {
     const meio = MARGEM + LARGURA / 2;
     const linhasTitulo = quebrar(titulo, (linha) => peca.medirTexto(linha, 600, TAMANHO_TITULO, fonteTitulo));
@@ -195,7 +189,7 @@
     // Título e proponente, centrados.
     const fimMeta = desenharCabecalho(camadas, votacao.titulo, NLK.descreverVotacaoAsaf(votacao), fonte, fonteTitulo);
 
-    // Selo do resultado e, numa votação em curso, a frase sobre o que falta votar.
+    // Selo do resultado e frase do que falta
     const rotulo = estado.rotulo.toUpperCase();
     const espacamento = ESPACAMENTO_SELO * TAMANHO_SELO;
     const larguraSelo = peca.medirTexto(rotulo, 700, TAMANHO_SELO, fonte) + espacamento * rotulo.length + 2 * MARGEM_SELO;
@@ -231,7 +225,7 @@
       );
     }
 
-    // Hemiciclo com o total ao centro e, por baixo, a legenda dos votos.
+    // Hemiciclo com total ao centro, legenda por baixo
     const topoHemiciclo = topoSelo + ALTURA_SELO + 16;
     peca.camadas(hemiciclo, topoHemiciclo, fonte).forEach((camada) => camadas.push(camada));
     const legenda = NLK.criarSvg('g');
@@ -243,8 +237,7 @@
     return NLK.descarregarSvgComoPng(imagem.raiz, imagem.largura, imagem.altura, 'asaf-' + id + '.png');
   };
 
-  // Imagem dos deputados de uma legislatura: hemiciclo pintado por aliança, com o total ao centro,
-  // e uma legenda com os lugares de cada aliança.
+  // imagem dos deputados: hemiciclo por aliança
   NLK.descarregarDeputadosAsaf = function (resumo) {
     const fonte = window.getComputedStyle(document.body).fontFamily;
     const fonteTitulo = window.getComputedStyle(document.querySelector('.cartao-titulo')).fontFamily;

@@ -1,9 +1,12 @@
 'use strict';
 
-// Ligações da página inicial: o cartão da Família Real mostra, como imagem, a árvore genealógica, o
-// da Assembleia do Reino o hemiciclo da legislatura mais recente (a última coluna dos dados) e o da
-// ASAF o hemiciclo dos deputados da legislatura mais recente, pintado por aliança.
+// Cartões com imagem na página inicial
 (function (NLK) {
+  // sem dados fica o cartão sem imagem
+  function semImagem(erro) {
+    console.warn(erro.message);
+  }
+
   function cartaoDaFamilia() {
     const contentor = document.getElementById('arvore-cartao');
     if (!contentor || !NLK.carregarFamilia || !NLK.criarArvore) return;
@@ -14,23 +17,25 @@
     const contentor = document.getElementById('hemiciclo-cartao');
     if (!contentor || !NLK.carregarAssembleia || !NLK.criarHemiciclo) return;
 
-    const modelo = NLK.carregarAssembleia(NLK.csvAssembleia, NLK.coresPartidos, NLK.governosAssembleia);
-    const resumo = NLK.resumirLegislatura(modelo, modelo.legislaturas.length - 1);
+    NLK.carregarAssembleia().then((modelo) => {
+      const resumo = NLK.resumirLegislatura(modelo, modelo.legislaturas.length - 1);
 
-    // Com governo definido não há legenda "Maioria" por cima, por isso sobra menos espaço no topo.
-    const hemiciclo = NLK.criarHemiciclo(contentor, { margemTopo: resumo.governo ? 12 : 40 });
-    hemiciclo.definir(NLK.dadosDoHemiciclo(resumo));
+      // sem rótulo da maioria, margem menor
+      const hemiciclo = NLK.criarHemiciclo(contentor, { margemTopo: resumo.governo ? 12 : 40 });
+      hemiciclo.definir(NLK.dadosDoHemiciclo(resumo));
+    }, semImagem);
   }
 
   function cartaoDaAsaf() {
     const contentor = document.getElementById('hemiciclo-asaf-cartao');
     if (!contentor || !NLK.carregarAsaf || !NLK.criarHemiciclo) return;
 
-    const modelo = NLK.carregarAsaf(NLK.dadosAsaf);
-    const resumo = NLK.resumirDeputadosAsaf(modelo, modelo.legislaturas[modelo.legislaturas.length - 1].id);
+    NLK.carregarAsaf({ soDeputados: true }).then((modelo) => {
+      const resumo = NLK.resumirDeputadosAsaf(modelo, modelo.legislaturas[modelo.legislaturas.length - 1].id);
 
-    // Sem linha da maioria não é preciso espaço por cima dos lugares.
-    NLK.criarHemiciclo(contentor, { margemTopo: 12 }).definir(NLK.dadosDosDeputadosAsaf(resumo));
+      // Sem linha da maioria, margem pequena
+      NLK.criarHemiciclo(contentor, { margemTopo: 12 }).definir(NLK.dadosDosDeputadosAsaf(resumo));
+    }, semImagem);
   }
 
   cartaoDaFamilia();
