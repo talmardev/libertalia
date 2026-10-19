@@ -2,7 +2,8 @@
 
 // Página inicial: cada declaração do lema aparece com a sua bandeira, a etiqueta "Desça para
 // continuar" aparece no fim da entrada, a mensagem de Sua Majestade surge ao descer e o ano da
-// mensagem vem do relógio de quem abre o site.
+// mensagem vem do relógio de quem abre o site. Durante a entrada, sair para outra página espera
+// pelas bandeiras.
 (function (NLK) {
   const inicio = document.getElementById('inicio');
   if (!inicio) return;
@@ -40,6 +41,53 @@
       });
     });
   }
+
+  // Para dar tempo a ver as bandeiras a subir, um clique numa ligação para outra página, feito antes
+  // de a 2.ª bandeira girar 45 graus, só abre a página quando ela completar os 90 graus. Depois dos
+  // 45 graus os cliques funcionam como sempre. Não muda nada na interface.
+  const BANDEIRA_DE_REFERENCIA = 1; // a 2.ª
+  const GIRO_LIVRE = 0.5; // 45 dos 90 graus
+  const GIRO_COMPLETO = 1; // 90 graus
+  let temporizador = 0;
+
+  function nomeDaPagina(endereco) {
+    return endereco.pathname.split('/').pop() || 'index.html';
+  }
+
+  // A ligação em que se clicou, se o clique levaria a outra página neste separador. Ficam de fora as
+  // âncoras da própria página, as ligações para a página inicial, os novos separadores e os cliques
+  // com teclas (Ctrl, Maiúsculas...) que também os abrem.
+  function ligacaoParaOutraPagina(evento) {
+    const comTecla = evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey;
+    if (evento.button !== 0 || comTecla) return null;
+    if (!(evento.target instanceof Element)) return null;
+    const ligacao = evento.target.closest('a[href]');
+    if (!(ligacao instanceof HTMLAnchorElement) || ligacao.hasAttribute('download')) return null;
+    if (ligacao.target && ligacao.target !== '_self') return null;
+    const destino = new URL(ligacao.href);
+    const mesmaPagina =
+      destino.origin === window.location.origin && nomeDaPagina(destino) === nomeDaPagina(window.location);
+    return mesmaPagina ? null : ligacao;
+  }
+
+  document.addEventListener(
+    'click',
+    (evento) => {
+      const ligacao = NLK.bandeiras && ligacaoParaOutraPagina(evento);
+      if (!ligacao) return;
+      if (NLK.bandeiras.faltaParaGirar(BANDEIRA_DE_REFERENCIA, GIRO_LIVRE) === 0) return;
+      evento.preventDefault();
+      window.clearTimeout(temporizador);
+      temporizador = window.setTimeout(
+        () => window.location.assign(ligacao.href),
+        NLK.bandeiras.faltaParaGirar(BANDEIRA_DE_REFERENCIA, GIRO_COMPLETO)
+      );
+    },
+    true
+  );
+  // Se a página for deixada por outro meio (botão de voltar, endereço), o clique adiado cai: ao
+  // regressar (a página pode vir da cache do browser) não deve levar a lado nenhum.
+  window.addEventListener('pagehide', () => window.clearTimeout(temporizador));
 
   // Ano da mensagem: o do relógio do dispositivo de quem abre o site (NLK.anoAtual, em util.js).
   document.querySelectorAll('.ano-atual').forEach((elemento) => {

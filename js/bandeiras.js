@@ -64,6 +64,11 @@
     return (1 - Math.cos(Math.PI * p)) / 2;
   }
 
+  // O inverso de suavizar: em que fração da subida o mastro já girou a fração g dos seus 90 graus.
+  function progressoDoGiro(g) {
+    return Math.acos(1 - 2 * limitar(g, 0, 1)) / Math.PI;
+  }
+
   // Medidas que dependem da largura da bandeira (a proporção vem da imagem).
   function medidas(largura) {
     const altura = Math.round(largura * (imagem.naturalHeight / imagem.naturalWidth));
@@ -351,6 +356,14 @@
       ouvintes = eventos || {};
       pedido = true;
       arrancar();
+    },
+    // Milissegundos que faltam para o mastro da bandeira indice (0 é a 1.ª) completar a fração giro
+    // (0 a 1) dos seus 90 graus. Conta pelo relógio, mesmo com a secção fora do ecrã. Dá 0 se já
+    // completou, se não há movimento ou se a entrada ainda não arrancou.
+    faltaParaGirar(indice, giro) {
+      if (semMovimento || origem === null || indice < 0 || indice >= VENTO.length) return 0;
+      const segundos = INICIO + indice * INTERVALO + progressoDoGiro(giro) * DURACAO_SUBIDA;
+      return Math.max(0, origem + segundos * 1000 - performance.now());
     },
   };
 
