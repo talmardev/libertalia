@@ -2,7 +2,9 @@
 
 // Dica ao passar o rato: o clique fixa
 (function (NLK) {
-  const ATRASO = 700; // parado tanto tempo antes de aparecer
+  const ATRASO = 300; // parado numa linha antes de aparecer
+  const ATRASO_NA_LISTA = 2000; // a passar pela lista, aparece na mesma
+  const SAIDA = 150; // folga entre dois itens
   const FOLGA = 14;
   const PALAVRAS = { p: 'este partido', n: 'esta nação', a: 'esta aliança' };
 
@@ -18,7 +20,10 @@
 
     let temporizador = null;
     let itemAtual = null;
+    let naLista = 0; // quando o rato entrou na lista
     const aprendidos = {}; // tipos que o utilizador já fixou
+
+    const aVer = () => caixa.classList.contains('visivel');
 
     // onde começa o texto da célula
     function inicioDoTexto(celula) {
@@ -52,6 +57,8 @@
         topo = emCima ? linha.top - altura - 8 : abaixo;
         seta.style.left = centro - esquerda - 5 + 'px';
       }
+      // já à vista: desliza para a linha nova
+      caixa.classList.toggle('desliza', aVer());
       caixa.classList.toggle('dica-lado', aoLado);
       caixa.classList.toggle('dica-baixo', !aoLado && !emCima);
       caixa.classList.toggle('dica-cima', emCima);
@@ -73,11 +80,28 @@
     return {
       // item da lista sob o rato, ou null
       apontar(item, chave) {
+        if (!naLista) naLista = Date.now();
         if (item === itemAtual) return;
-        esconder();
-        if (!item || aprendidos[chave.charAt(0)]) return;
+        clearTimeout(temporizador);
+        temporizador = null;
         itemAtual = item;
-        temporizador = setTimeout(() => mostrar(item, chave), ATRASO);
+        if (!item) {
+          // o rato passa por entre dois itens
+          if (aVer()) temporizador = setTimeout(esconder, SAIDA);
+          return;
+        }
+        if (aprendidos[chave.charAt(0)]) {
+          esconder();
+          return;
+        }
+        // sem espera: à vista ou 2 s
+        if (aVer() || Date.now() - naLista >= ATRASO_NA_LISTA) mostrar(item, chave);
+        else temporizador = setTimeout(() => mostrar(item, chave), ATRASO);
+      },
+      // o rato saiu da lista
+      sair() {
+        naLista = 0;
+        esconder();
       },
       esconder,
       // aprende-se por tipo de seleção

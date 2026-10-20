@@ -127,7 +127,7 @@
         elemento.addEventListener('pointerleave', (e) => {
           if (e.pointerType !== 'mouse') return;
           apontar(null);
-          dica.esconder();
+          if (comDica) dica.sair();
         });
         // Só cliques a sério (detail 0 é teclado)
         elemento.addEventListener('click', (e) => {
