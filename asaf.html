@@ -27,13 +27,13 @@
     </noscript>
 
     <div class="separadores" role="tablist" aria-label="Vista" id="separadores">
-      <button type="button" class="separador" role="tab" id="separador-votacoes" aria-controls="painel-votacoes" aria-selected="true">Votações</button>
-      <button type="button" class="separador" role="tab" id="separador-deputados" aria-controls="painel-deputados" aria-selected="false" tabindex="-1">Deputados</button>
+      <button type="button" class="separador" role="tab" id="separador-deputados" aria-controls="painel-deputados" aria-selected="true">Deputados</button>
+      <button type="button" class="separador" role="tab" id="separador-votacoes" aria-controls="painel-votacoes" aria-selected="false" tabindex="-1">Votações</button>
     </div>
 
-    <div role="tabpanel" id="painel-votacoes" aria-labelledby="separador-votacoes">
+    <div role="tabpanel" id="painel-votacoes" aria-labelledby="separador-votacoes" hidden>
       <fieldset class="seletor" id="caixa-votacao">
-        <legend class="seletor-titulo">Votação</legend>
+        <legend class="seletor-titulo">Quinzena</legend>
         <div class="seletor-lista" id="seletor-votacao"></div>
       </fieldset>
       <fieldset class="seletor seletor-proposta" id="caixa-proposta">
@@ -77,7 +77,7 @@
       </section>
     </div>
 
-    <div role="tabpanel" id="painel-deputados" aria-labelledby="separador-deputados" hidden>
+    <div role="tabpanel" id="painel-deputados" aria-labelledby="separador-deputados">
       <fieldset class="seletor" id="caixa-legislatura" hidden>
         <legend class="seletor-titulo">Legislatura</legend>
         <div class="seletor-lista" id="seletor-legislatura"></div>
@@ -127,6 +127,7 @@
   <script src="js/exportar-hemiciclo.js" defer></script>
   <script src="js/exportar-asaf.js" defer></script>
   <script src="js/avisos.js" defer></script>
+  <script src="js/dica-fixar.js" defer></script>
   <script src="js/asaf.js" defer></script>
 </body>
 </html>

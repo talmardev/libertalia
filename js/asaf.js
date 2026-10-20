@@ -56,6 +56,8 @@
 
     // destaque partilhado entre hemiciclo, tabela e legenda
 
+    const dica = NLK.criarDicaFixar();
+
     // Seleção: partidos a destacar e nome do centro
     function selecaoDoPartido(id) {
       return { chave: 'p:' + id, ids: [id], rotulo: null };
@@ -114,22 +116,31 @@
         return id ? doLugar.get(id) || selecaoDoPartido(id) : null;
       }
 
-      function ligarPonteiro(elemento, obterSelecao) {
+      // comDica: as listas ensinam que o clique fixa
+      function ligarPonteiro(elemento, obterSelecao, comDica) {
         elemento.addEventListener('pointerover', (e) => {
-          if (e.pointerType === 'mouse') apontar(obterSelecao(e.target));
+          if (e.pointerType !== 'mouse') return;
+          const selecao = obterSelecao(e.target);
+          apontar(selecao);
+          if (comDica) dica.apontar(selecao ? e.target.closest('[data-destaque]') : null, selecao && selecao.chave);
         });
         elemento.addEventListener('pointerleave', (e) => {
-          if (e.pointerType === 'mouse') apontar(null);
+          if (e.pointerType !== 'mouse') return;
+          apontar(null);
+          dica.esconder();
         });
         // Só cliques a sério (detail 0 é teclado)
         elemento.addEventListener('click', (e) => {
-          if (e.detail > 0) alternarFixado(obterSelecao(e.target));
+          if (e.detail <= 0) return;
+          const selecao = obterSelecao(e.target);
+          if (selecao) dica.aprender(selecao.chave);
+          alternarFixado(selecao);
         });
       }
 
-      ligarPonteiro(hemiciclo.svg, selecaoDoLugar);
+      ligarPonteiro(hemiciclo.svg, selecaoDoLugar, false);
       listas.forEach((lista) => {
-        ligarPonteiro(lista, selecaoDoItem);
+        ligarPonteiro(lista, selecaoDoItem, true);
         // teclado: focar um item destaca-o
         lista.addEventListener('focusin', (e) => {
           if (e.target.matches(':focus-visible')) apontar(selecaoDoItem(e.target), true);
@@ -168,6 +179,7 @@
           });
         },
         limpar() {
+          dica.esconder();
           estado.hover = null;
           estado.fixado = null;
           estado.porFoco = false;
@@ -259,7 +271,7 @@
     });
     const variasLegislaturas = modelo.legislaturas.length > 1;
     grupos.forEach((g) => {
-      g.texto = (variasLegislaturas ? g.legislatura + ' · ' : '') + 'Votação ' + g.numero;
+      g.texto = (variasLegislaturas ? g.legislatura + ' · ' : '') + 'Quinzena ' + g.numero;
     });
 
     const seletorVotacao = porId('seletor-votacao');
@@ -449,8 +461,8 @@
     // Separadores
 
     const abas = {
-      votacoes: { separador: porId('separador-votacoes'), painel: porId('painel-votacoes') },
       deputados: { separador: porId('separador-deputados'), painel: porId('painel-deputados') },
+      votacoes: { separador: porId('separador-votacoes'), painel: porId('painel-votacoes') },
     };
     let abaAtual = null;
 
@@ -458,6 +470,7 @@
       // abriu nos deputados: ainda sem proposta
       if (nome === 'votacoes' && votacaoAtual === null) mostrarProposta(modelo.votacoes[modelo.votacoes.length - 1]);
       abaAtual = nome;
+      dica.esconder();
       Object.keys(abas).forEach((chave) => {
         const ativa = chave === nome;
         abas[chave].separador.setAttribute('aria-selected', String(ativa));
@@ -498,7 +511,8 @@
     function aplicarHash() {
       const hash = lerHash();
       const pedida = modelo.votacoes.find((v) => v.id.toLowerCase() === hash);
-      if (hash === 'deputados' || modelo.votacoes.length === 0) {
+      // por omissão abre nos deputados
+      if (modelo.votacoes.length === 0 || (!pedida && hash !== 'votacoes')) {
         mostrarAba('deputados', false);
       } else {
         mostrarProposta(pedida || modelo.votacoes[modelo.votacoes.length - 1]);
