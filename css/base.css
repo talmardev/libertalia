@@ -127,11 +127,25 @@ a {
   border-bottom-color: #ffe14f;
 }
 
-/* 641px a 680px: ligações mais juntas para caber */
-@media (min-width: 641px) and (max-width: 680px) {
+/* 641px a 899px: ligações mais juntas para caber */
+@media (min-width: 641px) and (max-width: 899px) {
   .barra-ligacao {
-    padding: 8px 8px;
-    letter-spacing: 0.1em;
+    padding: 8px 9px;
+    letter-spacing: 0.09em;
+  }
+}
+
+/* 641px a 839px: barra mais junta também */
+@media (min-width: 641px) and (max-width: 839px) {
+  .barra-nav {
+    gap: 8px;
+    padding: 0 12px;
+  }
+
+  .barra-ligacao {
+    padding: 8px 6px;
+    font-size: clamp(0.6875rem, calc(2.9vw - 8.2px), 0.8125rem);
+    letter-spacing: 0.06em;
   }
 }
 

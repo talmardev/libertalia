@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#00228e">
+  <meta name="description" content="A Constituição Nacional de Libertalia: o organograma do Estado e o texto completo.">
+  <title>Constituição · New Libertalia Kingdom</title>
+  <link rel="icon" type="image/png" href="media/esferaarmilar.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pagina.css">
+  <link rel="stylesheet" href="css/arvore.css">
+  <link rel="stylesheet" href="css/organograma.css">
+  <link rel="stylesheet" href="css/constituicao.css">
+</head>
+<body data-pagina="constituicao">
+  <header class="barra" id="barra"></header>
+
+  <main class="pagina pagina-constituicao" id="conteudo">
+    <div class="pagina-cabecalho">
+      <h1 class="pagina-titulo">Constituição</h1>
+      <p class="pagina-subtitulo">A lei fundamental do Reino: o esquema do Estado e o texto da Constituição.</p>
+    </div>
+
+    <noscript>
+      <p class="aviso">Esta página precisa de JavaScript para mostrar o organograma.</p>
+    </noscript>
+
+    <section class="cartao org-cartao" aria-labelledby="titulo-organograma">
+      <div class="cartao-cabecalho">
+        <h2 class="cartao-titulo" id="titulo-organograma">Organização do Estado</h2>
+        <p class="cartao-meta"><span class="org-dica-rato">Passe o rato por cima de uma caixa, ou clique nela,</span><span class="org-dica-toque">Toque numa caixa</span> para ver os detalhes.</p>
+      </div>
+      <div class="org-quadro" id="org-quadro">
+        <div class="org-rolagem" id="organograma"></div>
+        <div class="org-ficha" id="org-ficha" hidden></div>
+      </div>
+    </section>
+    <p class="org-dica" aria-hidden="true">Deslize na horizontal para ver todo o organograma.</p>
+
+    <section class="cartao texto-cartao" aria-labelledby="titulo-texto">
+      <div class="cartao-cabecalho">
+        <h2 class="cartao-titulo" id="titulo-texto">Texto da Constituição</h2>
+        <p class="cartao-meta">Constituição Nacional de Libertalia (CNL)</p>
+      </div>
+      <details class="indice" id="indice">
+        <summary>Índice</summary>
+        <nav class="indice-nav" aria-label="Índice da Constituição">
+          <ul class="indice-lista">
+            <li class="indice-preambulo"><a href="#preambulo">Preâmbulo</a></li>
+            <li class="indice-secao">
+              <a class="indice-secao-link" href="#secao-provisoes-gerais"><span class="indice-numero">Secção nº 1</span> Provisões Gerais</a>
+              <ul class="indice-artigos">
+                <li><a href="#artigo-1"><span class="indice-numero">Artigo 1</span> New Libertalia Kingdom</a></li>
+                <li><a href="#artigo-2"><span class="indice-numero">Artigo 2</span> Independência</a></li>
+                <li><a href="#artigo-3"><span class="indice-numero">Artigo 3</span> Leis e Legislação</a></li>
+                <li><a href="#artigo-4"><span class="indice-numero">Artigo 4</span> Supremo Tribunal da CNL</a></li>
+              </ul>
+            </li>
+            <li class="indice-secao">
+              <a class="indice-secao-link" href="#secao-rei-e-familia-real"><span class="indice-numero">Secção nº 2</span> Rei e Família Real</a>
+              <ul class="indice-artigos">
+                <li><a href="#artigo-5"><span class="indice-numero">Artigo 5</span> Rei</a></li>
+                <li><a href="#artigo-6"><span class="indice-numero">Artigo 6</span> Carta Foral</a></li>
+                <li><a href="#artigo-7"><span class="indice-numero">Artigo 7</span> Regras de Sucessão ao Trono</a></li>
+                <li><a href="#artigo-8"><span class="indice-numero">Artigo 8</span> Rainha Consorte</a></li>
+                <li><a href="#artigo-9"><span class="indice-numero">Artigo 9</span> Príncipe Herdeiro</a></li>
+                <li><a href="#artigo-10"><span class="indice-numero">Artigo 10</span> Príncipes e Princesas</a></li>
+                <li><a href="#artigo-11"><span class="indice-numero">Artigo 11</span> Família Real</a></li>
+              </ul>
+            </li>
+            <li class="indice-secao">
+              <a class="indice-secao-link" href="#secao-orgaos-politicos-eleitos"><span class="indice-numero">Secção nº 3</span> Órgãos políticos eleitos</a>
+              <ul class="indice-artigos">
+                <li><a href="#artigo-12"><span class="indice-numero">Artigo 12</span> Assembleia do Reino</a></li>
+                <li><a href="#artigo-13"><span class="indice-numero">Artigo 13</span> Primeiro Ministro</a></li>
+                <li><a href="#artigo-14"><span class="indice-numero">Artigo 14</span> Ministro e ministérios</a></li>
+                <li><a href="#artigo-15"><span class="indice-numero">Artigo 15</span> Linha de Sucessão de Emergência</a></li>
+              </ul>
+            </li>
+            <li class="indice-secao">
+              <a class="indice-secao-link" href="#secao-cidadania"><span class="indice-numero">Secção nº 3</span> Cidadania</a>
+              <ul class="indice-artigos">
+                <li><a href="#artigo-16"><span class="indice-numero">Artigo 16</span> Cidadão de Libertalia</a></li>
+                <li><a href="#artigo-17"><span class="indice-numero">Artigo 17</span> Programa de Residência e Trabalho Permanente</a></li>
+                <li><a href="#artigo-18"><span class="indice-numero">Artigo 18</span> Programa de Cidadania e Trabalho de Libertalia</a></li>
+                <li><a href="#artigo-19"><span class="indice-numero">Artigo 19</span> Direitos do Cidadão de Libertalia</a></li>
+                <li><a href="#artigo-20"><span class="indice-numero">Artigo 20</span> Deveres do Cidadão de Libertalia</a></li>
+                <li><a href="#artigo-21"><span class="indice-numero">Artigo 21</span> Estrangeiros em visita a Libertalia</a></li>
+                <li><a href="#artigo-22"><span class="indice-numero">Artigo 22</span> Casamento entre estrangeiro e Libertalian nascido e a viver em Libertalia</a></li>
+              </ul>
+            </li>
+            <li class="indice-secao">
+              <a class="indice-secao-link" href="#secao-eleicoes-gerais"><span class="indice-numero">Secção nº 4</span> Eleições Gerais</a>
+            </li>
+            <li class="indice-secao">
+              <a class="indice-secao-link" href="#secao-eleicoes-gerais-para-a-assembleia-do-reino"><span class="indice-numero">Secção nº 4.1</span> Eleições Gerais para a Assembleia do Reino</a>
+              <ul class="indice-artigos">
+                <li><a href="#artigo-23"><span class="indice-numero">Artigo 23</span> Sistema eleitoral</a></li>
+                <li><a href="#artigo-24"><span class="indice-numero">Artigo 24</span> Vagas na Assembleia e modo de eleição</a></li>
+                <li><a href="#artigo-25"><span class="indice-numero">Artigo 25</span> Círculos eleitorais</a></li>
+                <li><a href="#artigo-26"><span class="indice-numero">Artigo 26</span> Candidatura</a></li>
+                <li><a href="#artigo-27"><span class="indice-numero">Artigo 27</span> Escolha da data e horas das eleições</a></li>
+                <li><a href="#artigo-28"><span class="indice-numero">Artigo 28</span> Tomada de posse dos deputados</a></li>
+                <li><a href="#artigo-29"><span class="indice-numero">Artigo 29</span> Procedimentos após as eleições e a eleição do Presidente da Assembleia do Reino</a></li>
+                <li><a href="#artigo-30"><span class="indice-numero">Artigo 30</span> Convocação de Eleições antecipadas</a></li>
+              </ul>
+            </li>
+            <li class="indice-secao">
+              <a class="indice-secao-link" href="#secao-eleicoes-gerais-para-as-cortes"><span class="indice-numero">Secção nº 4.2</span> Eleições Gerais para as Cortes</a>
+              <ul class="indice-artigos">
+                <li><a href="#artigo-31"><span class="indice-numero">Artigo 31</span> Cortes</a></li>
+                <li><a href="#artigo-32"><span class="indice-numero">Artigo 32</span> Sistema eleitoral</a></li>
+                <li><a href="#artigo-33"><span class="indice-numero">Artigo 33</span> Modo de eleição</a></li>
+                <li><a href="#artigo-34"><span class="indice-numero">Artigo 34</span> Tomada de posse dos deputados</a></li>
+              </ul>
+            </li>
+            <li class="indice-secao">
+              <a class="indice-secao-link" href="#secao-tribunais-e-justica"><span class="indice-numero">Secção nº 5</span> Tribunais e Justiça</a>
+              <ul class="indice-artigos">
+                <li><a href="#artigo-35"><span class="indice-numero">Artigo 35</span> Função</a></li>
+                <li><a href="#artigo-36"><span class="indice-numero">Artigo 36</span> Sistema de tribunais</a></li>
+                <li><a href="#artigo-37"><span class="indice-numero">Artigo 37</span> Responsabilidades exclusivas do Supremo Tribunal da CNL</a></li>
+                <li><a href="#artigo-38"><span class="indice-numero">Artigo 38</span> Responsabilidades exclusivas do Supremo Tribunal de Justiça</a></li>
+                <li><a href="#artigo-39"><span class="indice-numero">Artigo 39</span> Responsabilidades exclusivas dos tribunais semi-nacionais</a></li>
+                <li><a href="#artigo-40"><span class="indice-numero">Artigo 40</span> Responsabilidades exclusivas dos tribunais estaduais</a></li>
+                <li><a href="#artigo-41"><span class="indice-numero">Artigo 41</span> Audiências</a></li>
+                <li><a href="#artigo-42"><span class="indice-numero">Artigo 42</span> Comissão de Fiscalização da Ação Governamental</a></li>
+                <li><a href="#artigo-43"><span class="indice-numero">Artigo 43</span> Comissão de Fiscalização das Finanças do Reino</a></li>
+                <li><a href="#artigo-44"><span class="indice-numero">Artigo 44</span> Comissão de Fiscalização dos Tribunais</a></li>
+              </ul>
+            </li>
+            <li class="indice-secao">
+              <a class="indice-secao-link" href="#secao-recenseamento-geral-da-populacao-libertalian"><span class="indice-numero">Secção nº 6</span> Recenseamento Geral da População Libertalian</a>
+              <ul class="indice-artigos">
+                <li><a href="#artigo-45"><span class="indice-numero">Artigo 45</span> Data e Obrigatoriedade</a></li>
+                <li><a href="#artigo-46"><span class="indice-numero">Artigo 46</span> Tratamento dos dados</a></li>
+              </ul>
+            </li>
+            <li class="indice-secao">
+              <a class="indice-secao-link" href="#secao-ensino"><span class="indice-numero">Secção nº 7</span> Ensino</a>
+              <ul class="indice-artigos">
+                <li><a href="#artigo-47"><span class="indice-numero">Artigo 47</span> Responsabilidade</a></li>
+                <li><a href="#artigo-48"><span class="indice-numero">Artigo 48</span> Anos escolares e a sua organização</a></li>
+                <li><a href="#artigo-49"><span class="indice-numero">Artigo 49</span> Exames Nacionais</a></li>
+                <li><a href="#artigo-50"><span class="indice-numero">Artigo 50</span> Disciplinas</a></li>
+                <li><a href="#artigo-51"><span class="indice-numero">Artigo 51</span> Planta das escolas e uniformes</a></li>
+              </ul>
+            </li>
+            <li class="indice-secao">
+              <a class="indice-secao-link" href="#secao-poder-local"><span class="indice-numero">Secção nº 8</span> Poder local</a>
+              <ul class="indice-artigos">
+                <li><a href="#artigo-52"><span class="indice-numero">Artigo 52</span> Estados</a></li>
+                <li><a href="#artigo-53"><span class="indice-numero">Artigo 53</span> Departamentos de autoridades locais</a></li>
+                <li><a href="#artigo-54"><span class="indice-numero">Artigo 54</span> Orçamento</a></li>
+                <li><a href="#artigo-55"><span class="indice-numero">Artigo 55</span> Separação</a></li>
+              </ul>
+            </li>
+            <li class="indice-secao">
+              <a class="indice-secao-link" href="#secao-moeda-e-economia"><span class="indice-numero">Secção nº 9</span> Moeda e Economia</a>
+              <ul class="indice-artigos">
+                <li><a href="#artigo-56"><span class="indice-numero">Artigo 56</span> Moeda</a></li>
+                <li><a href="#artigo-57"><span class="indice-numero">Artigo 57</span> Valor da Moeda</a></li>
+                <li><a href="#artigo-58"><span class="indice-numero">Artigo 58</span> Economia e Planos do Estado</a></li>
+                <li><a href="#artigo-59"><span class="indice-numero">Artigo 59</span> Banco Central de New Libertalia Kingdom</a></li>
+                <li><a href="#artigo-60"><span class="indice-numero">Artigo 60</span> Banco Libertalia</a></li>
+              </ul>
+            </li>
+            <li class="indice-secao">
+              <a class="indice-secao-link" href="#secao-relacoes-internacionais-e-tratados"><span class="indice-numero">Secção nº 10</span> Relações internacionais e tratados</a>
+              <ul class="indice-artigos">
+                <li><a href="#artigo-61"><span class="indice-numero">Artigo 61</span> Relações</a></li>
+                <li><a href="#artigo-62"><span class="indice-numero">Artigo 62</span> Embaixadas</a></li>
+                <li><a href="#artigo-63"><span class="indice-numero">Artigo 63</span> Alianças e tratados</a></li>
+              </ul>
+            </li>
+            <li class="indice-secao">
+              <a class="indice-secao-link" href="#secao-militar"><span class="indice-numero">Secção nº 11</span> Militar</a>
+              <ul class="indice-artigos">
+                <li><a href="#artigo-64"><span class="indice-numero">Artigo 64</span> Forças Armadas de NLK</a></li>
+                <li><a href="#artigo-65"><span class="indice-numero">Artigo 65</span> Braços das Forças Armadas</a></li>
+                <li><a href="#artigo-66"><span class="indice-numero">Artigo 66</span> Oposição a WMDs</a></li>
+                <li><a href="#artigo-67"><span class="indice-numero">Artigo 67</span> Competências</a></li>
+              </ul>
+            </li>
+            <li class="indice-secao">
+              <a class="indice-secao-link" href="#secao-estados-de-excecao"><span class="indice-numero">Secção nº 12</span> Estados de exceção</a>
+              <ul class="indice-artigos">
+                <li><a href="#artigo-68"><span class="indice-numero">Artigo 68</span> Estado de emergência</a></li>
+                <li><a href="#artigo-69"><span class="indice-numero">Artigo 69</span> Estado de sítio</a></li>
+                <li><a href="#artigo-70"><span class="indice-numero">Artigo 70</span> Estado de guerra</a></li>
+              </ul>
+            </li>
+            <li class="indice-secao">
+              <a class="indice-secao-link" href="#secao-revisoes-da-constituicao"><span class="indice-numero">Secção nº 13</span> Revisões da Constituição</a>
+              <ul class="indice-artigos">
+                <li><a href="#artigo-71"><span class="indice-numero">Artigo 71</span> Primeira fase</a></li>
+                <li><a href="#artigo-72"><span class="indice-numero">Artigo 72</span> Segunda fase</a></li>
+                <li><a href="#artigo-73"><span class="indice-numero">Artigo 73</span> Entrada em vigor do novo texto</a></li>
+                <li><a href="#artigo-74"><span class="indice-numero">Artigo 74</span> Cláusulas pétreas</a></li>
+                <li><a href="#artigo-75"><span class="indice-numero">Artigo 75</span> Limites circunstanciais de revisão</a></li>
+              </ul>
+            </li>
+            <li class="indice-secao">
+              <a class="indice-secao-link" href="#secao-entrada-em-vigor"><span class="indice-numero">Secção nº 14</span> Entrada em vigor</a>
+              <ul class="indice-artigos">
+                <li><a href="#artigo-76"><span class="indice-numero">Artigo 76</span> Artigo final</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </details>
+      <div class="texto-constitucional" id="texto">
+        <section class="preambulo" id="preambulo">
+          <h3 class="preambulo-titulo">Preâmbulo</h3>
+          <p>A 23 de Novembro de 1937, o Movimento de Independência Algarvia de Salazar (MAIS) declarou a independência de New Libertalia Kingdom motivado pela opressão e censura vivida diariamente por todos os Libertalians em meio da força e da desumanidade feita pelo regime ditatorial. Regime este que fez de New Libertalia Kingdom um fantoche até 7 de Maio de 1938 quando as forças do MAIS libertaram todos os humanos desta Terra da opressão, censura e violência.</p>
+          <p>Retomamos e conquistado assim a reivindicação depois de 28 anos da soberania de 661 anos do Reino dos Algarves agora sob a nova proclamação de New Libertalia Kingdom, do mesmo legado histórico, mas agora, separado de outro Coroa, e com novas visões e direitos com um único monarca, o Rei de New Libertalia Kingdom.</p>
+          <p>Com este novo capítulo histórico da história milenar que possui o território de New Libertalia é imposta a soberania eterna do País que irá sempre ajustando à complexidade da modernização do mundo.</p>
+          <p>Aprova assim, a Assembleia Constituinte, a 23 de Novembro de 1940, em sessão solene, exatos 3 anos depois da declaração de independência, aprova e decreta o texto da Constituição Nacional de Libertalia.</p>
+        </section>
+        <section class="secao" id="secao-provisoes-gerais">
+          <h3 class="secao-titulo"><span class="secao-numero">Secção nº 1</span><span class="secao-nome">Provisões Gerais</span></h3>
+          <article class="artigo" id="artigo-1">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 1</span><span class="artigo-nome">New Libertalia Kingdom</span></h4>
+            <p>New Libertalia Kingdom (coloquialmente, Libertalia) é uma nação soberana, baseada na dignidade da pessoa humana e na vontade popular e empenhada na construção de uma sociedade no seu território e no resto do mundo.</p>
+            <p>Libertalia é um Estado laico sendo para sempre o Estado separado da Igreja.</p>
+          </article>
+          <article class="artigo" id="artigo-2">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 2</span><span class="artigo-nome">Independência</span></h4>
+            <p>New Libertalia Kingdom é independente de Portugal desde do dia 7 de Maio de 1938.</p>
+          </article>
+          <article class="artigo" id="artigo-3">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 3</span><span class="artigo-nome">Leis e Legislação</span></h4>
+            <p>A lei fundamental de Libertalia é a Constituição Nacional de Libertalia (CNL). As Leis são registradas no Diário Real, e onde o efeito das mesmas é oficializado. Essas Leis são votadas na Assembleia do Reino e só a Assembleia do Reino pode aprovar ou abolir novas e antigas Leis assim como só a Assembleia do Reino pode alterar a Constituição Nacional de Libertalia.</p>
+          </article>
+          <article class="artigo" id="artigo-4">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 4</span><span class="artigo-nome">Supremo Tribunal da CNL</span></h4>
+            <p class="numero"><span class="marca">1)</span><span class="alinea-texto">O Supremo Tribunal da CNL (STCNL) é um órgão de justiça responsável pela fiscalização das ações do governo, do Rei, dos ministros e dos órgãos do governo em nome do Rei. Todos, menos o Rei, não podem rejeitar pedidos do STCNL que pretendam fiscalizar.</span></p>
+            <p class="numero"><span class="marca">2)</span><span class="alinea-texto">O STCNL pode decretar a abdicação do Rei, como pena, em caso de verificação de crime, mas esta só pode ser ratificada pelo Rei, não tendo STCNL poder próprio de forçar a abdicação do Rei, sendo a escolha final do próprio não havendo recurso possível.</span></p>
+            <p class="numero"><span class="marca">3)</span><span class="alinea-texto">O STCNL é composto por 7 juízes que são responsáveis por votar em conjunto todas as decisões competentes ao seu tribunal em prol da Nação e não dispõem do direito de se abster de qualquer decisão devendo sempre votar a favor ou contra.</span></p>
+            <p class="numero"><span class="marca">4)</span><span class="alinea-texto">Compete apenas ao STCNL julgar os titulares dos seguintes cargos políticos: o Primeiro-Ministro, o Presidente da Assembleia do Reino, deputados da Assembleia do Reino (estes 3 primeiros sempre no STCNL), ministros e juízes e júris. Indivíduos que tenham exercido no passado os mesmo cargos e tenham cometido crimes no seu exercício onde possa existir conflito de interesses ou possam ter feito uso do seu poder devem também ser julgados no STCNL.</span></p>
+          </article>
+        </section>
+        <section class="secao" id="secao-rei-e-familia-real">
+          <h3 class="secao-titulo"><span class="secao-numero">Secção nº 2</span><span class="secao-nome">Rei e Família Real</span></h3>
+          <article class="artigo" id="artigo-5">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 5</span><span class="artigo-nome">Rei</span></h4>
+            <p>O Rei, no caso de ser homem ou Rainha, no caso de ser mulher, é a maior figura do Reino e Chefe de Estado, símbolo humano da nação. Compete-lhe a ele a supervisão por completo do Reino agindo em prol da Nação e apenas da Nação abdicando de interesses particulares e recreacionais para cumprimento do seu mandato.</p>
+            <p>No evento de abdicação ou morte do Rei, este é então sucedido pelo Príncipe Herdeiro, ou pela Princesa Herdeira, que é a filha ou filho mais velho do Rei, com efeito prático imediato. A legitimidade da liderança da Coroa estará sempre neste seja qual for o estado social do Reino. A transição é feita de imediato em caso de morte sendo para todos os meios legais o Príncipe Herdeiro o novo Rei assim que for declarado o Rei morto. No evento de abdicação o Príncipe Herdeiro passa para Rei assim que o dia seguinte da assinatura do decreto de abdicação começar.</p>
+            <p>A Constituição confirma então a coroação feita a 27 de Junho de 1938 de António Joaquim da Encarnação Lourenço como primeiro Rei de New Libertalia Kingdom com base na legitimidade obtida no processo da obtenção da independência.</p>
+          </article>
+          <article class="artigo" id="artigo-6">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 6</span><span class="artigo-nome">Carta Foral</span></h4>
+            <p>A Carta Foral, ou coloquialmente, Foral, é um documento escrito e assinado pelo Rei de onde consta uma ordem executiva para o Governo realizar. Apenas pode o efeito de um Foral ser impedido pelo STCNL ou por mais de metade dos deputados da Assembleia do Reino numa declaração por estes assinada e entregue ao Presidente da AR até 14 dias úteis após o decreto do Foral pelo Rei. O Foral deve respeitar a legislação e a CNL não podendo ser usada pelo Rei como mecanismo para interferir com um processo judicial ou para mudar qualquer membro do Governo.</p>
+          </article>
+          <article class="artigo" id="artigo-7">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 7</span><span class="artigo-nome">Regras de Sucessão ao Trono</span></h4>
+            <p>A sucessão ao trono rege-se pelos princípios da hereditariedade absoluta, sem distinção de sexo, obedecendo às seguintes regras:</p>
+            <p class="alinea"><span class="marca">a)</span><span class="alinea-texto">Os primeiros lugar da linha de sucessão aos descendentes diretos do Soberano reinante, do mais velho ao mais novo;</span></p>
+            <p class="alinea"><span class="marca">b)</span><span class="alinea-texto">Após todos os filhos do Rei, sucede o respetivo cônjuge com estatuto de Consorte;</span></p>
+            <p class="alinea"><span class="marca">c)</span><span class="alinea-texto">Na falta de descendentes diretos, a sucessão passa para o parente colateral mais próximo do Rei, seguindo-se os seus descendentes, ordenados do mais velho ao mais novo, e posteriormente o respetivo cônjuge e os parceiros dos seus descendentes, mantendo-se a mesma ordem de sucessão destes;</span></p>
+            <p class="alinea"><span class="marca">d)</span><span class="alinea-texto">Esgotadas as linhas direta e colateral, a sucessão estende-se aos restantes ramos da Família Real, do mais velho ao mais novo, dando-se sempre preferência aos membros que integrem a Família Real desde o nascimento;</span></p>
+            <p class="alinea"><span class="marca">e)</span><span class="alinea-texto">Na eventualidade do Príncipe Herdeiro, ou Princesa Herdeira, ter filhos ou filhas, estes colocam-se imediatamente abaixo do Herdeiro por ordem do mais velho ao mais novo sendo que o mais velho ganha o título de Príncipe da Herança, ou Princesa da Herança;</span></p>
+            <p class="alinea"><span class="marca">f)</span><span class="alinea-texto">Os filhos e filhas dos restantes descendentes do Rei sucedem após os descendentes do Príncipe Herdeiro, respeitando sempre a ordem de nascimento.</span></p>
+            <p>Monarcas que abdicaram não voltam a fazer parte da linha de sucessão mas também não invalidam nenhuma linhagem da Família Real para assumir o trono.</p>
+            <p>A linhagem tem o seu início no Rei António Lourenço e na sua senhora esposa a Rainha Consorte Charlotte.</p>
+            <p>Na eventualidade de não existir nenhum membro para a sucessão (inclusive antigos Monarcas que podem excepcionalmente ascender ao trono nesta situação), o Presidente da Assembleia do Reino é eleito Regente até acontecer uma reunião solene entre a Assembleia do Reino e as duas Cortes onde os deputados devem eleger um novo Rei ou Rainha iniciando então uma nova Família Real. Para este processo de seleção é elegível qualquer cidadão de New Libertalia Kingdom que tenha nascido e residido em território nacional toda a sua vida, de sexo masculino ou feminino que tenha entre 16 e 70 anos.</p>
+            <p>No caso do Presidente da Assembleia do Reino também não existir deve então assumir como Regente o primeiro elemento da linha de sucessão de emergência.</p>
+          </article>
+          <article class="artigo" id="artigo-8">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 8</span><span class="artigo-nome">Rainha Consorte</span></h4>
+            <p>A Rainha Consorte, ou Rei Consorte, é o marido ou mulher do reinante. O cargo de Consorte pode ser apenas reconhecido em caso de casamento entre o mesmo e o reinante sendo que em caso contrário não é atribuído nenhum título oficial até ao casamento. O Consorte deve então auxiliar o seu marido ou mulher na sua vida pessoal e encargos, assim como participar da política, realizar visitas de Estado com o reinante e seguir os protocolos reais.</p>
+            <p>A Constituição coroa oficialmente então Charlotte Edith Fairclough como primeira Rainha Consorte de Libertalia em virtude do seu casamento com o primeiro Rei de Libertalia, António Lourenço.</p>
+          </article>
+          <article class="artigo" id="artigo-9">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 9</span><span class="artigo-nome">Príncipe Herdeiro</span></h4>
+            <p>O Príncipe Herdeiro, ou Princesa Herdeira, é o filho ou a filha mais velha do Rei a qual compete a preparação da sua postura para assumir a Coroa aquando da sucessão. Caso o Príncipe ou Princesa Herdeira tenha um ou mais filhos ou filhas, ao mais velho é atribuída a mesma competência do Herdeiro mas é atribuído o título de Príncipe da Herança ou Princesa da Herança até ao início do Reinado dos seus parentes.</p>
+            <p>Ao parceiro deste dá-se o nome de Herdeiro Consorte, sem a necessidade de haver casamento, apenas a necessidade de reconhecimento pela Família Real.</p>
+          </article>
+          <article class="artigo" id="artigo-10">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 10</span><span class="artigo-nome">Príncipes e Princesas</span></h4>
+            <p>A todos os outros elementos da Família Real que não o Monarca, o Monarca Consorte, o Herdeiro, o Herdeiro Consorte, o Príncipe ou Princesa da Herança e algum Ex-Rei vivo é dado o título de Príncipe no caso de ser homem, ou no caso de ser mulher, Princesa, pelo que estes têm responsabilidade de cumprir com os protocolos reais assim como devem manter a boa imagem e a dignidade do País, da Família Real e da governação.</p>
+          </article>
+          <article class="artigo" id="artigo-11">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 11</span><span class="artigo-nome">Família Real</span></h4>
+            <p>A Família Real é composta pelo Monarco, o Monarca Consorte, o Herdeiro, o Herdeiro Consorte, o Príncipe ou Princesa da Herança, algum Ex-Rei ou Ex-Rainha vivo, pelos restantes Príncipes e pelas Princesas.</p>
+            <p>A Família Real é então o centro e símbolo da Realeza devendo então manter uma atitude e postura exemplar sobre a sociedade, cultura e política abstendo-se de certas atividades económicas assim que estas representarem conflitos de interesse.</p>
+            <p>A morada oficial de todos os elementos da Família Real é localizada no Palácio Real, portanto: “Palácio Fialho, Rua de Berlim, 8000-278 Faro, New Libertalia Kingdom”.</p>
+          </article>
+        </section>
+        <section class="secao" id="secao-orgaos-politicos-eleitos">
+          <h3 class="secao-titulo"><span class="secao-numero">Secção nº 3</span><span class="secao-nome">Órgãos políticos eleitos</span></h3>
+          <article class="artigo" id="artigo-12">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 12</span><span class="artigo-nome">Assembleia do Reino</span></h4>
+            <p>A Assembleia do Reino é quem cria, passa, e pode revogar leis. A Assembleia do Reino é composta por 270 deputados que são eleitos pelo povo nas Eleições Gerais que devem acontecer regularmente a cada 5 anos ou quando é dissolvida a Assembleia do Reino pelo Rei.</p>
+            <p>Quem conduz as sessões da Assembleia do Reino é o Presidente da Assembleia do Reino que deve ser um deputado eleito sendo eleito para Presidente eleito pelos deputados na primeira sessão da Assembleia do Reino que é conduzida pelo Rei. Para o Presidente ser eleito ele tem de ter 136 votos a favor (50% + 1) e se não for possível obter 136 votos o Rei pode apresentar um candidato (seja ele o mesmo que já concorreu ou não) e se obter 90 votos o candidato é eleito Presidente. Qualquer deputado eleito pode concorrer a Presidente.</p>
+            <p>Todos os deputados dispensados para cargos como Presidente da AR, Primeiro-Ministro e outros Ministros devem ser substituídos pela ordem da lista dos partidos após a sua indicação.</p>
+          </article>
+          <article class="artigo" id="artigo-13">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 13</span><span class="artigo-nome">Primeiro Ministro</span></h4>
+            <p>O Primeiro Ministro é o Chefe de Governo. Após a eleição do Presidente da Assembleia do Reino na sessão imediatamente seguinte, o partido ou coligação mais votado deve apresentar aos deputados um deputado eleito para se tornar Primeiro-Ministro, repetindo-se o processo até ser encontrado um candidato que obtenha 136 votos ou mais a favor dele. Caso o partido ou coligação não consiga obter um candidato aprovado em três tentativas, o segundo partido ou coligação mais votado tem o direito de fazer uma apresentação onde caso recusada também, cabe ao Rei apresentar um candidato que seja deputado eleito, preferencialmente do partido mais votado, onde deve obter pelo menos 90 votos a favor para aprovar a indicação,</p>
+            <p>O Primeiro Ministro é o único com capacidade, e tem o dever de indicar todos os ministros para todos os ministérios, exceto o Ministro da Realeza que é indicado pelo Rei com a opção de ser ouvido o Primeiro-Ministro antes da indicação.</p>
+            <p>O Primeiro-Ministro deve liderar as políticas governativas do País assim como prezar pela manutenção da soberania de New Libertalia Kingdom, conduzir o Governo de acordo com as suas ideologias, responder aos deputados e oposição política, seguir os protocolos e colaborar estritamente com outros órgãos políticos como o Rei. Não só como deve-se ausentar de atividades que representem conflito de interesses sendo este proibido de deter mais de 15% do capital social de uma empresa que realize negócios com o Estado ou, mesmo que abaixo dos 15%, seja o maior detentor do capital social de uma empresa que realize negócios com o Estado.</p>
+          </article>
+          <article class="artigo" id="artigo-14">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 14</span><span class="artigo-nome">Ministro e ministérios</span></h4>
+            <p>Existem 15 ministérios: Ministério da Realeza, Ministério do Estado, Ministério da Economia, Ministério da Justiça, Ministério da Educação, Ministério da Tecnologia, Ministério da Saúde, Ministério da Segurança Pública, Ministério dos Negócios Estrangeiros, Ministério da Cultura, Ministério do Trabalho, Ministério da Agricultura, Ministério da Defesa, Ministério da Ciência e Ministério da Segurança Nacional.</p>
+            <p>Cada Ministério deve possuir um Ministro e um Secretário sendo os dois os orientadores do seu ministério tendo o Ministro um grau de decisão superior dentro do ministério. Os ministros devem dirigir a sua pasta de forma à prosperação da Nação na área respetiva com vista à evolução do País.</p>
+            <p>Os ministros e secretários não devem deter mais de 15% do capital social de uma empresa que realize negócios com o Estado.</p>
+          </article>
+          <article class="artigo" id="artigo-15">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 15</span><span class="artigo-nome">Linha de Sucessão de Emergência</span></h4>
+            <p>A linha de sucessão de emergência é uma linha de sucessão política secundária para casos de emergência nacional que deve ser utilizada na ausência de elementos para sucessão do Rei mas também para casos onde se justifique para sucessão interina de cargos importantes quando determinado pelo Rei.</p>
+            <p>A linha de sucessão de emergência só é utilizada para substituir a linha de sucessão ao trono quando toda esta se torna vaga.</p>
+            <p>A linha de sucessão de emergência é a seguinte, do primeiro em importância até ao último em importância: Presidente da Assembleia do Reino, Primeiro-Ministro, Presidente da Corte do Sotavento, Presidente da Corte do Barlavento, Ministro da Realeza, Ministro do Estado, juízes do Supremo Tribunal da CNL do mais velho ao mais novo, ministros do mais velho ao mais novo, Presidente do Estado de Faro, deputado da Assembleia do Reino mais velho.</p>
+          </article>
+        </section>
+        <section class="secao" id="secao-cidadania">
+          <h3 class="secao-titulo"><span class="secao-numero">Secção nº 3</span><span class="secao-nome">Cidadania</span></h3>
+          <article class="artigo" id="artigo-16">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 16</span><span class="artigo-nome">Cidadão de Libertalia</span></h4>
+            <p>É de forma automática Cidadão de Libertalia aquele que cumpra um dos seguintes requisitos: tenha nascido em território nacional de New Libertalia Kingdom, terra, água e ar; nascido no estrangeiro tenha como parente um ou ambos pais nascidos em Libertalia; seja filho de um membro da Família Real.</p>
+          </article>
+          <article class="artigo" id="artigo-17">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 17</span><span class="artigo-nome">Programa de Residência e Trabalho Permanente</span></h4>
+            <p>Um estrangeiro que tenha objetivo de imigrar para Libertalia deve se candidatar ao Programa de Residência e Trabalho Permanente (PRTP) que lhe vai habilitar para estudar, residir e trabalhar em New Libertalia Kingdom tendo todos os direitos e deveres de um cidadão comum exceto o direito ao voto entre outros direitos não fundamentais da vida humana definidos pela Lei.</p>
+            <p>Uma vez concluído o PRTP é atribuída a Licença de Residência e Trabalho Permanente (LRTP) que habilita o indivíduo a ter então os direitos referidos.</p>
+            <p>Podem no entanto existir extensões do PRTP para estudantes universitários em intercâmbio e estudantes menores assim como refugiados de crises humanitárias entre outros estatutos especiais.</p>
+          </article>
+          <article class="artigo" id="artigo-18">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 18</span><span class="artigo-nome">Programa de Cidadania e Trabalho de Libertalia</span></h4>
+            <p>Está habilitado a candidatar-se ao Programa de Cidadania de Trabalho de Libertalia (PCTL) aquele que cumpra um dos seguintes requisitos: tenha concluído o PRTP e tenha residido em Libertalia por pelo menos 7 anos; seja neto ou filho de um cidadão de Libertalia mas não tenha tido direito à atribuição de cidadania automática; tenha entrado em Libertalia como estudante do 2º ciclo ou superior ao completar os 18 anos; refugiado político de elevada importância.</p>
+          </article>
+          <article class="artigo" id="artigo-19">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 19</span><span class="artigo-nome">Direitos do Cidadão de Libertalia</span></h4>
+            <p>Os Cidadãos de Libertalia têm o direito à vida, à integridade pessoal, à liberdade e à segurança; o direito de emigrar e regressar ao País; o direito ao trabalho digno, à justa remuneração e à proteção laboral; o direito à educação e ao acesso ao conhecimento; o direito de adquirir, usar e vender bens legalmente; o direito de acesso livre e universal à internet; o direito de constituir família, casar, ter filhos, estabelecer relações afetivas e divorciar-se; o direito à liberdade de pensamento, opinião, expressão e informação; o direito à propriedade privada e à habitação condigna; o direito ao controlo e gestão do seu património e finanças de acordo com a Lei; o direito de conduzir nos termos da Lei; o direito de votar e ser eleito a partir dos 18 anos; o direito de participar na vida política, cívica e comunitária; o direito à igualdade perante a Lei e à não discriminação; o direito à proteção da saúde e ao acesso aos cuidados de saúde; o direito à proteção social em situações de vulnerabilidade; o direito à liberdade religiosa e de consciência; o direito à privacidade, ao sigilo das comunicações e à proteção dos dados pessoais; o direito à liberdade cultural, científica e artística; o direito ao ambiente saudável e à qualidade de vida; o direito de reunião, manifestação e associação pacífica; o direito de acesso à justiça e a um processo justo; e todos os demais direitos reconhecidos na Declaração Universal dos Direitos Humanos.</p>
+          </article>
+          <article class="artigo" id="artigo-20">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 20</span><span class="artigo-nome">Deveres do Cidadão de Libertalia</span></h4>
+            <p>Os cidadãos de Libertalia têm o dever de cumprir e respeitar todas as leis em vigor no território nacional; de defender e promover a democracia, a liberdade e os valores fundamentais do Reino; de agir como cidadãos exemplares, contribuindo para a construção de uma sociedade mais justa, solidária e próspera; de pagar os impostos e demais contribuições legalmente estabelecidas; de frequentar a escola e participar nas suas atividades até à conclusão do 12.º ano ou até aos 18 anos de idade; de proteger e valorizar o património público e o ambiente; de respeitar os direitos e liberdades dos outros; de participar, sempre que possível, na vida comunitária; de manter, dentro das suas capacidades, um estilo de vida saudável e responsável; de colaborar com as autoridades quando a Lei o exigir.</p>
+          </article>
+          <article class="artigo" id="artigo-21">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 21</span><span class="artigo-nome">Estrangeiros em visita a Libertalia</span></h4>
+            <p>Qualquer cidadão estrangeiro com passaporte válido pode entrar em Libertalia até 3 meses seguidos com a designação de turista salvo exceções previstas na Lei. Só poderá o controlador fronteiriço negar a entrada de algum indivíduo em caso de suspeita de crime, fuga às autoridades ou outras circunstâncias previstas na Lei que possam vir a impedir a harmonia na sociedade nacional e mundial.</p>
+            <p>Quando em território nacional, todos os turistas devem obedecer à Lei de Libertalia e cooperar com as suas autoridades que devem ter tratamento exemplar e tentativas de tradução para com todos os turistas de forma a uma comunicação prática e ausência de desentendidos.</p>
+            <p>É dever do Estado manter a segurança dos turistas de forma a evitar comportamentos xenofóbicos, discriminação e desrespeito para com estes seja porque motivo for tendo estes os mesmos direitos de tratamento por parte da sociedade como qualquer outro cidadão de Libertalia.</p>
+          </article>
+          <article class="artigo" id="artigo-22">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 22</span><span class="artigo-nome">Casamento entre estrangeiro e Libertalian nascido e a viver em Libertalia</span></h4>
+            <p>Todos os cidadãos de Libertalia podem casar-se com um cidadão de qualquer país estrangeiro. O casamento pode acontecer tanto em território estrangeiro tanto como em território nacional e será oficializado em Libertalia quando for entregue uma cópia dos documentos legais do casamento do outro país caso os mesmos sejam preenchidos noutro país.</p>
+            <p>Um filho de um Libertalian mesmo que nascido no estrangeiro, caso o outro membro do relacionamento seja casado com o(a) Libertalian, terá automaticamente cidadania e nacionalidade Libertalian. Caso o nascimento seja antes do casamento, os pais terão de se casar e candidatar o filho ao PCTL onde se for menor de 120 meses (10 anos) o pedido será automaticamente aprovado.</p>
+            <p>Caso o outro membro do casamento não seja cidadão de Libertalia, ele pode-se candidatar ao PCTL e ser automaticamente aprovado depois de fases de verificação e verificação de documentos. A partir daqui a responsabilidade de integração do novo cidadão é do Libertalian no casamento.</p>
+          </article>
+        </section>
+        <section class="secao" id="secao-eleicoes-gerais">
+          <h3 class="secao-titulo"><span class="secao-numero">Secção nº 4</span><span class="secao-nome">Eleições Gerais</span></h3>
+        </section>
+        <section class="secao secao-sub" id="secao-eleicoes-gerais-para-a-assembleia-do-reino">
+          <h3 class="secao-titulo"><span class="secao-numero">Secção nº 4.1</span><span class="secao-nome">Eleições Gerais para a Assembleia do Reino</span></h3>
+          <article class="artigo" id="artigo-23">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 23</span><span class="artigo-nome">Sistema eleitoral</span></h4>
+            <p>O sistema eleitoral para as Eleições Gerais para a Assembleia do Reino em Libertalia é baseado na representação proporcional com o método de Hondt</p>
+          </article>
+          <article class="artigo" id="artigo-24">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 24</span><span class="artigo-nome">Vagas na Assembleia e modo de eleição</span></h4>
+            <p>Existem 270 vagas na Assembleia. Os deputados da Assembleia do Reino são eleitos por listas plurinominais em cada círculo eleitoral, dispondo o eleitor de um voto singular de lista.~</p>
+          </article>
+          <article class="artigo" id="artigo-25">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 25</span><span class="artigo-nome">Círculos eleitorais</span></h4>
+            <p>Cada estado tem o seu próprio círculo eleitoral. Existem mais 2 círculos eleitorais, um para todos os cidadãos emigrantes nos países da Europa e outro para todos os cidadãos emigrantes no resto do mundo.</p>
+            <p>É então atribuído o seguinte número de deputados para cada círculo eleitoral: Albufeira, 19 deputados; Alcoutim, 12 deputados; Aljezur, 12 deputados; Castro Marim, 10 deputados; Faro, 56 deputados; Lagoa, 16 deputados; Lagos, 16 deputados; Loulé, 50 deputados; Monchique, 9 deputados; Olhão, 20 deputados; Portimão, 25 deputados; São Brás de Alportel, 6 deputados; Silves, 3 deputados; Tavira, 4 deputados; Vila do Bispo, 4 deputados; Vila Real de Santo António, 4 deputados; Europa, 2 deputados; Resto do Mundo, 2 deputados.</p>
+          </article>
+          <article class="artigo" id="artigo-26">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 26</span><span class="artigo-nome">Candidatura</span></h4>
+            <p>As candidaturas são apresentadas pelos partidos políticos, isoladamente ou em coligação, desde que registradas, entregues e aprovadas pelo Supremo Tribunal da CNL até pelo menos 45 dias antes da data marcada para as eleições. As listas podem integrar cidadãos não inscritos nos respectivos partidos.</p>
+            <p>Nenhum partido pode apresentar mais de uma lista de candidatos no mesmo círculo eleitoral e nenhum candidato pode ser candidato por mais de um círculo eleitoral. Cidadãos que não são Libertalians de nascença podem integrar as listas eleitorais desde que tenham obtido a cidadania há mais de 5 anos, tenham residido em Libertalia por pelo menos 3 desses e que tenham tido alguma vez oportunidade de exercer o direito ao voto.</p>
+            <p>Não é obrigatório apresentar lista a todos os círculos eleitorais, apenas 5 sendo que um deles deve ser Faro.</p>
+          </article>
+          <article class="artigo" id="artigo-27">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 27</span><span class="artigo-nome">Escolha da data e horas das eleições</span></h4>
+            <p>A escolha da data das eleições é feita pelo Rei, ou pelo Supremo Tribunal da CNL na inobservância deste dever, e deve sempre ser no ano em que a legislatura faz 5 anos tendo de ser até 3 meses desde do aniversário da mesma.</p>
+            <p>As urnas devem estar abertas das 9 às 19 horas em todo o território nacional de New Libertalia não podendo entrar ninguém na fila para votar antes ou depois dessas horas. Para os votantes registrados no estrangeiro, devem votar no dia imediatamente antes do dia de voto no território nacional escolhido.</p>
+            <p>Deve ser obrigatoriamente gerida pelo Supremo Tribunal da CNL e as várias embaixadas de Libertalia ao redor do mundo uma alternativa de voto antecipado para os votantes que não se encontrem no seu local de residência no dia das eleições sendo então este dia para o voto antecipado entre 7 e 12 dias antes do dia escolhido para data oficial.</p>
+          </article>
+          <article class="artigo" id="artigo-28">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 28</span><span class="artigo-nome">Tomada de posse dos deputados</span></h4>
+            <p>Os deputados vão tomar posse 2 dias depois das eleições numa sessão para eleger o Presidente da Assembleia do Reino. Essa sessão deve começar entre as 9 horas e as 13 horas.</p>
+          </article>
+          <article class="artigo" id="artigo-29">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 29</span><span class="artigo-nome">Procedimentos após as eleições e a eleição do Presidente da Assembleia do Reino</span></h4>
+            <p>O Rei deve escolher um deputado para apresentar a Assembleia do Reino como novo Primeiro Ministro e para esse deputado ser apontado a Primeiro Ministro 136 deputados (50% + 1) tem de votar a favor e apenas quando isso acontecer um Primeiro Ministro pode ser apontado. Para facilitar o processo, o Rei é aconselhado a escolher um deputado do maior grupo parlamentar ou maior coligação.</p>
+          </article>
+          <article class="artigo" id="artigo-30">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 30</span><span class="artigo-nome">Convocação de Eleições antecipadas</span></h4>
+            <p>O Primeiro-Ministro e o Rei são os únicos que podem convocar eleições antecipadas.</p>
+          </article>
+        </section>
+        <section class="secao secao-sub" id="secao-eleicoes-gerais-para-as-cortes">
+          <h3 class="secao-titulo"><span class="secao-numero">Secção nº 4.2</span><span class="secao-nome">Eleições Gerais para as Cortes</span></h3>
+          <article class="artigo" id="artigo-31">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 31</span><span class="artigo-nome">Cortes</span></h4>
+            <p>Existem duas cortes estaduais que é a Corte do Barlavento (Aljezur, Vila do Bispo, Lagos, Portimão, Monchique, Lagoa, Silves) e a Corte do Sotavento (Faro, Olhão, Tavira, São Brás de Alportel, Castro Marim, Vila Real de Santo António, Loulé, Albufeira). Ambas as Cortes têm 135 deputados.</p>
+          </article>
+          <article class="artigo" id="artigo-32">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 32</span><span class="artigo-nome">Sistema eleitoral</span></h4>
+            <p>O sistema eleitoral usado é baseado na representação proporcional com o método de Hondt</p>
+          </article>
+          <article class="artigo" id="artigo-33">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 33</span><span class="artigo-nome">Modo de eleição</span></h4>
+            <p>Os deputados das Cortes são eleitos por listas plurinominais em cada círculo eleitoral, dispondo o eleitor de um voto singular de lista.</p>
+          </article>
+          <article class="artigo" id="artigo-34">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 34</span><span class="artigo-nome">Tomada de posse dos deputados</span></h4>
+            <p>Os deputados vão tomar posse 4 dias depois das eleições numa sessão para eleger o Presidente da Corte. Essa sessão deve começar entre as 15 horas e as 18 horas.</p>
+          </article>
+        </section>
+        <section class="secao" id="secao-tribunais-e-justica">
+          <h3 class="secao-titulo"><span class="secao-numero">Secção nº 5</span><span class="secao-nome">Tribunais e Justiça</span></h3>
+          <article class="artigo" id="artigo-35">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 35</span><span class="artigo-nome">Função</span></h4>
+            <p>Os tribunais são os órgãos de soberania com competência para administrar a justiça em nome do Rei. Devem atuar solenemente em prol da justiça e da verdade, abstendo-se de qualquer interesse individual ou coletivo que não seja a verdade.</p>
+            <p>No exercício das suas funções os tribunais têm direito à coadjuvação das outras autoridades.</p>
+            <p>Os tribunais são independentes e apenas estão sujeitos à Lei e à CNL devendo sempre respeitar a legislação mais recente seja qual for o governo que a tenha aprovado ou as inclinações políticas dos membros dos tribunais.</p>
+          </article>
+          <article class="artigo" id="artigo-36">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 36</span><span class="artigo-nome">Sistema de tribunais</span></h4>
+            <p>Existem diferentes tribunais para diferentes casos, diferente da tipologia de crime e também o local do desenrolar do mesmo. Então são os tribunais os seguintes:</p>
+            <p class="numero"><span class="marca">1)</span><span class="alinea-texto">Supremo Tribunal da CNL</span></p>
+            <p class="numero"><span class="marca">2)</span><span class="alinea-texto">Supremo Tribunal de Justiça</span></p>
+            <p class="numero"><span class="marca">3)</span><span class="alinea-texto">Dois tribunais semi-nacionais</span></p>
+            <ul class="itens">
+              <li>Tribunal do Barlavento</li>
+              <li>Tribunal do Sotavento</li>
+            </ul>
+            <p class="numero"><span class="marca">4)</span><span class="alinea-texto">Tribunais Estaduais</span></p>
+            <ul class="itens">
+              <li>Todos os estados têm o seu tribunal que opera a nível estadual.</li>
+            </ul>
+          </article>
+          <article class="artigo" id="artigo-37">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 37</span><span class="artigo-nome">Responsabilidades exclusivas do Supremo Tribunal da CNL</span></h4>
+            <p>O Supremo Tribunal da CNL (STCNL) deve nomear os 11 reguladores da Comissão de Fiscalização da Ação Governamental (CFAG) e os 11 reguladores da Comissão de Fiscalização dos Tribunais (CFT), nomear 17 juízes para o Supremo Tribunal de Justiça e ainda fiscalizar a sua atividade.</p>
+            <p>Não só como é também responsabilidade única do STCNL assumir e decretar as resoluções de: inconstitucionalidade de qualquer legislação, fiscalização de qualquer decreto governamental incluindo o Foral, recursos de decisões judiciais que apliquem normas consideradas inconstitucionais, fiscalização ativa de qualquer referendo federal ou estadual e de qualquer eleição para órgãos políticos federais ou estaduais, perda de mandato de titulares de cargos políticos, legalização, extinção e fiscalização de partidos e de coligações e das suas contas, processos relativos a organizações de ideologia facista procedendo à sua extinção e impedimento da propagação de ideias ilegais por parte de restos das mesmas, crimes políticos, processos contra os restantes tribunais, conflitos de competência entre qualquer órgão político e comparecer ao Rei para reuniões de emergência quando por uma das partes ser solicitado.</p>
+            <p>Em alguns casos pode o STCNL servir de tribunal de recurso para o STJ.</p>
+          </article>
+          <article class="artigo" id="artigo-38">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 38</span><span class="artigo-nome">Responsabilidades exclusivas do Supremo Tribunal de Justiça</span></h4>
+            <p>O Supremo Tribunal de Justiça (STJ) deve conflitos de competência entre qualquer tribunal que não o próprio STJ, recursos dos tribunais semi-nacionais, conflitos competência entre autoridades como polícia, proteção civil, bombeiros e saúde, nomear 25 juízes para o Tribunal do Barlavento e outros 25 juízes para o Tribunal do Sotavento, julgamento de incidentes processuais de grande complexidade, homologação de sentenças estrangeiras, pedidos de uniformização de jurisprudência, recursos dos tribunais semi-nacionais, julgamento a qualquer cidadão que exerça ou tenha exercido o cargo de juíz nos 25 anos anteriores ao início do processo e o julgamento de antigos juízes que tenham usado o seu cargo em função de algo que não o interesse da justiça, da verdade, do País e da humanidade.</p>
+          </article>
+          <article class="artigo" id="artigo-39">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 39</span><span class="artigo-nome">Responsabilidades exclusivas dos tribunais semi-nacionais</span></h4>
+            <p>Os tribunais semi-nacionais (Tribunal do Barlavento e Tribunal do Sotavento) são competentes pelos recursos dos tribunais estaduais, julgamentos de qualquer pessoa coletiva avaliada em superior a 50 milhões de Espadas à data do início do processo, julgamentos de qualquer cidadão ou residente com um património superior a 75 milhões de Espadas à data do início do processo, disputas cíveis, comerciais, familiares que sejam alvo de atenção social, processos de divórcio onde o agregado do património dos parceiros seja superior a 5 milhões de Espadas, casos de homicídio, violação, corrupção (salvo em órgãos políticos), tráfico de droga, criminalidade organizada (salvo em casos com impacto nacional) e devem ainda em conjunto nomear 30 juízes para cada tribunal estadual.</p>
+          </article>
+          <article class="artigo" id="artigo-40">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 40</span><span class="artigo-nome">Responsabilidades exclusivas dos tribunais estaduais</span></h4>
+            <p>Os tribunais estaduais resolvem todas as restantes disputas nomeadamente divórcios comuns, adoções, promoção e proteção de menores, crimes cometidos por menores, despedimentos, acidentes de trabalho, doenças profissionais, contratos de trabalho, assédio laboral, conflitos coletivos de trabalho, ações emergentes de relações laborais, propriedade direitos reais e arrendamento urbano e rural entre outros.</p>
+          </article>
+          <article class="artigo" id="artigo-41">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 41</span><span class="artigo-nome">Audiências</span></h4>
+            <p>As audiências dos tribunais são públicas, menos quando o próprio tribunal decide o contrário, em despacho com uma justificação plausível, para salvaguardar a dignidade das pessoas ou para garantir o seu normal funcionamento.</p>
+          </article>
+          <article class="artigo" id="artigo-42">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 42</span><span class="artigo-nome">Comissão de Fiscalização da Ação Governamental</span></h4>
+            <p>A Comissão de Fiscalização da Ação Governamental (CFAG) é responsável pela fiscalização de todo o processo executivo e legislativo do País. É composto por 11 reguladores. Para além da fiscalização regular do processo executivo e legislativo deve também: nomear 15 reguladores para a Comissão de Fiscalização das Finanças do Reino (CFFR), notifica o Supremo Tribunal da CNL e o Rei quando verificar ilegalidades durante a sua fiscalização emitindo também uma sanção para os mesmos, tendo ela de ser emanada pelo STCNL se envolver perda de mandatos, multas superior a 10 milhões de Espadas ou ação sob deputados da Assembleia do Reino, Presidente da AR, ministros, Primeiro-Ministro ou Família Real, podendo ser qualquer sanção da CFAG recusada pelo STCNL no prazo de 20 dias úteis.</p>
+          </article>
+          <article class="artigo" id="artigo-43">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 43</span><span class="artigo-nome">Comissão de Fiscalização das Finanças do Reino</span></h4>
+            <p>A Comissão de Fiscalização das Finanças do Reino (CFFR) é composta por 15 reguladores e tem a função de: fiscalizar todas as finanças públicas dos órgãos nacionais e estaduais, aprovar o orçamento anual atribuído à Família Real com decisão final, aprovar atualizações salariais a ministros, deputados das Cortes, deputados da Assembleia do Reino, Presidente da AR, Primeiro-Ministro, juízes, Presidentes de Estado, Agentes Estaduais e qualquer adjunto destes cargos, procurar e determinar violações de orçamento por parte da Família Real, aprovar declarações de rendimentos por parte de detentores de cargos políticos nacionais, elaborar as declarações fiscais do reinante e da consorte, assegurar a existência de fundos para operações essenciais e aprovar relatórios anuais de contas do Governo.</p>
+          </article>
+          <article class="artigo" id="artigo-44">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 44</span><span class="artigo-nome">Comissão de Fiscalização dos Tribunais</span></h4>
+            <p>A Comissão de Fiscalização dos Tribunais (CFT) fiscaliza a atividade de todos os tribunais semi-nacionais e dos tribunais estaduais e notifica o STJ e o STCNL de qualquer irregularidade encontrada durante a sua fiscalização ativa.</p>
+          </article>
+        </section>
+        <section class="secao" id="secao-recenseamento-geral-da-populacao-libertalian">
+          <h3 class="secao-titulo"><span class="secao-numero">Secção nº 6</span><span class="secao-nome">Recenseamento Geral da População Libertalian</span></h3>
+          <article class="artigo" id="artigo-45">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 45</span><span class="artigo-nome">Data e Obrigatoriedade</span></h4>
+            <p>Os Censos devem ser realizados de 7 em 7 anos de forma obrigatória podendo a sua não realização resultar em multas até 300 mil Espadas de acordo com o escalão financeiro do indivíduo.</p>
+          </article>
+          <article class="artigo" id="artigo-46">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 46</span><span class="artigo-nome">Tratamento dos dados</span></h4>
+            <p>É extremamente proibido revelar informações pessoais de qualquer cidadão ou residente de New Libertalia Kingdom sendo a informação tornada pública feita de forma geral, como médias e valores máximos e mínimos mas não limitada a tal.</p>
+            <p>Qualquer cidadão que veja este direito violado tem então o direito de reivindicar de 50 mil a 800 mil Espadas a serem pagos pelo Estado onde o indivíduo mora consoante a gravidade da prova e o dano real causado.</p>
+            <p>Os dados recolhidos devem ser mantidos então em sigilo pelas autoridades competentes relativamente ao processo de recenseamento. Só pode então ser retirado do sigilo com ordem judicial assinar por um juiz do Supremo Tribunal da Justiça ou superior.</p>
+          </article>
+        </section>
+        <section class="secao" id="secao-ensino">
+          <h3 class="secao-titulo"><span class="secao-numero">Secção nº 7</span><span class="secao-nome">Ensino</span></h3>
+          <article class="artigo" id="artigo-47">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 47</span><span class="artigo-nome">Responsabilidade</span></h4>
+            <p>O Ensino em Libertalia é responsabilidade do Ministério da Educação sendo o ensino público mantido e assegurado pelo Estado assim como gratuito.</p>
+          </article>
+          <article class="artigo" id="artigo-48">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 48</span><span class="artigo-nome">Anos escolares e a sua organização</span></h4>
+            <p>O Primeiro Ciclo é composto pelo 1º, 2º, 3º e 4º anos.</p>
+            <p>O Segundo Ciclo é composto pelo 5º e 6º anos.</p>
+            <p>O Terceiro Ciclo é composto pelo 7º, 8º e 9º anos.</p>
+            <p>O Secundário é composto pelo 10º, 11º e 12º anos.</p>
+            <p>Todos os alunos têm o direito e dever de frequentar a escola até ao 12º ano ou até aos 18 anos de idade.</p>
+          </article>
+          <article class="artigo" id="artigo-49">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 49</span><span class="artigo-nome">Exames Nacionais</span></h4>
+            <p>Os Exames Nacionais são responsabilidade do Ministério da Educação. Todos alunos do 9º e 12º ano fazem-nos todos os anos. É necessário ter 50% para obter uma nota positiva.</p>
+            <p>Qualquer aluno que obtenha negativa a dois exames nacionais durante a primeira volta deve obter pelo menos uma nota positiva na segunda volta para passar de ano.</p>
+            <p>Alunos com incapacidades mentais devem usufruir do direito de um exame simplificado para o seu nível de capacidade. Estes alunos apenas precisam de ter 35% em ambos os exames para passar de ano.</p>
+          </article>
+          <article class="artigo" id="artigo-50">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 50</span><span class="artigo-nome">Disciplinas</span></h4>
+            <p class="numero"><span class="marca">1)</span><span class="alinea-texto">No Primeiro Ciclo são dadas as matérias de acordo com o programa anual das seguintes disciplinas:</span></p>
+            <ul class="itens">
+              <li>Português;</li>
+              <li>Matemática;</li>
+              <li>Inglês;</li>
+              <li>Conhecimento Geral (deve conter história nacional e portuguesa, ciências, cidadania e cultura);</li>
+              <li>Desporto</li>
+            </ul>
+            <p class="numero"><span class="marca">2)</span><span class="alinea-texto">No Segundo Ciclo são dadas as matérias de acordo com o programa anual das seguintes disciplinas:</span></p>
+            <ul class="itens">
+              <li>Português;</li>
+              <li>Matemática;</li>
+              <li>Inglês;</li>
+              <li>Ciências;</li>
+              <li>Cidadania e Bem-Estar;</li>
+              <li>Computadores, Comunicação e Informação;</li>
+              <li>História de Libertalia</li>
+              <li>Desporto</li>
+            </ul>
+            <p class="numero"><span class="marca">3)</span><span class="alinea-texto">No Terceiro Ciclo são dadas as matérias de acordo com o programa anual das seguintes disciplinas:</span></p>
+            <ul class="itens">
+              <li>Português;</li>
+              <li>Matemática;</li>
+              <li>Inglês;</li>
+              <li>Segunda Língua Estrangeira (Espanhol, Francês, Alemão ou Árabe - escolha do aluno);</li>
+              <li>Ciências;</li>
+              <li>Cidadania e Bem-Estar;</li>
+              <li>Computadores, Comunicação e Informação;</li>
+              <li>História Europeia, de Libertalia e Mundial;</li>
+              <li>Geografia;</li>
+              <li>Fisica e Quimica;</li>
+              <li>Desporto.</li>
+            </ul>
+            <p class="numero"><span class="marca">4)</span><span class="alinea-texto">No Secundário as disciplinas devem ser escolhidas de acordo com o curso e as competências necessárias para o perfil do aluno pelo Ministério da Educação e deve ser ainda por este mantido um sistema que permita ao aluno ter diferentes escolhas para disciplinas relacionadas com a sua área de estudo.</span></p>
+            <p class="numero"><span class="marca">5)</span><span class="alinea-texto">Nenhuma escola pode ter uma disciplina extra para além das obrigatórias, que tenha o objetivo de ensinar ou promover alguma religião seja ela qual for.</span></p>
+          </article>
+          <article class="artigo" id="artigo-51">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 51</span><span class="artigo-nome">Planta das escolas e uniformes</span></h4>
+            <p>Todas a escolas devem ter pelo menos 2 blocos para salas de aula (cada um com 2 andares), um bloco administrativo (com 2 andares), um edifício com um pavilhão, ginásio, balneários (feminino e masculino), um espaço de recreio entre os edifícios, um espaço no exterior com pelo menos 1 campo de futebol (ou futsal) e 2 campos de basquetebol e um bloco para alimentação com um bar e cantina para almoço servido pela escola. Exceções podem ser aplicadas dependendo de características rurais e do desenvolvimento urbano assim como para escolas especializadas apenas com aprovação prévia do Ministério da Educação.</p>
+            <p>Nenhuma escola, seja ela pública ou privada, pode obrigar os seus alunos e professores a cumprir com um uniforme por ela ou por qualquer outro órgão estipulado sendo a existência de uniformes permitida, assim como a sua promoção pelas direções escolares que assim o entenderem. Qualquer aluno ou aluna que se veja obrigado a vestir um certo uniforme vê-se no direito de ser recompensado até 2500 Espadas pela escola em questão.</p>
+            <p>Nas mulheres, qualquer uniforme escolar que exponha inapropriadamente o corpo da mesma, mesmo que não em zonas privadas, ou que realçe o corpo de alguma forma que remeta a cariz sexual é estritamente proibido seja feito de forma explícita ou não e de forma acidental ou não. Em casos em que a mulher se sinta constrangida pode então reivindicar até 2500 Espadas a ser pagos pela escola em questão sendo que em casos em que esta prove que o uniforme permitiu com que fosse assediada ou violada subindo para até 12500 Espadas que podem ser acumuladas a outras multas por danos físicos e morais assim como a outras 2500 Espadas no caso já descrito de se encontrar obrigada a vestir um certo uniforme.</p>
+          </article>
+        </section>
+        <section class="secao" id="secao-poder-local">
+          <h3 class="secao-titulo"><span class="secao-numero">Secção nº 8</span><span class="secao-nome">Poder local</span></h3>
+          <article class="artigo" id="artigo-52">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 52</span><span class="artigo-nome">Estados</span></h4>
+            <p>São definidos pela CNL a existência dos seguintes estados: Faro, Loulé, Portimão, Albufeira, Olhão, Silves, Lagos, Tavira, Vila Real de Santo António, São Brás de Alportel, Lagoa, Castro Marim, Vila do Bispo, Aljezur, Monchique, Alcoutim. As suas dimensões assim como limites territoriais podem ser alterados por iniciativa de Foral sendo que o Governo deve então apresentar um plano para apresentar ao Rei.</p>
+          </article>
+          <article class="artigo" id="artigo-53">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 53</span><span class="artigo-nome">Departamentos de autoridades locais</span></h4>
+            <p>Cada estado tem o seu departamento policial e o nome dos mesmos deve ser: "Departamento Policial [nome do estado]". O mesmo deve acontecer para as restantes autoridades como bombeiros e forças médicas.</p>
+          </article>
+          <article class="artigo" id="artigo-54">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 54</span><span class="artigo-nome">Orçamento</span></h4>
+            <p>O Governo deve esclarecer no Orçamento do Reino, a ser aprovado anualmente, um orçamento a ser transferido para cada Estado de acordo com a sua contribuição fiscal e económica para o País mas também de acordo com as necessidades da sua população sendo os dados usados os dados do ano anterior à data da apresentação do Orçamento do Reino.</p>
+            <p>Pode então o Ministério do Estado aplicar multas de até 75 milhões de Espadas aos estados que violarem as ordens legais do governo federal ou quando determinar que houve existência de má gestão do dinheiro antes atribuído entre outros casos definidos por legislação comum. Esta multa é então aplicada por cortes ao próximo Orçamento do Reino e nunca de forma direta, podendo ser feito um recurso por parte do Estado sancionado à CFFR ou ao STCNL, consoante as reivindicações.</p>
+          </article>
+          <article class="artigo" id="artigo-55">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 55</span><span class="artigo-nome">Separação</span></h4>
+            <p>Nenhum estado pode declarar a independência de New Libertalia Kingdom ou declarar-se parte de outro país.</p>
+            <p>Apenas a Assembleia do Reino, por iniciativa própria, pode abrir um referendo para as pessoas do Estado separatista. Para o estado poder ser independente precisa de pelo menos 85% dos votos a favor para se considerar um sentimento de necessidade de separação real. Este referendo não dá automaticamente a independência ao Estado. A realização deste referendo pode ser negada pelo Rei.</p>
+            <p>Se a Assembleia do Reino aprovar legislação que imponha a independência do Estado tal tem de ser feito com menos de 15 votos contra e posteriormente aprovado ou não pelo Primeiro-Ministro sendo finalmente aprovada ou não pelo Rei de onde consta a decisão final. O processo pode sempre ser travado pelo STCNL caso haja alguma irregularidade.</p>
+          </article>
+        </section>
+        <section class="secao" id="secao-moeda-e-economia">
+          <h3 class="secao-titulo"><span class="secao-numero">Secção nº 9</span><span class="secao-nome">Moeda e Economia</span></h3>
+          <article class="artigo" id="artigo-56">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 56</span><span class="artigo-nome">Moeda</span></h4>
+            <p>A moeda de New Libertalia Kingdom é a Espada (E). Esta moeda é administrada pelo Banco Central de New Libertalia Kingdom (BCNLK).</p>
+          </article>
+          <article class="artigo" id="artigo-57">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 57</span><span class="artigo-nome">Valor da Moeda</span></h4>
+            <p>O valor da moeda é calculado de acordo com a inflação presente.</p>
+          </article>
+          <article class="artigo" id="artigo-58">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 58</span><span class="artigo-nome">Economia e Planos do Estado</span></h4>
+            <p>Todos os anos o Governo deve apresentar o Orçamento do Reino que deve conter as contas do ano que passou e o plano económico de Libertalia para o ano seguinte. Este plano deve ser cumprido. O Orçamento do Reino é votado pela Assembleia do Reino.</p>
+            <p>Do Orçamento do Reino deve constar, pelo menos, os orçamentos estaduais, os orçamentos para as diferentes áreas de intervenção do Governo (saúde, educação, defesa, etc.) entre outras exigências definidas por legislação comum.</p>
+            <p>Deve sempre ser mantida uma economia de mercado com a coexistência de um setor público, um setor privado e um setor social.</p>
+          </article>
+          <article class="artigo" id="artigo-59">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 59</span><span class="artigo-nome">Banco Central de New Libertalia Kingdom</span></h4>
+            <p>O Banco Central de New Libertalia Kingdom é uma instituição pública independente, responsável por assegurar a estabilidade da moeda nacional, a Espada (E), definindo e executando a política monetária, emitindo moeda e regulando a sua circulação. Compete-lhe ainda supervisionar o sistema financeiro, administrar as reservas internacionais, conduzir operações cambiais, garantir o funcionamento dos sistemas de pagamentos e atuar como credor de última instância em situações de emergência financeira.</p>
+          </article>
+          <article class="artigo" id="artigo-60">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 60</span><span class="artigo-nome">Banco Libertalia</span></h4>
+            <p>O Banco Libertalia é um banco público destinado aos cidadãos de Libertalia. Este banco tem o objetivo de dar escolha aos Libertalians e não ter de usar um banco administrado por entidades privadas. Deve então também o Banco Libertalia assegurar o interesse monetário do povo dispondo de diferentes tipos de ofertas de contas e opções.</p>
+          </article>
+        </section>
+        <section class="secao" id="secao-relacoes-internacionais-e-tratados">
+          <h3 class="secao-titulo"><span class="secao-numero">Secção nº 10</span><span class="secao-nome">Relações internacionais e tratados</span></h3>
+          <article class="artigo" id="artigo-61">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 61</span><span class="artigo-nome">Relações</span></h4>
+            <p>Libertalia deve manter boas relações, dentro do possível, com todos os países do mundo.</p>
+          </article>
+          <article class="artigo" id="artigo-62">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 62</span><span class="artigo-nome">Embaixadas</span></h4>
+            <p>Libertalia deve abrir embaixadas nos países amigos e países aliados para assinalar o laço de amizade entre as duas nações e de maneira a conectar os imigrantes de Libertalia nesse país à nação de origem. Deve ser escolhido então pelo Rei um(a) Embaixador(a) para representar a respectiva Embaixada. Caso uma Embaixada veja necessidade de abrir vários polos ao redor de um país estrangeiro todos os edifícios que não o onde seja o escritório do Embaixador são denominados “Consulado” sendo todos estes parte da Embaixada.</p>
+          </article>
+          <article class="artigo" id="artigo-63">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 63</span><span class="artigo-nome">Alianças e tratados</span></h4>
+            <p>New Libertalia Kingdom pode celebrar tratados, alianças e outros acordos internacionais que visem o seu crescimento ou interesse nacional em colaboração com outras nações para a prosperação do mundo, de Libertalia e da humanidade. New Libertalia Kingdom pode celebrar tratados e acordos de, mas não limitados a, defesa, economia, circulação e imigração.</p>
+          </article>
+        </section>
+        <section class="secao" id="secao-militar">
+          <h3 class="secao-titulo"><span class="secao-numero">Secção nº 11</span><span class="secao-nome">Militar</span></h3>
+          <article class="artigo" id="artigo-64">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 64</span><span class="artigo-nome">Forças Armadas de NLK</span></h4>
+            <p>Esta é a organização central que é responsável por controlar os restantes braços das Forças Armadas nacionais. O Comando Nacional é o seu órgão interno que discute as principais medidas e intervenções das FA e deve ser composta: pelo Rei, pelo Herdeiro (quando for maior de 16), pelo Primeiro-Ministro pelo Comandante Federal das FA, pelo Vice Comandante Federal das FA, pelo Diretor Geral da Segurança Armada, pelo Ministro da Defesa, pelo Ministro da Segurança Nacional e qualquer outro elemento que estes definam vantajoso para o interesse nacional fazerem parte do Comando Nacional, como a Rainha Consorte, principais generais e outros comandantes.</p>
+          </article>
+          <article class="artigo" id="artigo-65">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 65</span><span class="artigo-nome">Braços das Forças Armadas</span></h4>
+            <p>As Forças Armadas podem criar e desmantelar braços tais como o Exército, a Marinha e Armada, a Força Aérea, etc. de forma a existir áreas de especialização para atividades diferentes de acordo com as necessidades da defesa da soberania nacional assim como de ajuda à população quando tal se tornar necessário.</p>
+          </article>
+          <article class="artigo" id="artigo-66">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 66</span><span class="artigo-nome">Oposição a WMDs</span></h4>
+            <p>Este artigo confirma que New Libertalia Kingdom teve um programa de armas nucleares e/ou atómicas secreto de 1968 a 1980, escondido do povo, de outras nações e por muitas vezes da governança do País, e que foi cancelado para a promoção da paz da humanidade. No entanto, o ITIES-NLK e os seus antecessores têm (ou tiveram) acesso às informações adquiridas mas comprometem-se a não usar essas informações para a produção de armas.</p>
+            <p>De 1980 adiante, Libertalia é uma nação contra o uso de armas nucleares e atómicas assim como outras similares e uma nação que não possui nenhuma arma de destruição maciça, assim como não é permitido consentir a entrada de WMDs no seu território para qualquer fim.</p>
+          </article>
+          <article class="artigo" id="artigo-67">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 67</span><span class="artigo-nome">Competências</span></h4>
+            <p>É competência exclusiva do Rei como Comandante Supremo das Forças Armadas o seguinte: nomear o Comandante Federal das FA, autorizar a entrada e permanência de Forças Armadas estrangeiras em território nacional, autorizar o envio de Forças Armadas para o estrangeiro, declarar guerra ou fazer a paz com outra nação, autorizar operações de larga escala das Forças Armadas dentro ou fora do território nacional e liderar o Comando Nacional.</p>
+            <p>É competência exclusiva do Comandante Federal das FA: comandar as operações com ou sem assistência do Rei, executar ordens legais em relação às FA, definir estratégias de combate e defesa, solicitar ao Governo um excedente orçamental quando extremamente necessário, nomear o seu Vice, nomear a restante estrutura militar.</p>
+            <p>É competência da restante estrutura militar qualquer competência atribuída por Lei, pelo Comando Nacional, pelo Comandante Federal das FA ou pelo Rei.</p>
+          </article>
+        </section>
+        <section class="secao" id="secao-estados-de-excecao">
+          <h3 class="secao-titulo"><span class="secao-numero">Secção nº 12</span><span class="secao-nome">Estados de exceção</span></h3>
+          <article class="artigo" id="artigo-68">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 68</span><span class="artigo-nome">Estado de emergência</span></h4>
+            <p>Compete ao Rei declarar o estado de emergência por um período máximo de 24 dias com renovação permitida de forma ilimitada quando se verificar necessidade para tal. O estado de emergência permite então às Forças Armadas tomarem posições defensivas especiais assim como agirem como polícia nas áreas determinadas e afetadas pela emergência. Podem ainda as Forças Armadas aumentar a proteção em edifícios de importância política como o Palácio Real e a Assembleia do Reino. Exceções de alguns direitos podem ser alargados por legislação comum. O Primeiro-Ministro pode declarar o estado de emergência em até 12 dias quando o Rei se encontrar fora do território nacional.</p>
+          </article>
+          <article class="artigo" id="artigo-69">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 69</span><span class="artigo-nome">Estado de sítio</span></h4>
+            <p>Compete ao Rei, e apenas a este, declarar o estado de sítio por um período máximo de 12 dias com alargamento posterior de forma ilimitada quando se verificar uma grave situação que ponha seriamente em causa a soberania nacional, a ordem pública e a segurança dos cidadãos e do poder de decisão política. Podem então as Forças Armadas tomar posições defensivas mas também força para a abolição da ameaça, assim como podem ser restritas liberdades de circulação e aplicado o toque de recolher aos cidadãos visando a sua segurança e a integridade das operações realizadas para eliminação da ameaça. Apenas em caso de incapacidade física ou mental real do Rei e de séria ameaça pode proceder o Herdeiro à declaração do estado de sítio com autorização do Presidente da AR e do STCNL.</p>
+          </article>
+          <article class="artigo" id="artigo-70">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 70</span><span class="artigo-nome">Estado de guerra</span></h4>
+            <p>O Rei pode declarar guerra a outro país, ouvido o Governo e o Presidente da AR, sendo então automaticamente declarado o estado de guerra onde são aplicadas as mesmas exceções que o estado de sítio mais outras exceções que visem a defesa nacional e a manutenção da paz. O estado de guerra é também automaticamente ativado quando existir uma agressão a uma porção ou totalidade do território nacional por outra nação ou quando exista uma declaração formal de guerra por outra nação.</p>
+          </article>
+        </section>
+        <section class="secao" id="secao-revisoes-da-constituicao">
+          <h3 class="secao-titulo"><span class="secao-numero">Secção nº 13</span><span class="secao-nome">Revisões da Constituição</span></h3>
+          <article class="artigo" id="artigo-71">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 71</span><span class="artigo-nome">Primeira fase</span></h4>
+            <p>Para ser feita uma alteração à constituição é preciso pelo menos 178 votos (66%) a favor na Assembleia do Reino com o voto a favor do Rei ou 203 votos (75%) a favor na Assembleia do Reino caso não haja o apoio do Rei.</p>
+          </article>
+          <article class="artigo" id="artigo-72">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 72</span><span class="artigo-nome">Segunda fase</span></h4>
+            <p>Depois da aprovação do novo texto pela Assembleia do Reino será preciso a aprovação do Tribunal da CNL para o texto entrar em vigor.</p>
+          </article>
+          <article class="artigo" id="artigo-73">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 73</span><span class="artigo-nome">Entrada em vigor do novo texto</span></h4>
+            <p>O novo texto vai entrar em vigor numa sessão da Assembleia do Reino depois da aprovação do Supremo Tribunal CNL onde o Presidente da Assembleia deve proclamar o novo texto diante dos deputados e do Rei.</p>
+          </article>
+          <article class="artigo" id="artigo-74">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 74</span><span class="artigo-nome">Cláusulas pétreas</span></h4>
+            <p>Qualquer revisão deve obedecer às seguintes cláusulas pétreas como limites de revisão:</p>
+            <p class="alinea"><span class="marca">a)</span><span class="alinea-texto">A independência e soberania de New Libertalia Kingdom assim como a sua integridade territorial;</span></p>
+            <p class="alinea"><span class="marca">b)</span><span class="alinea-texto">A separação de poderes políticos;</span></p>
+            <p class="alinea"><span class="marca">c)</span><span class="alinea-texto">Os direitos, liberdades, garantias e deveres dos cidadãos e dos residentes legais;</span></p>
+            <p class="alinea"><span class="marca">d)</span><span class="alinea-texto">A coexistência do setor público, setor privado, setor social numa economia mista e numa economia de mercado;</span></p>
+            <p class="alinea"><span class="marca">e)</span><span class="alinea-texto">O sufrágio eleitoral universal, direto, secreto e periódico para eleições nacionais e locais;</span></p>
+            <p class="alinea"><span class="marca">f)</span><span class="alinea-texto">Autonomia dos Estados;</span></p>
+            <p class="alinea"><span class="marca">g)</span><span class="alinea-texto">Existência de uma monarquia;</span></p>
+            <p class="alinea"><span class="marca">h)</span><span class="alinea-texto">A independência dos tribunais;</span></p>
+            <p class="alinea"><span class="marca">i)</span><span class="alinea-texto">A existência do Estado de New Libertalia Kingdom como um estado laico e a sua separação da Igreja,</span></p>
+            <p class="alinea"><span class="marca">j)</span><span class="alinea-texto">O pluralismo político e a permissão de vários partidos políticos e a existência de uma oposição;</span></p>
+            <p class="alinea"><span class="marca">k)</span><span class="alinea-texto">A existência de uma democracia livre sem qualquer controlo sobre imprensa ou a existência de qualquer censura política.</span></p>
+          </article>
+          <article class="artigo" id="artigo-75">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 75</span><span class="artigo-nome">Limites circunstanciais de revisão</span></h4>
+            <p>Não pode ser aplicada qualquer revisão à CNL quando se verificar pelo menos uma das seguintes situações, seja ela de que maneira for e esteja o País em qualquer estado social:</p>
+            <p class="alinea"><span class="marca">a)</span><span class="alinea-texto">Esteja em vigor o estado de emergência;</span></p>
+            <p class="alinea"><span class="marca">b)</span><span class="alinea-texto">Esteja em vigor o estado de sítio;</span></p>
+            <p class="alinea"><span class="marca">c)</span><span class="alinea-texto">Esteja o País em guerra e com alguma porção do território ocupado;</span></p>
+            <p class="alinea"><span class="marca">d)</span><span class="alinea-texto">Esteja o Rei incapacitado ou fora de território nacional;</span></p>
+            <p class="alinea"><span class="marca">e)</span><span class="alinea-texto">Nos 30 dias seguintes à sucessão do Rei.</span></p>
+          </article>
+        </section>
+        <section class="secao" id="secao-entrada-em-vigor">
+          <h3 class="secao-titulo"><span class="secao-numero">Secção nº 14</span><span class="secao-nome">Entrada em vigor</span></h3>
+          <article class="artigo" id="artigo-76">
+            <h4 class="artigo-titulo"><span class="artigo-numero">Artigo 76</span><span class="artigo-nome">Artigo final</span></h4>
+            <p>A Constituição Nacional de Libertalia foi aprovada no dia 23 de Novembro de 1940 e terá efeito permanente em todas as terras do Rei de New Libertalia Kingdom.</p>
+          </article>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape" id="rodape"></footer>
+
+  <script src="js/util.js" defer></script>
+  <script src="js/barra.js" defer></script>
+  <script src="js/rodape.js" defer></script>
+  <script src="js/arvore.js" defer></script>
+  <script src="js/dados-organograma.js" defer></script>
+  <script src="js/organograma.js" defer></script>
+  <script src="js/exportar.js" defer></script>
+  <script src="js/constituicao.js" defer></script>
+</body>
+</html>

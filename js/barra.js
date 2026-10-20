@@ -4,6 +4,7 @@
   // Páginas novas entram nestas listas
   const ESQUERDA = [
     { pagina: 'inicio', texto: 'Início', href: 'index.html' },
+    { pagina: 'constituicao', texto: 'Constituição', href: 'constituicao.html' },
     { pagina: 'familia', texto: 'Família Real', href: 'familia.html' },
   ];
   const DIREITA = [

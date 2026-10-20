@@ -1,0 +1,323 @@
+/* Constituição: organograma, índice e texto */
+
+/* coluna maior, porque o organograma é largo */
+.pagina-constituicao {
+  max-width: 1280px;
+}
+
+.org-cartao {
+  margin-bottom: 0;
+  padding: 16px;
+}
+
+/* só aparece onde o organograma rola na horizontal */
+.org-dica {
+  display: none;
+  margin: 12px 0 0;
+  color: #5a6482;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* instrução do título (rato ou toque) */
+.org-dica-toque {
+  display: none;
+}
+
+@media (hover: none) {
+  .org-dica-rato {
+    display: none;
+  }
+
+  .org-dica-toque {
+    display: inline;
+  }
+}
+
+.texto-cartao {
+  margin-top: 24px;
+}
+
+/* Índice: fechado por omissão */
+
+.indice {
+  margin-top: 20px;
+  border: 1px solid #dbe3f7;
+  border-radius: 12px;
+  background: #f6f8fe;
+}
+
+.indice summary {
+  padding: 12px 16px;
+  color: #00228e;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.indice[open] summary {
+  border-bottom: 1px solid #dbe3f7;
+}
+
+.indice-nav {
+  max-height: min(70vh, 640px);
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.indice-lista,
+.indice-artigos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.indice-lista {
+  columns: 3 260px;
+  column-gap: 32px;
+}
+
+.indice-preambulo {
+  margin-bottom: 14px;
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style", Georgia, serif;
+  font-weight: 600;
+}
+
+.indice-preambulo a,
+.indice-secao-link {
+  color: #00228e;
+  text-decoration: none;
+}
+
+.indice-secao {
+  margin-bottom: 14px;
+  break-inside: avoid;
+}
+
+.indice-secao-link {
+  display: block;
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style", Georgia, serif;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.indice-preambulo a:hover,
+.indice-secao-link:hover {
+  text-decoration: underline;
+}
+
+.indice-artigos {
+  margin-top: 4px;
+  padding-left: 12px;
+  border-left: 2px solid #dfe5f6;
+}
+
+.indice-artigos a {
+  display: block;
+  padding: 2px 0;
+  color: #2a3350;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.indice-artigos a:hover {
+  color: #00228e;
+  text-decoration: underline;
+}
+
+.indice-numero {
+  color: #7a5b00;
+  font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Texto: coluna de leitura, em serifa */
+
+.texto-constitucional {
+  max-width: 44rem;
+  margin: 40px auto 0;
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style", Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: #101b3d;
+}
+
+.texto-constitucional p {
+  margin: 0 0 0.9em;
+  text-wrap: pretty;
+}
+
+.preambulo {
+  padding: 4px 0 4px 22px;
+  border-left: 3px solid #c9a227;
+  font-style: italic;
+}
+
+.preambulo-titulo {
+  margin: 0 0 12px;
+  font-size: 1.5rem;
+  font-style: normal;
+  font-weight: 600;
+  color: #00228e;
+}
+
+.secao {
+  margin-top: 64px;
+  scroll-margin-top: 96px;
+}
+
+.secao-titulo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 8px;
+  padding-top: 20px;
+  border-top: 3px solid #e8be1a;
+}
+
+.secao-numero,
+.artigo-numero {
+  color: #7a5b00;
+  font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.secao-nome {
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #00228e;
+}
+
+/* subsecções (4.1 e 4.2) */
+.secao-sub {
+  margin-top: 40px;
+}
+
+.secao-sub .secao-titulo {
+  border-top: 2px solid #ecd9a0;
+}
+
+.secao-sub .secao-nome {
+  font-size: 1.5rem;
+}
+
+.artigo {
+  margin-top: 32px;
+  padding: 4px 0;
+  scroll-margin-top: 96px;
+}
+
+.artigo-titulo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 10px;
+}
+
+.artigo-nome {
+  font-size: 1.3125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #00228e;
+}
+
+/* alíneas e números, com o marcador de lado */
+.alinea,
+.numero {
+  display: flex;
+  gap: 0.6em;
+  padding-left: 0.5em;
+}
+
+.marca {
+  flex: none;
+  min-width: 1.5em;
+  color: #00228e;
+  font-weight: 600;
+}
+
+.alinea-texto {
+  flex: 1;
+  min-width: 0;
+}
+
+.itens {
+  margin: 0 0 0.9em;
+  padding-left: 2.6em;
+}
+
+.itens li {
+  margin-bottom: 0.25em;
+}
+
+/* artigo aberto por uma ligação */
+.artigo:target {
+  border-radius: 6px;
+  background: #fff8e1;
+  box-shadow: 0 0 0 12px #fff8e1;
+}
+
+/* ecrãs estreitos */
+
+@media (max-width: 1040px) {
+  .org-dica {
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  .org-cartao {
+    padding: 8px;
+  }
+
+  .secao,
+  .artigo {
+    scroll-margin-top: 84px;
+  }
+
+  .texto-constitucional {
+    margin-top: 28px;
+    font-size: 1.0625rem;
+  }
+
+  .secao {
+    margin-top: 48px;
+  }
+
+  .secao-nome {
+    font-size: 1.5rem;
+  }
+
+  .secao-sub .secao-nome {
+    font-size: 1.3125rem;
+  }
+
+  .artigo-nome {
+    font-size: 1.1875rem;
+  }
+
+  .preambulo {
+    padding-left: 14px;
+  }
+
+  .alinea,
+  .numero {
+    gap: 0.5em;
+    padding-left: 0;
+  }
+
+  .itens {
+    padding-left: 1.6em;
+  }
+
+  .indice-nav {
+    padding: 12px;
+  }
+}

@@ -137,4 +137,23 @@
     svg.insertBefore(NLK.criarSvg('rect', { x, y, width: largura, height: altura, fill: '#ffffff' }), svg.firstChild);
     return NLK.descarregarSvgComoPng(svg, largura, altura, 'familia-real.png');
   };
+
+  // Organograma redesenhado em tamanho fixo
+  NLK.descarregarOrganograma = function (dados) {
+    const hospedeiro = NLK.criarHospedeiro(dados.largura);
+    let svg;
+    try {
+      const organograma = NLK.criarOrganograma(hospedeiro, dados, { interativo: false });
+      svg = NLK.clonarComEstilos(organograma.svg);
+    } finally {
+      hospedeiro.remove();
+    }
+    svg.setAttribute('width', dados.largura);
+    svg.setAttribute('height', dados.altura);
+    svg.insertBefore(
+      NLK.criarSvg('rect', { x: 0, y: 0, width: dados.largura, height: dados.altura, fill: '#ffffff' }),
+      svg.firstChild
+    );
+    return NLK.descarregarSvgComoPng(svg, dados.largura, dados.altura, 'organograma-libertalia.png');
+  };
 })(window.NLK);

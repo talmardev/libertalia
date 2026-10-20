@@ -1,0 +1,491 @@
+/* Organograma do Estado: caixas, fios e ficha */
+
+.org-quadro {
+  position: relative;
+}
+
+.org-rolagem {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #c9d0e6 transparent;
+}
+
+.org-svg {
+  display: block;
+  width: 100%;
+  min-width: 940px;
+  max-width: 1164px;
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+  font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  text-rendering: geometricPrecision;
+  touch-action: manipulation;
+}
+
+/* Caixas: uma cor por tipo de órgão */
+
+.caixa {
+  outline: none;
+}
+
+.caixa-corpo {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.16s ease;
+}
+
+.caixa-fundo,
+.amostra {
+  stroke-width: 1.6;
+  transition: stroke-width 0.16s ease;
+}
+
+.caixa-rei .caixa-fundo,
+.amostra-rei {
+  fill: #fff3c4;
+  stroke: #d4b02a;
+  stroke-width: 2.4;
+}
+
+.caixa-politico .caixa-fundo,
+.amostra-politico {
+  fill: #e4ecff;
+  stroke: #00228e;
+}
+
+.caixa-administrativo .caixa-fundo,
+.amostra-administrativo {
+  fill: #def2e8;
+  stroke: #12795a;
+}
+
+.caixa-judicial .caixa-fundo,
+.amostra-judicial {
+  fill: #fbe4ea;
+  stroke: #9b1f45;
+}
+
+.caixa-povo .caixa-fundo,
+.amostra-povo {
+  fill: #00228e;
+  stroke: #00228e;
+}
+
+.caixa-titulo,
+.caixa-sub,
+.caixa-item {
+  text-anchor: middle;
+}
+
+.caixa-titulo {
+  fill: #101b3d;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.caixa-sub {
+  fill: #4a5578;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.caixa-item {
+  fill: #101b3d;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.caixa-item-esquerda {
+  text-anchor: start;
+}
+
+.caixa-marca {
+  fill: #12795a;
+}
+
+.caixa-rei .caixa-titulo {
+  fill: #3d2f06;
+}
+
+.caixa-rei .caixa-sub {
+  fill: #6b5516;
+}
+
+.caixa-politico .caixa-titulo {
+  fill: #0a1a5c;
+}
+
+.caixa-politico .caixa-sub,
+.caixa-politico .caixa-item {
+  fill: #3a4a85;
+}
+
+.caixa-administrativo .caixa-titulo,
+.caixa-administrativo .caixa-item {
+  fill: #0b3d2e;
+}
+
+.caixa-administrativo .caixa-sub {
+  fill: #2f6a55;
+}
+
+.caixa-judicial .caixa-titulo {
+  fill: #5a0f27;
+}
+
+.caixa-judicial .caixa-sub,
+.caixa-judicial .caixa-item {
+  fill: #7d2c47;
+}
+
+.caixa-povo .caixa-titulo {
+  fill: #ffffff;
+  font-size: 16px;
+}
+
+.caixa-povo .caixa-sub {
+  fill: #ffe14f;
+}
+
+/* ministério nomeado pelo Rei */
+.caixa-marca-destaque {
+  fill: #d4b02a;
+}
+
+.caixa-item-destaque {
+  fill: #6b5000;
+  font-weight: 800;
+}
+
+/* Fios, setas e rótulos */
+
+.ligacao-fio {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ligacao-seta {
+  stroke: none;
+}
+
+.ligacao-elege .ligacao-fio {
+  stroke: #00228e;
+  stroke-width: 2.4;
+}
+
+.ligacao-elege .ligacao-seta {
+  fill: #00228e;
+}
+
+.ligacao-nomeia .ligacao-fio {
+  stroke: #3c4a6e;
+  stroke-width: 2.2;
+}
+
+.ligacao-nomeia .ligacao-seta {
+  fill: #3c4a6e;
+}
+
+.ligacao-fiscaliza .ligacao-fio {
+  stroke: #9b1f45;
+  stroke-width: 2.2;
+  stroke-linecap: butt;
+}
+
+.ligacao-fiscaliza .ligacao-seta {
+  fill: #9b1f45;
+}
+
+.ligacao-rei .ligacao-fio {
+  stroke: #b8921a;
+  stroke-width: 2.6;
+}
+
+.ligacao-rei .ligacao-seta {
+  fill: #b8921a;
+}
+
+.ligacao-pertence .ligacao-fio {
+  stroke: #b8921a;
+  stroke-width: 1.8;
+}
+
+.rotulo-fundo {
+  fill: #ffffff;
+  stroke-width: 1.4;
+}
+
+.rotulo-texto {
+  font-size: 11px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.rotulo-elege .rotulo-fundo {
+  stroke: #00228e;
+}
+
+.rotulo-elege .rotulo-texto {
+  fill: #00228e;
+}
+
+.rotulo-nomeia .rotulo-fundo {
+  stroke: #3c4a6e;
+}
+
+.rotulo-nomeia .rotulo-texto {
+  fill: #3c4a6e;
+}
+
+.rotulo-fiscaliza .rotulo-fundo {
+  stroke: #9b1f45;
+}
+
+.rotulo-fiscaliza .rotulo-texto {
+  fill: #9b1f45;
+}
+
+.rotulo-rei .rotulo-fundo {
+  stroke: #b8921a;
+}
+
+.rotulo-rei .rotulo-texto {
+  fill: #7a5b00;
+}
+
+.legenda-texto {
+  fill: #3b4668;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Destaque: classes postas por constituicao.js */
+
+.org-svg.com-destaque .caixa,
+.org-svg.com-destaque .ligacao,
+.org-svg.com-destaque .rotulo {
+  opacity: 0.2;
+  transition: opacity 0.15s ease;
+}
+
+.org-svg.com-destaque .caixa.ativa,
+.org-svg.com-destaque .caixa.vizinha,
+.org-svg.com-destaque .ligacao.ativa,
+.org-svg.com-destaque .rotulo.ativa {
+  opacity: 1;
+}
+
+.caixa.ativa .caixa-corpo {
+  transform: scale(1.04);
+}
+
+.caixa.ativa .caixa-fundo {
+  stroke-width: 3.4;
+}
+
+.caixa:focus-visible .caixa-fundo {
+  stroke: #00228e;
+  stroke-width: 3.6;
+}
+
+.org-interativo {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.org-interativo .caixa {
+  cursor: pointer;
+}
+
+/* Ficha: resumo ao passar, detalhes ao fixar */
+
+.org-ficha {
+  position: absolute;
+  z-index: 6;
+  width: 372px;
+  max-width: calc(100% - 16px);
+  padding: 16px 18px 16px;
+  border: 1px solid #d9d4c2;
+  border-top: 4px solid #00228e;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 2px 4px rgba(16, 27, 61, 0.08), 0 16px 40px rgba(16, 27, 61, 0.24);
+  pointer-events: none;
+  animation: org-ficha-entrada 0.15s ease-out;
+}
+
+.org-ficha[hidden] {
+  display: none;
+}
+
+/* fixada: aceita cliques */
+.org-ficha.fixada {
+  pointer-events: auto;
+}
+
+.org-ficha-rei {
+  border-top-color: #d4b02a;
+}
+
+.org-ficha-administrativo {
+  border-top-color: #12795a;
+}
+
+.org-ficha-judicial {
+  border-top-color: #9b1f45;
+}
+
+@keyframes org-ficha-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.org-ficha-grupo {
+  margin: 0 32px 4px 0;
+  color: #5a6482;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.org-ficha-titulo {
+  margin: 0;
+  padding-right: 32px;
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style", Georgia, serif;
+  font-size: 1.3125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #00228e;
+}
+
+.org-ficha-resumo {
+  margin: 10px 0 0;
+  color: #101b3d;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.org-ficha-pontos {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 14px 0 0 1.1rem;
+  border-top: 1px solid #ece8db;
+  color: #2a3350;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.org-ficha-artigos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.org-ficha-rotulo {
+  margin-right: 4px;
+  color: #5a6482;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.org-ficha-artigo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: #e9edfa;
+  color: #00228e;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+
+.org-ficha-artigo:hover {
+  background: #00228e;
+  color: #ffe14f;
+}
+
+.org-ficha-pagina {
+  display: inline-block;
+  margin-top: 10px;
+  color: #00228e;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.org-ficha-dica {
+  margin: 12px 0 0;
+  color: #5a6482;
+  font-size: 0.8125rem;
+  font-style: italic;
+}
+
+.org-ficha-fechar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #5a6482;
+  cursor: pointer;
+}
+
+.org-ficha-fechar:hover {
+  background: #eef1fb;
+  color: #00228e;
+}
+
+.org-ficha-fechar svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.org-ficha.fixada .org-ficha-fechar {
+  display: flex;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .org-ficha {
+    animation: none;
+  }
+}
+
+/* telemóvel: a ficha é uma gaveta fixa */
+
+@media (max-width: 720px) {
+  .org-ficha {
+    position: fixed;
+    right: 8px;
+    bottom: 8px;
+    left: 8px;
+    width: auto;
+    max-width: none;
+    max-height: 60vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
