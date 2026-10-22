@@ -15,6 +15,7 @@
   const LARGURA_SETA = 8;
   const LETRA_ROTULO = 6.2; // largura média de uma letra
   const LETRA_LEGENDA = 6.3;
+  const ALTURA_DA_LEGENDA = 64; // faixa de baixo, só da legenda
   const TRACEJADO_DOCUMENTO = '5 4';
 
   function medirConteudo(caixa) {
@@ -317,16 +318,16 @@
     return NLK.criarSvg('g', { class: 'org-legenda' }, criarFilaDaLegenda(dados.largura, y, grupos).concat(criarFilaDaLegenda(dados.largura, y + 26, tipos)));
   }
 
-  // Desenha o organograma (interativo por omissão)
-  NLK.criarOrganograma = function (contentor, dados, opcoes) {
-    const interativo = !opcoes || opcoes.interativo !== false;
+  // Desenha o organograma
+  NLK.criarOrganograma = function (contentor, dados, opcoes) { // é preciso se odiar muito para fazer um ornograma por javascript
+    const interativo = !opcoes || opcoes.interativo !== false; // dito isto é hora de dormir, assinado, eu 21/10/26 às 22:51
 
     const porId = {};
     dados.caixas.forEach((caixa) => {
       porId[caixa.id] = caixa;
     });
 
-    const camadaZonas = NLK.criarSvg(
+    const camadaZonas = NLK.criarSvg( 
       'g',
       { class: 'org-zonas' },
       (dados.zonas || []).map((zona) => criarZona(zona, dados.grupos))
@@ -351,17 +352,19 @@
       camadaCaixas.appendChild(desenho.grupo);
     });
 
+    // sem legenda o desenho acaba mais cedo
+    const semLegenda = Boolean(opcoes && opcoes.semLegenda);
     const svg = NLK.criarSvg(
       'svg',
       {
         class: 'org-svg' + (interativo ? ' org-interativo' : ''),
-        viewBox: '0 0 ' + dados.largura + ' ' + dados.altura,
+        viewBox: '0 0 ' + dados.largura + ' ' + (semLegenda ? dados.altura - ALTURA_DA_LEGENDA : dados.altura),
         role: interativo ? 'group' : null,
         'aria-label': interativo ? 'Organograma do Estado de New Libertalia Kingdom' : null,
         'aria-hidden': interativo ? null : 'true',
         focusable: 'false',
       },
-      [camadaZonas, camadaLigacoes, camadaCaixas, camadaRotulos, criarLegenda(dados)]
+      [camadaZonas, camadaLigacoes, camadaCaixas, camadaRotulos].concat(semLegenda ? [] : [criarLegenda(dados)])
     );
     contentor.appendChild(svg);
 

@@ -9,7 +9,7 @@ NLK.dadosFamilia = {
     { id: 'charlotte', nome: ['Charlotte'], sexo: 'f', nasc: 1892, morte: 1947, local: 'Inglaterra',
       linha: 0, x: 606 },
     { id: 'antonio', nome: ['D. António'], sexo: 'm', nasc: 1892, morte: 1945, local: 'Portugal',
-      linha: 0, x: 796 },
+      linha: 0, x: 796 }, //grande Rei pa
 
     { id: 'carolina', nome: ['Carolina'], sexo: 'f', nasc: 1912, morte: 1978, local: 'Portugal',
       linha: 1, x: 511 },
@@ -37,7 +37,7 @@ NLK.dadosFamilia = {
     { id: 'julia', nome: ['Júlia Moura'], sexo: 'f', nasc: 1984, morte: null, local: 'Libertalia',
       linha: 4, x: 131,
       retrato: 'media/retratos/ficha/julia.jpg' },
-    { id: 'edwards3', nome: ['D. Edwards III'], sexo: 'm', nasc: 1979, morte: null, local: 'Libertalia',
+    { id: 'edwards3', nome: ['D. Edwards III'], sexo: 'm', nasc: 1979, morte: null, local: 'Libertalia', //Sua Majestade o Rei
       linha: 4, x: 321,
       retrato: 'media/retratos/ficha/edwards3.jpg' },
     { id: 'clara', nome: ['Clara'], sexo: 'f', nasc: 1983, morte: null, local: 'Libertalia',
@@ -51,7 +51,7 @@ NLK.dadosFamilia = {
     { id: 'mariana', nome: ['Mariana', 'Godinho'], sexo: 'f', nasc: 1990, morte: null, local: 'Libertalia',
       linha: 4, x: 1105 },
 
-    { id: 'joana', nome: ['Joana de', 'Lourenço'], sexo: 'f', nasc: 2004, morte: null, local: 'Libertalia',
+    { id: 'joana', nome: ['Joana de', 'Lourenço'], sexo: 'f', nasc: 2004, morte: null, local: 'Libertalia', //crush de todos os putos do secundario em Libertalia
       linha: 5, x: 78,
       retrato: 'media/retratos/ficha/joana.jpg' },
     { id: 'ricardo', nome: ['Ricardo de', 'Lourenço'], sexo: 'm', nasc: 2007, morte: null, local: 'Libertalia',
@@ -60,7 +60,7 @@ NLK.dadosFamilia = {
       linha: 5, x: 374 },
     { id: 'diogo', nome: ['Diogo'], sexo: 'm', nasc: 2006, morte: null, local: 'Libertalia',
       linha: 5, x: 562 },
-    { id: 'sofia', nome: ['Sofia'], sexo: 'f', nasc: 2006, morte: null, local: 'Brasil',
+    { id: 'sofia', nome: ['Sofia'], sexo: 'f', nasc: 2006, morte: null, local: 'Brasil', //segunda crush dos putos do secundario
       linha: 5, x: 714 },
     { id: 'rui', nome: ['Rui Godinho'], sexo: 'm', nasc: 2005, morte: null, local: 'Libertalia',
       linha: 5, x: 881 },

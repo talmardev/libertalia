@@ -26,6 +26,12 @@
     }, semImagem);
   }
 
+  function cartaoDaConstituicao() {
+    const contentor = document.getElementById('organograma-cartao');
+    if (!contentor || !NLK.dadosOrganograma || !NLK.criarOrganograma) return;
+    NLK.criarOrganograma(contentor, NLK.dadosOrganograma, { interativo: false, semLegenda: true });
+  }
+
   function cartaoDaAsaf() {
     const contentor = document.getElementById('hemiciclo-asaf-cartao');
     if (!contentor || !NLK.carregarAsaf || !NLK.criarHemiciclo) return;
@@ -40,5 +46,6 @@
 
   cartaoDaFamilia();
   cartaoDaAssembleia();
+  cartaoDaConstituicao();
   cartaoDaAsaf();
 })(window.NLK);

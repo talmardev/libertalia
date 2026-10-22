@@ -35,8 +35,8 @@ NLK.dadosOrganograma = {
       pontos: [
         [266, 12],
         [476, 12],
-        [476, 780],
-        [266, 780],
+        [476, 644],
+        [266, 644],
       ],
     },
     {
@@ -91,7 +91,7 @@ NLK.dadosOrganograma = {
       sub: ['Cidadãos com', 'mais de 18 anos'],
       nome: 'Povo de Libertalia',
       resumo:
-        'A vontade popular é a base do Estado. Os cidadãos elegem os 270 deputados da Assembleia do Reino e os 135 deputados de cada Corte, por listas e representação proporcional (método de Hondt).',
+        'A vontade popular é a base do Estado. Os cidadãos elegem os 270 deputados da Assembleia do Reino e os 135 deputados de cada Corte, por listas e representação proporcional (método de Hondt), e também o Presidente de cada estado.',
       pontos: [
         'Têm direito de votar e de ser eleitos a partir dos 18 anos (Art. 19).',
         'As eleições gerais para a Assembleia do Reino são de cinco em cinco anos, ou quando o Rei a dissolve (Art. 12).',
@@ -119,7 +119,6 @@ NLK.dadosOrganograma = {
         'Vota todos os anos o Orçamento do Reino (Art. 58).',
         'Revê a Constituição com 178 votos (66%) e o apoio do Rei, ou 203 votos (75%) sem ele. Depois o STCNL tem de aprovar (Art. 71 e 72).',
         'Mais de metade dos deputados pode travar um Foral do Rei (Art. 6).',
-        'Nomeia o Conselho Estadual de cada estado, que elege o Presidente do Estado.',
         'As 270 vagas repartem-se por 18 círculos: um por estado, mais a Europa e o Resto do Mundo (Art. 24 e 25).',
       ],
       artigos: [3, 6, 12, 13, 23, 24, 25, 29, 58, 71, 72],
@@ -150,7 +149,7 @@ NLK.dadosOrganograma = {
       id: 'presar',
       grupo: 'legislativo',
       x: 276,
-      y: 688,
+      y: 552,
       l: 190,
       a: 80,
       titulo: ['Presidente da', 'Assembleia'],
@@ -165,21 +164,6 @@ NLK.dadosOrganograma = {
         'É julgado pelo STCNL (Art. 4).',
       ],
       artigos: [4, 6, 7, 12, 15],
-    },
-    {
-      id: 'conselhoestadual',
-      grupo: 'legislativo',
-      x: 276,
-      y: 552,
-      l: 190,
-      a: 76,
-      titulo: ['Conselho', 'Estadual'],
-      sub: ['1 por estado · 15 membros'],
-      nome: 'Conselho Estadual',
-      resumo:
-        'Cada estado tem um Conselho Estadual de 15 membros, nomeado pela Assembleia do Reino. É ele que elege o Presidente do Estado.',
-      pontos: ['Ainda não consta da Constituição.'],
-      artigos: [],
     },
     {
       id: 'rei',
@@ -541,7 +525,7 @@ NLK.dadosOrganograma = {
       resumo:
         'Libertalia tem 16 estados, definidos pela Constituição. Cada estado tem o seu círculo eleitoral, o seu tribunal e os seus departamentos de polícia, bombeiros e forças médicas.',
       pontos: [
-        'Cada estado é liderado por um Presidente do Estado, eleito pelo Conselho Estadual, e executa o Planeamento Regional escrito pelas Cortes.',
+        'Cada estado é liderado por um Presidente do Estado, eleito pelo povo, e executa o Planeamento Regional escrito pelas Cortes.',
         'Recebem uma verba do Orçamento do Reino, segundo a sua contribuição fiscal e económica e as necessidades da população (Art. 54).',
         'O Ministério do Estado pode multar um estado até 75 milhões de Espadas, cortando o Orçamento seguinte. O estado pode recorrer à CFFR ou ao STCNL (Art. 54).',
         'Nenhum estado pode declarar a independência nem juntar-se a outro país (Art. 55).',
@@ -560,8 +544,9 @@ NLK.dadosOrganograma = {
       sub: ['1 por estado · 16'],
       nome: 'Presidentes do Estado',
       resumo:
-        'Cada um dos 16 estados tem um Presidente do Estado, que lidera o estado e nomeia os seus agentes estaduais. É eleito pelo Conselho Estadual.',
+        'Cada um dos 16 estados tem um Presidente do Estado, que lidera o estado e nomeia os seus agentes estaduais. É eleito pelo povo de Libertalia.',
       pontos: [
+        'A eleição pelo povo ainda não consta da Constituição.',
         'O Presidente do Estado de Faro faz parte da linha de sucessão de emergência (Art. 15).',
         'Os aumentos salariais dos Presidentes de Estado são aprovados pela CFFR (Art. 43).',
       ],
@@ -661,13 +646,13 @@ NLK.dadosOrganograma = {
     // Povo
     { de: ['povo', 'esquerda'], para: ['cortes', 'direita'], tipo: 'elege', rotulo: 'elegem' },
     { de: ['povo', 'esquerda'], para: ['assembleia', 'esquerda'], via: [[238, 118], [238, 454]], tipo: 'elege' },
+    { de: ['povo', 'esquerda'], para: ['presest', 'direita'], via: [[238, 118], [238, 590]], tipo: 'elege' },
 
     // Braço Legislativo
     { de: ['assembleia', 'cima'], para: ['leis', 'baixo'], tipo: 'elege', rotulo: 'escreve e aprova' },
     { de: ['governo', 'esquerda'], para: ['leis', 'direita'], tipo: 'executa', rotulo: 'executa' },
     { de: ['assembleia', 'direita'], para: ['pm', 'esquerda'], tipo: 'nomeia', rotulo: 'nomeia' },
-    { de: ['assembleia', 'baixo'], para: ['conselhoestadual', 'cima'], tipo: 'nomeia', rotulo: 'nomeia' },
-    { de: ['assembleia', 'direita', 22], para: ['presar', 'direita'], via: [[506, 476], [506, 728]], tipo: 'elege', rotulo: 'elege' },
+    { de: ['assembleia', 'baixo'], para: ['presar', 'cima'], tipo: 'elege', rotulo: 'elege' },
 
     // Braço Executivo e Coroa
     { de: ['pm', 'cima'], para: ['governo', 'baixo'], tipo: 'nomeia', rotulo: 'escolhe' },
@@ -696,7 +681,6 @@ NLK.dadosOrganograma = {
     { de: ['cortes', 'baixo'], para: ['planeamento', 'cima'], tipo: 'elege', rotulo: 'escreve e aprova' },
     { de: ['estados', 'cima'], para: ['planeamento', 'baixo'], tipo: 'executa', rotulo: 'executa' },
     { de: ['presest', 'cima'], para: ['estados', 'baixo'], tipo: 'executa', rotulo: 'lidera' },
-    { de: ['conselhoestadual', 'esquerda'], para: ['presest', 'direita'], tipo: 'elege', rotulo: 'elege' },
     { de: ['presest', 'baixo'], para: ['agentes', 'cima'], tipo: 'nomeia', rotulo: 'nomeia' },
     { de: ['agentes', 'baixo'], para: ['departamentos', 'cima'], tipo: 'liga' },
     { de: ['departamentos', 'baixo'], para: ['policia', 'cima'], tipo: 'liga', meio: 891 },

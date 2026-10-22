@@ -26,7 +26,7 @@ window.NLK = window.NLK || {};
   const ROMANOS = [
     [1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'],
     [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I'],
-  ];
+  ]; //o JS é menos avançado do que eu na primária
 
   function numeroRomano(n) {
     let resto = n;
@@ -115,7 +115,7 @@ window.NLK = window.NLK || {};
       const valores = colunas.map(({ coluna }) => lerLugares(campos[coluna], campos, coluna, ficheiro, avisos));
       brutos.push({ rotulo, valores });
     });
-    return brutos;
+    return brutos; //não faço a mínima ideia de como é que isto funciona mas ok, funciona
   }
 
   // lê o CSV e regista os avisos
@@ -203,7 +203,7 @@ window.NLK = window.NLK || {};
 
   // partidos do governo e total de lugares
   function resumirGoverno(legislatura, tabela) {
-    if (!legislatura.governo) return null;
+    if (!legislatura.governo) return null; // deixem o Martim Horta trabalhar, grande PM!
     const linhas = legislatura.governo
       .map((sigla) => tabela.find((linha) => linha.partido.sigla === sigla))
       .filter((linha) => linha !== undefined);

@@ -23,7 +23,7 @@ window.NLK = window.NLK || {};
       proponente: porRotulo((t) => /^pr[eo]pon?ente/.test(t)),
       familia: porRotulo((t) => t === 'familia'),
       favor: porRotulo((t) => t === 'a favor'),
-      contra: porRotulo((t) => t === 'contra'),
+      contra: porRotulo((t) => t === 'contra'), // se Libertalia é condeneada, todos os votos deviam ser contra
       abst: porRotulo((t) => t === 'abst'),
       resultado: porRotulo((t) => t === 'resultado'),
       faltam: porRotulo((t) => t === 'faltam'),

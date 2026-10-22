@@ -3,14 +3,14 @@
 // Simulador: formulário e desenho do resultado
 (function (NLK) {
   const TIPOS = [
-    { valor: 'nascimento', texto: 'Nascimento' },
-    { valor: 'casamento', texto: 'Casamento' },
+    { valor: 'nascimento', texto: 'Nascimento' }, //sabemos que o valerio vai engravidar todas as princisas de libertalia
+    { valor: 'casamento', texto: 'Casamento' }, //o valerio desejava casar com todas as princesas de NLK
   ];
   const SEXOS = [
     { valor: 'f', texto: 'Feminino' },
     { valor: 'm', texto: 'Masculino' },
   ];
-  const ROTULO_DO_SEXO = { nascimento: 'Sexo da criança', casamento: 'Sexo do cônjuge' };
+  const ROTULO_DO_SEXO = { nascimento: 'Sexo da criança', casamento: 'Sexo do cônjuge' }; //melhor nome de constant que alguma vez dei
 
   const REGRA_DO_CONJUGE = 'Artigo 7.º (b) e (c): o cônjuge fica depois da Consorte do Rei, pela ordem do parceiro.';
   const REGRAS = {
@@ -43,14 +43,14 @@
   function membrosVivos(familia) {
     const naLinha = [familia.sucessao.rei].concat(
       familia.sucessao.grupos.reduce((todas, grupo) => todas.concat(grupo.pessoas), [])
-    );
+    ); 
     const fora = familia.pessoas.filter((pessoa) => naLinha.indexOf(pessoa) < 0);
     return naLinha.concat(fora).filter((pessoa) => pessoa.morte === null);
   }
 
   // quem se pode escolher (menores aparecem desativados)
   function opcoesDoMembro(familia, tipo, ano) {
-    return membrosVivos(familia)
+    return membrosVivos(familia) // i mean podemos coroar um morto mas nao da jeito
       .filter((pessoa) => tipo === 'nascimento' || parceiroVivo(pessoa) === null)
       .map((pessoa) => {
         const idade = NLK.idadeDe(pessoa, ano);
@@ -58,7 +58,7 @@
         let texto = pessoa.nomeCompleto + ', ' + NLK.textoDaIdade(idade);
         if (tipo === 'nascimento' && parceiro) texto += ', com ' + parceiro.nomeCompleto;
         const menor = idade < NLK.MAIORIDADE;
-        if (menor) texto += ' (menor de 18 anos)';
+        if (menor) texto += ' (menor de 18 anos)'; // seria um grande escandalo nacional andarem a engravidar menores
         return { id: pessoa.id, texto, menor };
       });
   }
@@ -187,7 +187,7 @@
         select,
       ]),
       NLK.criar('div', { class: 'simulador-campo' }, [
-        rotuloDoSexo,
+        rotuloDoSexo, // grande constante, just great
         NLK.criar(
           'div',
           { class: 'simulador-escolhas', role: 'group', 'aria-labelledby': 'simulador-rotulo-sexo' },
@@ -198,7 +198,7 @@
 
     function preencherMembros() {
       const tipo = form.elements.tipo.value;
-      rotuloDoSexo.textContent = ROTULO_DO_SEXO[tipo];
+      rotuloDoSexo.textContent = ROTULO_DO_SEXO[tipo]; //adoro este nome
       select.textContent = '';
       select.appendChild(NLK.criar('option', { value: '', selected: '', disabled: '' }, ['Escolha um membro']));
       opcoesDoMembro(familia, tipo, ano).forEach((opcao) => {
