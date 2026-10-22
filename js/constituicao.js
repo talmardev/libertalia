@@ -272,10 +272,10 @@
   window.addEventListener('resize', reposicionar);
   raiz.addEventListener('scroll', reposicionar, { passive: true });
 
-  // se rola, começa com o Rei ao centro
+  // se rola, começa na Assembleia
   if (raiz.scrollWidth > raiz.clientWidth) {
-    const rei = organograma.fundos.rei.getBoundingClientRect();
-    const centro = rei.left - raiz.getBoundingClientRect().left + raiz.scrollLeft + rei.width / 2;
+    const assembleia = organograma.fundos.assembleia.getBoundingClientRect();
+    const centro = assembleia.left - raiz.getBoundingClientRect().left + raiz.scrollLeft + assembleia.width / 2;
     raiz.scrollLeft = Math.max(0, Math.min(centro - raiz.clientWidth / 2, raiz.scrollWidth - raiz.clientWidth));
   }
 

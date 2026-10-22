@@ -3,6 +3,7 @@
 // Organograma do Estado em SVG, com interação opcional
 (function (NLK) {
   const RAIO = 10;
+  const RAIO_ZONA = 16; // cantos do fundo de cada braço
   const LINHA_TITULO = 18;
   const LINHA_SUB = 15;
   const LINHA_ITEM = 17;
@@ -14,6 +15,7 @@
   const LARGURA_SETA = 8;
   const LETRA_ROTULO = 6.2; // largura média de uma letra
   const LETRA_LEGENDA = 6.3;
+  const TRACEJADO_DOCUMENTO = '5 4';
 
   function medirConteudo(caixa) {
     const linhasTitulo = caixa.titulo.length;
@@ -56,7 +58,14 @@
   function criarCaixa(caixa, interativo) {
     const medida = medirConteudo(caixa);
     const topo = Math.max(8, (caixa.a - medida.altura) / 2);
-    const nos = [NLK.criarSvg('rect', { class: 'caixa-fundo', width: caixa.l, height: caixa.a, rx: RAIO })];
+    const fundo = NLK.criarSvg('rect', {
+      class: 'caixa-fundo',
+      width: caixa.l,
+      height: caixa.a,
+      rx: RAIO,
+      'stroke-dasharray': caixa.documento ? TRACEJADO_DOCUMENTO : null,
+    });
+    const nos = [fundo];
 
     caixa.titulo.forEach((linha, i) => {
       nos.push(texto('caixa-titulo', caixa.l / 2, topo + i * LINHA_TITULO + 14, linha));
@@ -76,7 +85,7 @@
     }
 
     const atributos = {
-      class: 'caixa caixa-' + caixa.grupo,
+      class: 'caixa caixa-' + caixa.grupo + (caixa.documento ? ' caixa-documento' : ''),
       transform: 'translate(' + caixa.x + ' ' + caixa.y + ')',
       'data-caixa': caixa.id,
     };
@@ -87,7 +96,42 @@
       atributos['aria-label'] = caixa.nome;
     }
     const grupo = NLK.criarSvg('g', atributos, [NLK.criarSvg('g', { class: 'caixa-corpo' }, nos)]);
-    return { grupo, fundo: nos[0] };
+    return { grupo, fundo };
+  }
+
+  // Fundos dos braços
+
+  // polígono fechado de cantos redondos
+  function caminhoFechado(pontos) {
+    const total = pontos.length;
+    const cantos = pontos.map((atual, i) => {
+      const anterior = pontos[(i + total - 1) % total];
+      const seguinte = pontos[(i + 1) % total];
+      const antes = Math.hypot(atual[0] - anterior[0], atual[1] - anterior[1]);
+      const depois = Math.hypot(seguinte[0] - atual[0], seguinte[1] - atual[1]);
+      const raio = Math.min(RAIO_ZONA, antes / 2, depois / 2);
+      return {
+        atual,
+        entrada: [atual[0] - ((atual[0] - anterior[0]) / antes) * raio, atual[1] - ((atual[1] - anterior[1]) / antes) * raio],
+        saida: [atual[0] + ((seguinte[0] - atual[0]) / depois) * raio, atual[1] + ((seguinte[1] - atual[1]) / depois) * raio],
+      };
+    });
+    let d = 'M' + cantos[0].saida[0] + ' ' + cantos[0].saida[1];
+    for (let i = 1; i <= total; i += 1) {
+      const canto = cantos[i % total];
+      d += ' L' + canto.entrada[0] + ' ' + canto.entrada[1] + ' Q' + canto.atual[0] + ' ' + canto.atual[1] + ' ' + canto.saida[0] + ' ' + canto.saida[1];
+    }
+    return d + ' Z';
+  }
+
+  // título no canto de cima, à esquerda
+  function criarZona(zona, grupos) {
+    const inicio = zona.pontos[0];
+    const ponto = zona.tituloEm || [inicio[0] + 12, inicio[1] + 20];
+    return NLK.criarSvg('g', { class: 'zona zona-' + zona.grupo }, [
+      NLK.criarSvg('path', { class: 'zona-fundo', d: caminhoFechado(zona.pontos) }),
+      NLK.criarSvg('text', { class: 'zona-titulo', x: ponto[0], y: ponto[1] }, [grupos[zona.grupo].nome.toUpperCase()]),
+    ]);
   }
 
   // Pontos de ligação
@@ -186,10 +230,12 @@
     ]);
   }
 
-  function criarLigacao(ligacao, caixas) {
+  function criarLigacao(ligacao, caixas, tipos) {
+    const tipo = tipos[ligacao.tipo] || {};
+    const semSeta = ligacao.semSeta !== undefined ? ligacao.semSeta : tipo.semSeta;
     let pontos = semRepetidos(pontosDoFio(ligacao, caixas));
     const nos = [];
-    if (!ligacao.semSeta) {
+    if (!semSeta) {
       const seta = desenharSeta(pontos[pontos.length - 2], pontos[pontos.length - 1]);
       pontos = pontos.slice(0, -1).concat([seta.base]);
       nos.push(NLK.criarSvg('path', { class: 'ligacao-seta', d: seta.d }));
@@ -198,7 +244,7 @@
       NLK.criarSvg('path', {
         class: 'ligacao-fio',
         d: caminhoDe(pontos),
-        'stroke-dasharray': ligacao.tipo === 'fiscaliza' ? '7 5' : null,
+        'stroke-dasharray': tipo.tracejado || null,
       })
     );
     const grupo = NLK.criarSvg(
@@ -248,20 +294,22 @@
     const tipos = Object.keys(dados.tipos)
       .filter((chave) => dados.tipos[chave].legenda !== false)
       .map((chave) => {
-        const nome = dados.tipos[chave].nome;
+        const tipo = dados.tipos[chave];
         return {
-          largura: 46 + larguraDoTexto(nome),
+          largura: 46 + larguraDoTexto(tipo.nome),
           desenhar: (x, y) => {
             const seta = desenharSeta([x, y], [x + 34, y]);
-            return NLK.criarSvg('g', { class: 'legenda-item legenda-seta ligacao-' + chave }, [
+            const fim = tipo.semSeta ? x + 34 : seta.base[0];
+            const nos = [
               NLK.criarSvg('path', {
                 class: 'ligacao-fio',
-                d: 'M' + x + ' ' + y + ' L' + seta.base[0] + ' ' + seta.base[1],
-                'stroke-dasharray': chave === 'fiscaliza' ? '7 5' : null,
+                d: 'M' + x + ' ' + y + ' L' + fim + ' ' + y,
+                'stroke-dasharray': tipo.tracejado || null,
               }),
-              NLK.criarSvg('path', { class: 'ligacao-seta', d: seta.d }),
-              NLK.criarSvg('text', { class: 'legenda-texto', x: x + 44, y: y + 4 }, [nome]),
-            ]);
+            ];
+            if (!tipo.semSeta) nos.push(NLK.criarSvg('path', { class: 'ligacao-seta', d: seta.d }));
+            nos.push(NLK.criarSvg('text', { class: 'legenda-texto', x: x + 44, y: y + 4 }, [tipo.nome]));
+            return NLK.criarSvg('g', { class: 'legenda-item legenda-seta ligacao-' + chave }, nos);
           },
         };
       });
@@ -278,10 +326,16 @@
       porId[caixa.id] = caixa;
     });
 
+    const camadaZonas = NLK.criarSvg(
+      'g',
+      { class: 'org-zonas' },
+      (dados.zonas || []).map((zona) => criarZona(zona, dados.grupos))
+    );
+
     const camadaLigacoes = NLK.criarSvg('g', { class: 'org-ligacoes' });
     const camadaRotulos = NLK.criarSvg('g', { class: 'org-rotulos' });
     const ligacoes = dados.ligacoes.map((ligacao) => {
-      const desenho = criarLigacao(ligacao, porId);
+      const desenho = criarLigacao(ligacao, porId, dados.tipos);
       camadaLigacoes.appendChild(desenho.grupo);
       if (desenho.rotulo) camadaRotulos.appendChild(desenho.rotulo);
       return desenho;
@@ -307,7 +361,7 @@
         'aria-hidden': interativo ? null : 'true',
         focusable: 'false',
       },
-      [camadaLigacoes, camadaCaixas, camadaRotulos, criarLegenda(dados)]
+      [camadaZonas, camadaLigacoes, camadaCaixas, camadaRotulos, criarLegenda(dados)]
     );
     contentor.appendChild(svg);
 

@@ -14,8 +14,8 @@
 .org-svg {
   display: block;
   width: 100%;
-  min-width: 940px;
-  max-width: 1164px;
+  min-width: 1000px;
+  max-width: 1200px;
   height: auto;
   margin: 0 auto;
   overflow: visible;
@@ -24,7 +24,64 @@
   touch-action: manipulation;
 }
 
-/* Caixas: uma cor por tipo de órgão */
+/* Fundos dos braços do Estado */
+
+.zona-fundo {
+  stroke-width: 1.2;
+}
+
+.zona-titulo {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.zona-coroa .zona-fundo {
+  fill: #fffbea;
+  stroke: #ecd98a;
+}
+
+.zona-coroa .zona-titulo {
+  fill: #7a5b00;
+}
+
+.zona-legislativo .zona-fundo {
+  fill: #f5f7ff;
+  stroke: #c4d0f2;
+}
+
+.zona-legislativo .zona-titulo {
+  fill: #1d3a9e;
+}
+
+.zona-executivo .zona-fundo {
+  fill: #f1faf5;
+  stroke: #b9dfca;
+}
+
+.zona-executivo .zona-titulo {
+  fill: #1b6b50;
+}
+
+.zona-judiciario .zona-fundo {
+  fill: #fdf3f6;
+  stroke: #efc3d0;
+}
+
+.zona-judiciario .zona-titulo {
+  fill: #8a2342;
+}
+
+.zona-estados .zona-fundo {
+  fill: #f7f3fc;
+  stroke: #d6c8ee;
+}
+
+.zona-estados .zona-titulo {
+  fill: #5b3a96;
+}
+
+/* Caixas: uma cor por braço */
 
 .caixa {
   outline: none;
@@ -42,35 +99,47 @@
   transition: stroke-width 0.16s ease;
 }
 
-.caixa-rei .caixa-fundo,
-.amostra-rei {
+.caixa-coroa .caixa-fundo,
+.amostra-coroa {
   fill: #fff3c4;
   stroke: #d4b02a;
   stroke-width: 2.4;
 }
 
-.caixa-politico .caixa-fundo,
-.amostra-politico {
+.caixa-legislativo .caixa-fundo,
+.amostra-legislativo {
   fill: #e4ecff;
   stroke: #00228e;
 }
 
-.caixa-administrativo .caixa-fundo,
-.amostra-administrativo {
+.caixa-executivo .caixa-fundo,
+.amostra-executivo {
   fill: #def2e8;
   stroke: #12795a;
 }
 
-.caixa-judicial .caixa-fundo,
-.amostra-judicial {
+.caixa-judiciario .caixa-fundo,
+.amostra-judiciario {
   fill: #fbe4ea;
   stroke: #9b1f45;
+}
+
+.caixa-estados .caixa-fundo,
+.amostra-estados {
+  fill: #ece4f8;
+  stroke: #5b3a96;
 }
 
 .caixa-povo .caixa-fundo,
 .amostra-povo {
   fill: #00228e;
   stroke: #00228e;
+}
+
+/* documentos: fundo branco e contorno a tracejado */
+.caixa-documento .caixa-fundo {
+  fill: #ffffff;
+  stroke-width: 1.8;
 }
 
 .caixa-titulo,
@@ -105,39 +174,48 @@
   fill: #12795a;
 }
 
-.caixa-rei .caixa-titulo {
+.caixa-coroa .caixa-titulo {
   fill: #3d2f06;
 }
 
-.caixa-rei .caixa-sub {
+.caixa-coroa .caixa-sub {
   fill: #6b5516;
 }
 
-.caixa-politico .caixa-titulo {
+.caixa-legislativo .caixa-titulo {
   fill: #0a1a5c;
 }
 
-.caixa-politico .caixa-sub,
-.caixa-politico .caixa-item {
+.caixa-legislativo .caixa-sub,
+.caixa-legislativo .caixa-item {
   fill: #3a4a85;
 }
 
-.caixa-administrativo .caixa-titulo,
-.caixa-administrativo .caixa-item {
+.caixa-executivo .caixa-titulo,
+.caixa-executivo .caixa-item {
   fill: #0b3d2e;
 }
 
-.caixa-administrativo .caixa-sub {
+.caixa-executivo .caixa-sub {
   fill: #2f6a55;
 }
 
-.caixa-judicial .caixa-titulo {
+.caixa-judiciario .caixa-titulo {
   fill: #5a0f27;
 }
 
-.caixa-judicial .caixa-sub,
-.caixa-judicial .caixa-item {
+.caixa-judiciario .caixa-sub,
+.caixa-judiciario .caixa-item {
   fill: #7d2c47;
+}
+
+.caixa-estados .caixa-titulo {
+  fill: #3b2370;
+}
+
+.caixa-estados .caixa-sub,
+.caixa-estados .caixa-item {
+  fill: #5d4890;
 }
 
 .caixa-povo .caixa-titulo {
@@ -189,6 +267,15 @@
   fill: #3c4a6e;
 }
 
+.ligacao-executa .ligacao-fio {
+  stroke: #12795a;
+  stroke-width: 2.4;
+}
+
+.ligacao-executa .ligacao-seta {
+  fill: #12795a;
+}
+
 .ligacao-fiscaliza .ligacao-fio {
   stroke: #9b1f45;
   stroke-width: 2.2;
@@ -206,6 +293,12 @@
 
 .ligacao-rei .ligacao-seta {
   fill: #b8921a;
+}
+
+.ligacao-liga .ligacao-fio {
+  stroke: #6f7b9c;
+  stroke-width: 2;
+  stroke-linecap: butt;
 }
 
 .ligacao-pertence .ligacao-fio {
@@ -238,6 +331,14 @@
 
 .rotulo-nomeia .rotulo-texto {
   fill: #3c4a6e;
+}
+
+.rotulo-executa .rotulo-fundo {
+  stroke: #12795a;
+}
+
+.rotulo-executa .rotulo-texto {
+  fill: #0b5a43;
 }
 
 .rotulo-fiscaliza .rotulo-fundo {
@@ -327,16 +428,20 @@
   pointer-events: auto;
 }
 
-.org-ficha-rei {
+.org-ficha-coroa {
   border-top-color: #d4b02a;
 }
 
-.org-ficha-administrativo {
+.org-ficha-executivo {
   border-top-color: #12795a;
 }
 
-.org-ficha-judicial {
+.org-ficha-judiciario {
   border-top-color: #9b1f45;
+}
+
+.org-ficha-estados {
+  border-top-color: #5b3a96;
 }
 
 @keyframes org-ficha-entrada {
