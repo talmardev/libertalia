@@ -49,18 +49,6 @@
     return cartao ? cartao.getAttribute('data-pessoa') : null;
   }
 
-  function iconeFechar() {
-    return NLK.criarSvg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', focusable: 'false' }, [
-      NLK.criarSvg('path', {
-        d: 'M6 6l12 12M18 6L6 18',
-        fill: 'none',
-        stroke: 'currentColor',
-        'stroke-width': '2.2',
-        'stroke-linecap': 'round',
-      }),
-    ]);
-  }
-
   // Ficha
 
   function preencherFicha(id, fixada) {
@@ -90,7 +78,7 @@
 
     ficha.textContent = '';
     ficha.appendChild(
-      NLK.criar('button', { class: 'ficha-fechar', type: 'button', 'aria-label': 'Fechar' }, [iconeFechar()])
+      NLK.criar('button', { class: 'ficha-fechar', type: 'button', 'aria-label': 'Fechar' }, [NLK.criarIconeFechar()])
     );
     // com retrato, texto numa coluna ao lado
     if (retrato) {
@@ -121,20 +109,6 @@
     esquerda = Math.max(caixaQuadro.left + 8, Math.min(esquerda, caixaQuadro.right - largura - 8));
     ficha.style.left = esquerda - caixaQuadro.left + 'px';
     ficha.style.top = topo - caixaQuadro.top + 'px';
-  }
-
-  // gaveta tapou o cartão: a página sobe
-  const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  function garantirVisivel(id) {
-    const caixa = arvore.fundos[id].getBoundingClientRect();
-    const topoGaveta = ficha.getBoundingClientRect().top;
-    if (caixa.bottom > topoGaveta - 12) {
-      window.scrollBy({
-        top: caixa.bottom - topoGaveta + 24,
-        behavior: semMovimento.matches ? 'auto' : 'smooth',
-      });
-    }
   }
 
   // Estado
@@ -173,7 +147,7 @@
   function alternarFixada(id) {
     estado.fixada = estado.fixada === id ? null : id;
     aplicar();
-    if (estado.fixada !== null && gaveta.matches) garantirVisivel(estado.fixada);
+    if (estado.fixada !== null && gaveta.matches) NLK.rolarAteVisivel(arvore.fundos[estado.fixada], ficha);
   }
 
   function libertar() {

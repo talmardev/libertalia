@@ -4,11 +4,10 @@ window.NLK = window.NLK || {};
 
 // Leitor dos CSV da ASAF, com as validações
 (function (NLK) {
-  const { ler, celula, texto, inteiroDaCelula, temColunas, simplificar, semTravessoes, erroDeDados } = NLK.csv;
+  const { ler, celula, texto, inteiroDaCelula, temColunas, simplificar, eTotal, semTravessoes, erroDeDados } = NLK.csv;
 
   const LEGISLATURA = /^([IVXLCDM]+)\s+Legislatura\b/i;
   const COR = /^#[0-9a-f]{6}$/i;
-  const TOTAL = /^(total|totais|soma)$/;
   const SEM_ALIANCA = 'Sem aliança';
 
   const soma = (lista, valor) => lista.reduce((total, item) => total + valor(item), 0);
@@ -50,7 +49,7 @@ window.NLK = window.NLK || {};
     linhas.slice(iCabecalho + 1).forEach((l) => {
       const nacao = texto(l, cNacao);
       const sigla = texto(l, cPartido);
-      if ((nacao === '' && sigla === '') || TOTAL.test(simplificar(nacao))) return;
+      if ((nacao === '' && sigla === '') || eTotal(nacao)) return;
       const onde = ficheiro + ', linha ' + l.numero;
       if (nacao === '' || sigla === '') {
         avisos.avisar(onde + ': falta ' + (nacao === '' ? 'a nação' : 'a sigla do partido') + ' (linha ignorada).');
@@ -96,7 +95,7 @@ window.NLK = window.NLK || {};
     const nacoes = [];
     linhas.slice(iNacoes + 1, iAliancas < 0 ? linhas.length : iAliancas).forEach((l) => {
       const nome = texto(l, cNome);
-      if (nome === '' || TOTAL.test(simplificar(nome))) return;
+      if (nome === '' || eTotal(nome)) return;
       const totais = {};
       legislaturas.forEach((legislatura) => {
         totais[legislatura.id] = inteiroDaCelula(l, legislatura.coluna, ficheiro, avisos);
@@ -110,7 +109,7 @@ window.NLK = window.NLK || {};
       const colunasDasAliancas = legislaturasDoCabecalho(linhas[iAliancas]);
       for (const l of linhas.slice(iAliancas + 1)) {
         const sigla = texto(l, cNome);
-        if (TOTAL.test(simplificar(sigla))) {
+        if (eTotal(sigla)) {
           colunasDasAliancas.forEach((legislatura) => {
             totais[legislatura.id] = inteiroDaCelula(l, legislatura.coluna, ficheiro, avisos);
           });
@@ -148,7 +147,7 @@ window.NLK = window.NLK || {};
     const cProporcional = coluna('proporcional');
     linhas.slice(iCabecalho + 1).forEach((l) => {
       const nome = texto(l, cNome);
-      if (nome === '' || TOTAL.test(simplificar(nome))) return;
+      if (nome === '' || eTotal(nome)) return;
       nacoes.set(nome, {
         influencia: cInfluencia >= 0 ? inteiroDaCelula(l, cInfluencia, ficheiro, avisos) : 0,
         proporcional: cProporcional >= 0 ? inteiroDaCelula(l, cProporcional, ficheiro, avisos) : null,

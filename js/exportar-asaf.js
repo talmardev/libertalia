@@ -24,6 +24,20 @@
 
   const escrever = (conteudo, atributos) => NLK.criarSvg('text', atributos, [conteudo]);
 
+  // equilibra as linhas, sem criar mais linhas
+  function equilibrar(ajustar, minimo) {
+    const linhas = ajustar(LARGURA);
+    if (linhas.length < 2) return linhas;
+    let baixo = minimo();
+    let alto = LARGURA;
+    while (alto - baixo > 1) {
+      const meio = Math.floor((baixo + alto) / 2);
+      if (ajustar(meio).length === linhas.length) alto = meio;
+      else baixo = meio;
+    }
+    return ajustar(alto);
+  }
+
   // parte o texto em linhas quase iguais
   function quebrar(conteudo, medir) {
     const palavras = conteudo.split(/\s+/).filter((palavra) => palavra !== '');
@@ -36,16 +50,7 @@
       });
       return linhas;
     };
-    const linhas = ajustar(LARGURA);
-    if (linhas.length < 2) return linhas;
-    let baixo = Math.max.apply(null, palavras.map(medir));
-    let alto = LARGURA;
-    while (alto - baixo > 1) {
-      const meio = Math.floor((baixo + alto) / 2);
-      if (ajustar(meio).length === linhas.length) alto = meio;
-      else baixo = meio;
-    }
-    return ajustar(alto);
+    return equilibrar(ajustar, () => Math.max(...palavras.map(medir)));
   }
 
   // Cores do selo vêm do CSS da página
@@ -77,16 +82,7 @@
       });
       return linhas;
     };
-    const linhas = ajustar(LARGURA);
-    if (linhas.length < 2) return linhas;
-    let baixo = Math.max.apply(null, medidas.map((m) => m.largura));
-    let alto = LARGURA;
-    while (alto - baixo > 1) {
-      const meio = Math.floor((baixo + alto) / 2);
-      if (ajustar(meio).length === linhas.length) alto = meio;
-      else baixo = meio;
-    }
-    return ajustar(alto);
+    return equilibrar(ajustar, () => Math.max(...medidas.map((m) => m.largura)));
   }
 
   // Legenda centrada, em uma ou mais linhas
@@ -109,16 +105,7 @@
       const y = topo + i * LINHA_LEGENDA + LINHA_LEGENDA / 2;
       let x = MARGEM + (LARGURA - total) / 2;
       linha.itens.forEach((m) => {
-        destino.appendChild(
-          NLK.criarSvg('circle', {
-            cx: x + DIAMETRO / 2,
-            cy: y,
-            r: DIAMETRO / 2,
-            fill: m.item.cor,
-            stroke: 'rgba(16, 27, 61, 0.25)',
-            'stroke-width': 1,
-          })
-        );
+        destino.appendChild(peca.desenharBolinha(x + DIAMETRO / 2, y, DIAMETRO, m.item.cor));
         x += DIAMETRO + ESPACO_BOLINHA;
         destino.appendChild(
           escrever(m.item.nome, { x, y, 'dominant-baseline': 'central', 'font-family': fonte, 'font-size': TAMANHO_LEGENDA, fill: COR_TEXTO })
@@ -179,8 +166,7 @@
 
   NLK.descarregarVotacaoAsaf = function (resumo) {
     const votacao = resumo.votacao;
-    const fonte = window.getComputedStyle(document.body).fontFamily;
-    const fonteTitulo = window.getComputedStyle(document.querySelector('.cartao-titulo')).fontFamily;
+    const { fonte, fonteTitulo } = peca.fontes();
     const estado = NLK.descreverEstadoAsaf(resumo);
     const cores = coresDoSelo(resumo.estado);
     const hemiciclo = peca.preparar(NLK.dadosDaVotacaoAsaf(resumo), MARGEM_TOPO);
@@ -227,7 +213,7 @@
 
     // Hemiciclo com total ao centro, legenda por baixo
     const topoHemiciclo = topoSelo + ALTURA_SELO + 16;
-    peca.camadas(hemiciclo, topoHemiciclo, fonte).forEach((camada) => camadas.push(camada));
+    camadas.push(...peca.camadas(hemiciclo, topoHemiciclo, fonte));
     const legenda = NLK.criarSvg('g');
     const fim = desenharLegenda(legenda, NLK.legendaDosVotosAsaf(resumo), topoHemiciclo + hemiciclo.altura + 20, fonte);
     camadas.push(legenda);
@@ -239,14 +225,13 @@
 
   // imagem dos deputados: hemiciclo por aliança
   NLK.descarregarDeputadosAsaf = function (resumo) {
-    const fonte = window.getComputedStyle(document.body).fontFamily;
-    const fonteTitulo = window.getComputedStyle(document.querySelector('.cartao-titulo')).fontFamily;
+    const { fonte, fonteTitulo } = peca.fontes();
     const hemiciclo = peca.preparar(NLK.dadosDosDeputadosAsaf(resumo), MARGEM_TOPO);
     const camadas = [];
 
     const fimMeta = desenharCabecalho(camadas, resumo.legislatura.titulo, 'Deputados da ASAF', fonte, fonteTitulo);
     const topoHemiciclo = fimMeta + 22;
-    peca.camadas(hemiciclo, topoHemiciclo, fonte).forEach((camada) => camadas.push(camada));
+    camadas.push(...peca.camadas(hemiciclo, topoHemiciclo, fonte));
     const legenda = NLK.criarSvg('g');
     const aliancas = resumo.aliancas.map((a) => ({ cor: a.cor, nome: a.sigla, lugares: a.lugares }));
     const fim = desenharLegenda(legenda, aliancas, topoHemiciclo + hemiciclo.altura + 20, fonte);

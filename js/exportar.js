@@ -23,8 +23,8 @@
   // clona com os estilos do CSS escritos
   NLK.clonarComEstilos = function (raiz) {
     const copia = raiz.cloneNode(true);
-    const originais = [raiz].concat(Array.from(raiz.querySelectorAll('*')));
-    const copias = [copia].concat(Array.from(copia.querySelectorAll('*')));
+    const originais = [raiz, ...raiz.querySelectorAll('*')];
+    const copias = [copia, ...copia.querySelectorAll('*')];
     originais.forEach((original, i) => {
       const estilo = window.getComputedStyle(original);
       PROPRIEDADES.forEach((propriedade) => {
@@ -87,16 +87,7 @@
 
   // Botão de descarga; aoClicar devolve uma promessa
   NLK.criarBotaoDescarregar = function (cartao, rotulo, aoClicar) {
-    const icone = NLK.criarSvg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', focusable: 'false' }, [
-      NLK.criarSvg('path', {
-        d: 'M12 4v11M7.5 10.8L12 15.3l4.5-4.5M5 19.5h14',
-        fill: 'none',
-        stroke: 'currentColor',
-        'stroke-width': '2',
-        'stroke-linecap': 'round',
-        'stroke-linejoin': 'round',
-      }),
-    ]);
+    const icone = NLK.criarIcone('M12 4v11M7.5 10.8L12 15.3l4.5-4.5M5 19.5h14', '2', 'round');
     const botao = NLK.criar('button', { class: 'botao-descarregar', type: 'button', title: rotulo, 'aria-label': rotulo }, [
       icone,
     ]);
@@ -119,15 +110,15 @@
     return botao;
   };
 
-  // Árvore redesenhada em tamanho fixo
-  NLK.descarregarArvore = function (familia) {
-    const hospedeiro = NLK.criarHospedeiro(1600);
+  // desenha em tamanho fixo e descarrega
+  function descarregarDesenho(larguraHospedeiro, desenhar, nome) {
+    const hospedeiro = NLK.criarHospedeiro(larguraHospedeiro);
     let svg;
     let caixa;
     try {
-      const arvore = NLK.criarArvore(hospedeiro, familia, { interativa: false });
-      caixa = arvore.svg.getAttribute('viewBox').split(' ').map(Number);
-      svg = NLK.clonarComEstilos(arvore.svg);
+      const desenho = desenhar(hospedeiro);
+      caixa = desenho.svg.getAttribute('viewBox').split(' ').map(Number);
+      svg = NLK.clonarComEstilos(desenho.svg);
     } finally {
       hospedeiro.remove();
     }
@@ -135,25 +126,18 @@
     svg.setAttribute('width', largura);
     svg.setAttribute('height', altura);
     svg.insertBefore(NLK.criarSvg('rect', { x, y, width: largura, height: altura, fill: '#ffffff' }), svg.firstChild);
-    return NLK.descarregarSvgComoPng(svg, largura, altura, 'familia-real.png');
-  };
+    return NLK.descarregarSvgComoPng(svg, largura, altura, nome);
+  }
+
+  // Árvore redesenhada em tamanho fixo
+  NLK.descarregarArvore = (familia) =>
+    descarregarDesenho(1600, (hospedeiro) => NLK.criarArvore(hospedeiro, familia, { interativa: false }), 'familia-real.png');
 
   // Organograma redesenhado em tamanho fixo
-  NLK.descarregarOrganograma = function (dados) {
-    const hospedeiro = NLK.criarHospedeiro(dados.largura);
-    let svg;
-    try {
-      const organograma = NLK.criarOrganograma(hospedeiro, dados, { interativo: false });
-      svg = NLK.clonarComEstilos(organograma.svg);
-    } finally {
-      hospedeiro.remove();
-    }
-    svg.setAttribute('width', dados.largura);
-    svg.setAttribute('height', dados.altura);
-    svg.insertBefore(
-      NLK.criarSvg('rect', { x: 0, y: 0, width: dados.largura, height: dados.altura, fill: '#ffffff' }),
-      svg.firstChild
+  NLK.descarregarOrganograma = (dados) =>
+    descarregarDesenho(
+      dados.largura,
+      (hospedeiro) => NLK.criarOrganograma(hospedeiro, dados, { interativo: false }),
+      'organograma-libertalia.png'
     );
-    return NLK.descarregarSvgComoPng(svg, dados.largura, dados.altura, 'organograma-libertalia.png');
-  };
 })(window.NLK);

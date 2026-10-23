@@ -1,5 +1,6 @@
 'use strict';
 
+// Controlador da página da Assembleia
 (function (NLK) {
   const principal = document.getElementById('conteudo');
   const carregamento = NLK.iniciarCarregamento(principal);
@@ -33,14 +34,10 @@
 
     // hover (rato) e fixado (toque)
     const estado = { indice: -1, hover: null, fixado: null };
-    const entradas = [];
     let linhas = {};
     let ultimoPonteiro = 'mouse';
 
     // Formatação
-
-    // espaço fixo antes do %, sem quebrar
-    const ESPACO_FIXO = String.fromCharCode(160);
 
     function sinal(n) {
       return n > 0 ? '+' : n < 0 ? '-' : '';
@@ -52,34 +49,21 @@
 
     function textoPercentagem(fracao) {
       const valor = Math.round(Math.abs(fracao) * 1000) / 10;
-      return (valor === 0 ? '' : sinal(fracao)) + NLK.formatarDecimal(valor) + ESPACO_FIXO + '%';
+      return (valor === 0 ? '' : sinal(fracao)) + NLK.formatarDecimal(valor) + NLK.ESPACO_FIXO + '%';
     }
 
     function direcao(n) {
       return n > 0 ? 'sobe' : n < 0 ? 'desce' : 'igual';
     }
 
-    function bolinha(cor) {
-      return NLK.criar('span', { class: 'bolinha', estilo: { backgroundColor: cor } });
-    }
-
     // Seletor de legislatura
 
-    modelo.legislaturas.forEach((legislatura, indice) => {
-      const entrada = NLK.criar('input', { type: 'radio', name: 'legislatura', value: legislatura.id });
-      entrada.addEventListener('change', () => selecionar(indice));
-      entradas.push(entrada);
-      seletor.appendChild(
-        NLK.criar('label', { class: 'chip' }, [entrada, NLK.criar('span', {}, [legislatura.rotulo])])
-      );
-    });
-
-    // mantém a escolha visível no seletor
-    function centrarChip(entrada) {
-      if (seletor.scrollWidth <= seletor.clientWidth) return;
-      const chip = entrada.parentElement;
-      seletor.scrollLeft = chip.offsetLeft - (seletor.clientWidth - chip.offsetWidth) / 2;
-    }
+    const entradas = NLK.criarChips(
+      seletor,
+      'legislatura',
+      modelo.legislaturas.map((legislatura) => ({ id: legislatura.id, texto: legislatura.rotulo })),
+      (item, indice) => selecionar(indice)
+    );
 
     // Tabela e lista
 
@@ -106,7 +90,7 @@
       return NLK.criar('tr', { role: 'row', tabindex: '0', 'data-partido': partido.id }, [
         NLK.criar('td', { role: 'cell', class: 'col-partido' }, [
           NLK.criar('div', { class: 'partido-celula' }, [
-            bolinha(partido.cor),
+            NLK.criarBolinha(partido.cor),
             NLK.criar('span', { class: 'partido-nome' }, [partido.nome]),
             partido.sigla ? NLK.criar('span', { class: 'sigla' }, [partido.sigla]) : null,
           ]),
@@ -136,7 +120,7 @@
         const separador = i === 0 ? ' ' : i === partidos.length - 1 ? ' e ' : ', ';
         elemento.appendChild(document.createTextNode(separador));
         elemento.appendChild(
-          NLK.criar('span', { class: 'item-partido' }, [bolinha(partido.cor), partido.rotulo])
+          NLK.criar('span', { class: 'item-partido' }, [NLK.criarBolinha(partido.cor), partido.rotulo])
         );
       });
     }
@@ -162,7 +146,7 @@
       legendaGoverno.appendChild(document.createTextNode(', com '));
       legendaGoverno.appendChild(
         NLK.criar('strong', {}, [
-          NLK.formatarInteiro(governo.lugares) + ESPACO_FIXO + (governo.lugares === 1 ? 'deputado' : 'deputados'),
+          NLK.formatarInteiro(governo.lugares) + NLK.ESPACO_FIXO + (governo.lugares === 1 ? 'deputado' : 'deputados'),
         ])
       );
       legendaGoverno.appendChild(document.createTextNode('.'));
@@ -239,7 +223,7 @@
       resumoAtual = resumo;
 
       entradas[indice].checked = true;
-      centrarChip(entradas[indice]);
+      NLK.centrarChip(seletor, entradas[indice]);
       titulo.textContent = resumo.legislatura.titulo;
 
       hemiciclo.definir(NLK.dadosDoHemiciclo(resumo));
@@ -252,27 +236,14 @@
       construirTabela(resumo.tabela);
       construirSemRepresentacao(resumo.semLugares);
       aplicar();
-      guardarHash(resumo.legislatura.id);
+      NLK.guardarEndereco(resumo.legislatura.id);
     }
 
     // Endereço partilhável: assembleia.html#2020
 
     function indiceDoHash() {
-      let id = location.hash.replace(/^#/, '');
-      try {
-        id = decodeURIComponent(id);
-      } catch (erro) {
-        return -1;
-      }
-      return modelo.legislaturas.findIndex((l) => l.id === id.toLowerCase());
-    }
-
-    function guardarHash(id) {
-      try {
-        history.replaceState(null, '', '#' + id);
-      } catch (erro) {
-        // file:// pode não deixar mudar o endereço
-      }
+      const id = NLK.lerEndereco();
+      return modelo.legislaturas.findIndex((l) => l.id === id);
     }
 
     window.addEventListener('hashchange', () => {

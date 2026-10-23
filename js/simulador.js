@@ -44,7 +44,7 @@
     const naLinha = [familia.sucessao.rei].concat(
       familia.sucessao.grupos.reduce((todas, grupo) => todas.concat(grupo.pessoas), [])
     ); 
-    const fora = familia.pessoas.filter((pessoa) => naLinha.indexOf(pessoa) < 0);
+    const fora = familia.pessoas.filter((pessoa) => !naLinha.includes(pessoa));
     return naLinha.concat(fora).filter((pessoa) => pessoa.morte === null);
   }
 

@@ -1,5 +1,6 @@
 'use strict';
 
+// Barra de navegação e menu lateral
 (function (NLK) {
   // Páginas novas entram nestas listas
   const ESQUERDA = [
@@ -17,25 +18,19 @@
 
   const paginaAtual = document.body.getAttribute('data-pagina');
 
-  function ligacaoAtual(ligacao) {
-    return ligacao.pagina === paginaAtual ? 'page' : null;
+  // item da lista; a página atual leva aria-current
+  function item(ligacao, classe) {
+    return NLK.criar('li', {}, [
+      NLK.criar(
+        'a',
+        { class: classe, href: ligacao.href, 'aria-current': ligacao.pagina === paginaAtual ? 'page' : null },
+        [ligacao.texto]
+      ),
+    ]);
   }
 
   function lista(ligacoes, classe) {
-    const itens = ligacoes.map((ligacao) =>
-      NLK.criar('li', {}, [
-        NLK.criar(
-          'a',
-          {
-            class: 'barra-ligacao',
-            href: ligacao.href,
-            'aria-current': ligacaoAtual(ligacao),
-          },
-          [ligacao.texto]
-        ),
-      ])
-    );
-    return NLK.criar('ul', { class: 'barra-lista ' + classe }, itens);
+    return NLK.criar('ul', { class: 'barra-lista ' + classe }, ligacoes.map((ligacao) => item(ligacao, 'barra-ligacao')));
   }
 
   const marca = NLK.criar(
@@ -46,18 +41,6 @@
 
   // Menu lateral, só em telemóvel (até 640px)
 
-  function icone(desenho) {
-    return NLK.criarSvg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', focusable: 'false' }, [
-      NLK.criarSvg('path', {
-        d: desenho,
-        fill: 'none',
-        stroke: 'currentColor',
-        'stroke-width': '2.2',
-        'stroke-linecap': 'round',
-      }),
-    ]);
-  }
-
   const botao = NLK.criar(
     'button',
     {
@@ -67,22 +50,14 @@
       'aria-expanded': 'false',
       'aria-controls': 'menu-lateral',
     },
-    [icone('M4 6.5h16M4 12h16M4 17.5h16')]
+    [NLK.criarIcone('M4 6.5h16M4 12h16M4 17.5h16')]
   );
 
   const fechar = NLK.criar('button', { class: 'menu-fechar', type: 'button', 'aria-label': 'Fechar menu' }, [
-    icone('M6 6l12 12M18 6L6 18'),
+    NLK.criarIconeFechar(),
   ]);
 
-  const itensDoMenu = ESQUERDA.concat(DIREITA).map((ligacao) =>
-    NLK.criar('li', {}, [
-      NLK.criar(
-        'a',
-        { class: 'menu-ligacao', href: ligacao.href, 'aria-current': ligacaoAtual(ligacao) },
-        [ligacao.texto]
-      ),
-    ])
-  );
+  const itensDoMenu = ESQUERDA.concat(DIREITA).map((ligacao) => item(ligacao, 'menu-ligacao'));
 
   const menu = NLK.criar(
     'div',
@@ -143,7 +118,7 @@
       return;
     }
     if (evento.key !== 'Tab') return;
-    const focaveis = [fechar].concat(Array.from(menu.querySelectorAll('a')));
+    const focaveis = [fechar, ...menu.querySelectorAll('a')];
     const primeiro = focaveis[0];
     const ultimo = focaveis[focaveis.length - 1];
     if (!menu.contains(document.activeElement)) {

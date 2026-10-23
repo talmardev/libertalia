@@ -2,10 +2,9 @@
 
 window.NLK = window.NLK || {};
 
+// Modelo da Assembleia: leitura do CSV e resumos
 (function (NLK) {
-  const TOTAL = /^(total|totais|soma)$/;
-
-  const tem = (objeto, chave) => Object.prototype.hasOwnProperty.call(objeto, chave);
+  const { tem } = NLK;
 
   // separa "Nome (SIGLA)"; anos ficam no nome
   function separarNome(rotulo) {
@@ -71,7 +70,7 @@ window.NLK = window.NLK || {};
   function lerColunas(linhas, ficheiro, config, avisos) {
     const csv = NLK.csv;
     const cabecalho = linhas[0];
-    const largura = Math.max.apply(null, linhas.map((linha) => linha.length));
+    const largura = Math.max(...linhas.map((linha) => linha.length));
     const colunas = [];
     const ids = new Set();
     for (let k = 1; k < largura; k += 1) {
@@ -105,7 +104,7 @@ window.NLK = window.NLK || {};
         }
         return;
       }
-      if (TOTAL.test(csv.simplificar(rotulo))) {
+      if (csv.eTotal(rotulo)) {
         avisos.anotar(ficheiro + ', linha ' + campos.numero + ': linha de total ignorada.');
         return;
       }

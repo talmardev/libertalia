@@ -13,7 +13,7 @@
 
   // falha: a mensagem fica no lugar do conteúdo
   NLK.mostrarFalha = function (principal, estado, erro) {
-    const conhecida = erro && erro.deDados === true;
+    const conhecida = Boolean(erro && erro.deDados);
     if (!conhecida) console.error(erro);
     estado.className = 'estado-dados aviso';
     estado.textContent = conhecida ? erro.message : 'Não foi possível mostrar os dados desta página.';

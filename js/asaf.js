@@ -22,10 +22,6 @@
 
     // Formatação
 
-    function bolinha(cor) {
-      return NLK.criar('span', { class: 'bolinha', estilo: { backgroundColor: cor } });
-    }
-
     // Célula numérica: o zero fica esmaecido.
     function numero(n) {
       return NLK.criar('td', { class: n === 0 ? 'zero' : null }, [NLK.formatarInteiro(n)]);
@@ -34,14 +30,14 @@
     // voto do partido: bolinha e nome
     function celulaVotoDoPartido(voto) {
       return NLK.criar('td', { class: 'col-voto' }, [
-        NLK.criar('span', { class: 'voto-par' }, [bolinha(voto.cor), NLK.criar('span', {}, [voto.nome])]),
+        NLK.criar('span', { class: 'voto-par' }, [NLK.criarBolinha(voto.cor), NLK.criar('span', {}, [voto.nome])]),
       ]);
     }
 
     // Bolinha e número (nome só em ecrã estreito)
     function parDeVoto(cor, nome, n) {
       return NLK.criar('span', { class: n === 0 ? 'voto-par zero' : 'voto-par', title: nome }, [
-        bolinha(cor),
+        NLK.criarBolinha(cor),
         NLK.criar('span', { class: 'voto-n' }, [NLK.formatarInteiro(n)]),
         NLK.criar('span', { class: 'voto-nome' }, [nome]),
       ]);
@@ -93,8 +89,8 @@
         });
       }
 
-      function apontar(selecao, porFoco) {
-        estado.porFoco = porFoco === true;
+      function apontar(selecao, porFoco = false) {
+        estado.porFoco = porFoco;
         if (chaveDe(selecao) === chaveDe(estado.hover)) return;
         estado.hover = selecao;
         aplicar();
@@ -191,25 +187,6 @@
     const destaqueVotos = criarDestaque(hemicicloVotos, [porId('corpo-votos')]);
     const destaqueDeputados = criarDestaque(hemicicloDeputados, [porId('corpo-deputados'), porId('legenda-aliancas')]);
 
-    // Seletores (botões redondos de escolha única)
-
-    function criarChips(contentor, nome, itens, aoMudar) {
-      contentor.textContent = '';
-      return itens.map((item) => {
-        const entrada = NLK.criar('input', { type: 'radio', name: nome, value: item.id });
-        entrada.addEventListener('change', () => aoMudar(item));
-        contentor.appendChild(NLK.criar('label', { class: 'chip' }, [entrada, NLK.criar('span', {}, [item.texto])]));
-        return entrada;
-      });
-    }
-
-    // Seletor com scroll: mantém a escolha visível
-    function centrarChip(contentor, entrada) {
-      if (contentor.scrollWidth <= contentor.clientWidth) return;
-      const chip = entrada.parentElement;
-      contentor.scrollLeft = chip.offsetLeft - (contentor.clientWidth - chip.offsetWidth) / 2;
-    }
-
     // tabelas: nação que abre nos partidos
 
     function alternarNacao(botao, filhas, abrir) {
@@ -238,7 +215,7 @@
         [
           NLK.criar('td', { class: 'col-nome' }, [
             NLK.criar('span', { class: 'partido-nome' }, [
-              bolinha(cor),
+              NLK.criarBolinha(cor),
               partido.sigla,
               NLK.criar('span', { class: 'sigla' }, [partido.alianca]),
               voto ? NLK.criar('span', { class: 'partido-voto' }, [voto]) : null,
@@ -276,7 +253,7 @@
 
     const seletorVotacao = porId('seletor-votacao');
     const seletorProposta = porId('seletor-proposta');
-    const entradasGrupo = criarChips(
+    const entradasGrupo = NLK.criarChips(
       seletorVotacao,
       'votacao',
       grupos.map((g) => ({ id: g.id, texto: g.texto, grupo: g })),
@@ -300,7 +277,7 @@
     }
 
     function itemLegenda(cor, nome, n, atributos) {
-      return NLK.criar('li', atributos, [bolinha(cor), NLK.criar('span', {}, [nome]), NLK.criar('strong', {}, [NLK.formatarInteiro(n)])]);
+      return NLK.criar('li', atributos, [NLK.criarBolinha(cor), NLK.criar('span', {}, [nome]), NLK.criar('strong', {}, [NLK.formatarInteiro(n)])]);
     }
 
     function construirLegendaVotos(resumo) {
@@ -368,10 +345,10 @@
     }
 
     function mostrarProposta(votacao) {
-      const grupo = grupos.find((g) => g.propostas.indexOf(votacao) >= 0);
+      const grupo = grupos.find((g) => g.propostas.includes(votacao));
       if (grupo !== grupoAtual) {
         grupoAtual = grupo;
-        entradasProposta = criarChips(
+        entradasProposta = NLK.criarChips(
           seletorProposta,
           'proposta',
           grupo.propostas.map((p) => ({ id: p.id, texto: p.id, votacao: p })),
@@ -384,8 +361,8 @@
       const entradaProposta = entradasProposta[grupo.propostas.indexOf(votacao)];
       entradaGrupo.checked = true;
       entradaProposta.checked = true;
-      centrarChip(seletorVotacao, entradaGrupo);
-      centrarChip(seletorProposta, entradaProposta);
+      NLK.centrarChip(seletorVotacao, entradaGrupo);
+      NLK.centrarChip(seletorProposta, entradaProposta);
 
       votacaoAtual = votacao;
       const resumo = NLK.resumirVotacaoAsaf(modelo, votacao);
@@ -397,13 +374,13 @@
       construirLegendaVotos(resumo);
       construirTexto(votacao);
       construirTabelaVotos(resumo);
-      guardarHash(votacao.id.toLowerCase());
+      NLK.guardarEndereco(votacao.id.toLowerCase());
     }
 
     // Deputados
 
     const seletorLegislatura = porId('seletor-legislatura');
-    const entradasLegislatura = criarChips(
+    const entradasLegislatura = NLK.criarChips(
       seletorLegislatura,
       'legislatura',
       modelo.legislaturas.map((l) => ({ id: l.id, texto: l.titulo })),
@@ -448,7 +425,7 @@
       const indice = modelo.legislaturas.findIndex((l) => l.id === idLegislatura);
       legislaturaAtual = idLegislatura;
       entradasLegislatura[indice].checked = true;
-      centrarChip(seletorLegislatura, entradasLegislatura[indice]);
+      NLK.centrarChip(seletorLegislatura, entradasLegislatura[indice]);
       const resumo = NLK.resumirDeputadosAsaf(modelo, idLegislatura);
       porId('titulo-deputados').textContent = resumo.legislatura.titulo;
       hemicicloDeputados.definir(NLK.dadosDosDeputadosAsaf(resumo));
@@ -478,7 +455,7 @@
         abas[chave].painel.hidden = !ativa;
       });
       if (comFoco) abas[nome].separador.focus();
-      guardarHash(nome === 'deputados' ? 'deputados' : votacaoAtual ? votacaoAtual.id.toLowerCase() : 'votacoes');
+      NLK.guardarEndereco(nome === 'deputados' ? 'deputados' : votacaoAtual ? votacaoAtual.id.toLowerCase() : 'votacoes');
     }
 
     Object.keys(abas).forEach((chave) => {
@@ -492,24 +469,8 @@
 
     // Endereço partilhável: asaf.html#deputados, #votacoes ou #i.2.3 (uma proposta)
 
-    function guardarHash(texto) {
-      try {
-        history.replaceState(null, '', '#' + texto);
-      } catch (erro) {
-        // file:// pode não deixar mudar o endereço
-      }
-    }
-
-    function lerHash() {
-      try {
-        return decodeURIComponent(location.hash.replace(/^#/, '')).toLowerCase();
-      } catch (erro) {
-        return '';
-      }
-    }
-
     function aplicarHash() {
-      const hash = lerHash();
+      const hash = NLK.lerEndereco();
       const pedida = modelo.votacoes.find((v) => v.id.toLowerCase() === hash);
       // por omissão abre nos deputados
       if (modelo.votacoes.length === 0 || (!pedida && hash !== 'votacoes')) {
@@ -521,7 +482,7 @@
     }
 
     window.addEventListener('hashchange', () => {
-      const hash = lerHash();
+      const hash = NLK.lerEndereco();
       const atual = abaAtual === 'deputados' ? 'deputados' : votacaoAtual ? votacaoAtual.id.toLowerCase() : '';
       if (hash !== atual) aplicarHash();
     });

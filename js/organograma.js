@@ -42,7 +42,7 @@
       const coluna = Math.floor(i / medida.linhasItens);
       const linha = i % medida.linhasItens;
       const y = base + linha * LINHA_ITEM + 12;
-      const destaque = destaques.indexOf(item) >= 0;
+      const destaque = destaques.includes(item);
       const classe = 'caixa-item' + (destaque ? ' caixa-item-destaque' : '');
       if (medida.colunas === 1) {
         nos.push(texto(classe, caixa.l / 2, y, item));
@@ -77,7 +77,7 @@
     });
     if (caixa.itens) {
       const baseItens = baseSub + (medida.linhasSub ? medida.linhasSub * LINHA_SUB : -FOLGA_SUB) + FOLGA_ITENS;
-      criarItens(caixa, medida, baseItens).forEach((no) => nos.push(no));
+      nos.push(...criarItens(caixa, medida, baseItens));
     }
     if (caixa.coroa && NLK.criarCoroa) {
       const coroa = NLK.criarCoroa('monarca');
@@ -100,28 +100,30 @@
     return { grupo, fundo };
   }
 
-  // Fundos dos braços
+  // Cantos redondos (fundos dos braços e fios)
+
+  // onde a curva do canto começa e acaba
+  function cantoRedondo(anterior, atual, seguinte, raioMaximo) {
+    const antes = Math.hypot(atual[0] - anterior[0], atual[1] - anterior[1]);
+    const depois = Math.hypot(seguinte[0] - atual[0], seguinte[1] - atual[1]);
+    const raio = Math.min(raioMaximo, antes / 2, depois / 2);
+    return {
+      entrada: [atual[0] - ((atual[0] - anterior[0]) / antes) * raio, atual[1] - ((atual[1] - anterior[1]) / antes) * raio],
+      saida: [atual[0] + ((seguinte[0] - atual[0]) / depois) * raio, atual[1] + ((seguinte[1] - atual[1]) / depois) * raio],
+    };
+  }
+
+  // reta até ao canto e curva por cima
+  function curvaDoCanto(atual, canto) {
+    return ' L' + canto.entrada[0] + ' ' + canto.entrada[1] + ' Q' + atual[0] + ' ' + atual[1] + ' ' + canto.saida[0] + ' ' + canto.saida[1];
+  }
 
   // polígono fechado de cantos redondos
   function caminhoFechado(pontos) {
     const total = pontos.length;
-    const cantos = pontos.map((atual, i) => {
-      const anterior = pontos[(i + total - 1) % total];
-      const seguinte = pontos[(i + 1) % total];
-      const antes = Math.hypot(atual[0] - anterior[0], atual[1] - anterior[1]);
-      const depois = Math.hypot(seguinte[0] - atual[0], seguinte[1] - atual[1]);
-      const raio = Math.min(RAIO_ZONA, antes / 2, depois / 2);
-      return {
-        atual,
-        entrada: [atual[0] - ((atual[0] - anterior[0]) / antes) * raio, atual[1] - ((atual[1] - anterior[1]) / antes) * raio],
-        saida: [atual[0] + ((seguinte[0] - atual[0]) / depois) * raio, atual[1] + ((seguinte[1] - atual[1]) / depois) * raio],
-      };
-    });
+    const cantos = pontos.map((atual, i) => cantoRedondo(pontos[(i + total - 1) % total], atual, pontos[(i + 1) % total], RAIO_ZONA));
     let d = 'M' + cantos[0].saida[0] + ' ' + cantos[0].saida[1];
-    for (let i = 1; i <= total; i += 1) {
-      const canto = cantos[i % total];
-      d += ' L' + canto.entrada[0] + ' ' + canto.entrada[1] + ' Q' + canto.atual[0] + ' ' + canto.atual[1] + ' ' + canto.saida[0] + ' ' + canto.saida[1];
-    }
+    for (let i = 1; i <= total; i += 1) d += curvaDoCanto(pontos[i % total], cantos[i % total]);
     return d + ' Z';
   }
 
@@ -178,17 +180,7 @@
   function caminhoDe(pontos) {
     let d = 'M' + pontos[0][0] + ' ' + pontos[0][1];
     for (let i = 1; i < pontos.length - 1; i += 1) {
-      const anterior = pontos[i - 1];
-      const atual = pontos[i];
-      const seguinte = pontos[i + 1];
-      const antes = Math.hypot(atual[0] - anterior[0], atual[1] - anterior[1]);
-      const depois = Math.hypot(seguinte[0] - atual[0], seguinte[1] - atual[1]);
-      const raio = Math.min(CURVA, antes / 2, depois / 2);
-      const ex = atual[0] - ((atual[0] - anterior[0]) / antes) * raio;
-      const ey = atual[1] - ((atual[1] - anterior[1]) / antes) * raio;
-      const sx = atual[0] + ((seguinte[0] - atual[0]) / depois) * raio;
-      const sy = atual[1] + ((seguinte[1] - atual[1]) / depois) * raio;
-      d += ' L' + ex + ' ' + ey + ' Q' + atual[0] + ' ' + atual[1] + ' ' + sx + ' ' + sy;
+      d += curvaDoCanto(pontos[i], cantoRedondo(pontos[i - 1], pontos[i], pontos[i + 1], CURVA));
     }
     const ultimo = pontos[pontos.length - 1];
     return d + ' L' + ultimo[0] + ' ' + ultimo[1];
@@ -293,7 +285,7 @@
       };
     });
     const tipos = Object.keys(dados.tipos)
-      .filter((chave) => dados.tipos[chave].legenda !== false)
+      .filter((chave) => !dados.tipos[chave].semLegenda)
       .map((chave) => {
         const tipo = dados.tipos[chave];
         return {
@@ -320,7 +312,7 @@
 
   // Desenha o organograma
   NLK.criarOrganograma = function (contentor, dados, opcoes) { // é preciso se odiar muito para fazer um ornograma por javascript
-    const interativo = !opcoes || opcoes.interativo !== false; // dito isto é hora de dormir, assinado, eu 21/10/26 às 22:51
+    const { interativo = true } = opcoes || {}; // dito isto é hora de dormir, assinado, eu 21/10/26 às 22:51
 
     const porId = {};
     dados.caixas.forEach((caixa) => {

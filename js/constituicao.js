@@ -21,7 +21,6 @@
 
   // ecrã estreito: ficha em gaveta
   const gaveta = window.matchMedia('(max-width: 720px)');
-  const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   // rato, foco (teclado) e fixada (clique)
   const estado = { rato: null, foco: null, fixada: null };
@@ -32,18 +31,6 @@
   function idDe(alvo) {
     const caixa = alvo && alvo.closest ? alvo.closest('[data-caixa]') : null;
     return caixa ? caixa.getAttribute('data-caixa') : null;
-  }
-
-  function iconeFechar() {
-    return NLK.criarSvg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', focusable: 'false' }, [
-      NLK.criarSvg('path', {
-        d: 'M6 6l12 12M18 6L6 18',
-        fill: 'none',
-        stroke: 'currentColor',
-        'stroke-width': '2.2',
-        'stroke-linecap': 'round',
-      }),
-    ]);
   }
 
   // caixas ligadas a esta por um fio
@@ -63,7 +50,7 @@
     ficha.textContent = '';
     ficha.className = 'org-ficha org-ficha-' + caixa.grupo + (fixada ? ' fixada' : '');
     ficha.appendChild(
-      NLK.criar('button', { class: 'org-ficha-fechar', type: 'button', 'aria-label': 'Fechar' }, [iconeFechar()])
+      NLK.criar('button', { class: 'org-ficha-fechar', type: 'button', 'aria-label': 'Fechar' }, [NLK.criarIconeFechar()])
     );
     ficha.appendChild(NLK.criar('p', { class: 'org-ficha-grupo' }, [dados.grupos[caixa.grupo].nome]));
     ficha.appendChild(NLK.criar('p', { class: 'org-ficha-titulo' }, [caixa.nome]));
@@ -147,18 +134,6 @@
     ficha.style.top = melhor.topo - caixaQuadro.top + 'px';
   }
 
-  // gaveta tapou a caixa: a página sobe
-  function garantirVisivel(id) {
-    const caixa = organograma.fundos[id].getBoundingClientRect();
-    const topoGaveta = ficha.getBoundingClientRect().top;
-    if (caixa.bottom > topoGaveta - 12) {
-      window.scrollBy({
-        top: caixa.bottom - topoGaveta + 24,
-        behavior: semMovimento.matches ? 'auto' : 'smooth',
-      });
-    }
-  }
-
   // Estado
 
   function aplicar() {
@@ -169,7 +144,7 @@
     Object.keys(organograma.caixas).forEach((chave) => {
       const caixa = organograma.caixas[chave];
       caixa.classList.toggle('ativa', chave === id);
-      caixa.classList.toggle('vizinha', vizinhas.indexOf(chave) >= 0);
+      caixa.classList.toggle('vizinha', vizinhas.includes(chave));
       caixa.setAttribute('aria-pressed', chave === estado.fixada ? 'true' : 'false');
       if (chave === id) caixa.setAttribute('aria-describedby', 'org-ficha');
       else caixa.removeAttribute('aria-describedby');
@@ -206,7 +181,7 @@
     const fixar = estado.fixada !== id;
     estado.fixada = fixar ? id : null;
     aplicar();
-    if (fixar && gaveta.matches) garantirVisivel(id);
+    if (fixar && gaveta.matches) NLK.rolarAteVisivel(organograma.fundos[id], ficha);
     if (fixar && porTeclado) {
       origemDoFoco = organograma.caixas[id];
       ficha.tabIndex = -1;

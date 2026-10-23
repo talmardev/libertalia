@@ -14,7 +14,7 @@
 
   // anos da cadeia raiz até pessoa, ou null
   function descida(raiz, pessoa) {
-    if (pessoa.pais.indexOf(raiz) >= 0) return [pessoa.nasc];
+    if (pessoa.pais.includes(raiz)) return [pessoa.nasc];
     for (let i = 0; i < pessoa.pais.length; i += 1) {
       const acima = descida(raiz, pessoa.pais[i]);
       if (acima) return acima.concat(pessoa.nasc);
@@ -35,7 +35,7 @@
     const irmaos = [];
     pessoa.pais.forEach((pai) => {
       pai.filhos.forEach((filho) => {
-        if (filho !== pessoa && irmaos.indexOf(filho) < 0) irmaos.push(filho);
+        if (filho !== pessoa && !irmaos.includes(filho)) irmaos.push(filho);
       });
     });
     return irmaos;
@@ -58,11 +58,11 @@
     }
 
     // consorte do Rei (b)
-    if (rei.conjuges.indexOf(pessoa) >= 0) return { chave: [2], regra: 'consorte-do-rei' };
+    if (rei.conjuges.includes(pessoa)) return { chave: [2], regra: 'consorte-do-rei' };
 
     const viaParceiro = descidaDoParceiro(rei, pessoa);
     if (viaParceiro) {
-      const doHerdeiro = herdeiro !== null && pessoa.conjuges.indexOf(herdeiro) >= 0;
+      const doHerdeiro = herdeiro !== null && pessoa.conjuges.includes(herdeiro);
       // parceiros dos descendentes
       return { chave: [3].concat(viaParceiro), regra: doHerdeiro ? 'consorte-do-herdeiro' : 'parceiro-de-descendente' };
     }
@@ -75,7 +75,7 @@
       if (pessoa === irmao) return { chave: base.concat(0), regra: 'irmao-do-rei' };
       const filhos = descida(irmao, pessoa);
       if (filhos) return { chave: base.concat(1, filhos), regra: 'ramo-colateral' };
-      if (irmao.conjuges.indexOf(pessoa) >= 0) return { chave: base.concat(2), regra: 'ramo-colateral' };
+      if (irmao.conjuges.includes(pessoa)) return { chave: base.concat(2), regra: 'ramo-colateral' };
       const parceiro = descidaDoParceiro(irmao, pessoa);
       if (parceiro) return { chave: base.concat(3, parceiro), regra: 'ramo-colateral' };
     }
@@ -119,7 +119,7 @@
     const escolhidos = permanentes.slice();
     let adultos = 0;
     linha.forEach((pessoa) => {
-      if (permanentes.indexOf(pessoa) >= 0 || adultos >= CONSELHEIROS_DA_LINHA) return;
+      if (permanentes.includes(pessoa) || adultos >= CONSELHEIROS_DA_LINHA) return;
       if (NLK.idadeDe(pessoa, ano) >= MAIORIDADE) {
         escolhidos.push(pessoa);
         adultos += 1;
@@ -245,7 +245,7 @@
     if (pedido.tipo === 'nascimento') {
       // pais: o casal do membro, ou só ele
       const uniao =
-        copia.unioes.find((u) => u.conjuges.length === 2 && u.conjuges.indexOf(pedido.membro) >= 0) ||
+        copia.unioes.find((u) => u.conjuges.length === 2 && u.conjuges.includes(pedido.membro)) ||
         copia.unioes.find((u) => u.conjuges.length === 1 && u.conjuges[0] === pedido.membro);
       if (uniao) uniao.filhos = (uniao.filhos || []).concat(ID_SIMULADO);
       else copia.unioes.push({ conjuges: [pedido.membro], filhos: [ID_SIMULADO] });
@@ -261,18 +261,18 @@
     const linha = linhaBase.slice();
     linha.splice(indice, 0, novo);
     const conselheiros = conselheirosDaLinha(familia, linha, pedido.ano);
-    const conselheiro = conselheiros.indexOf(novo) >= 0;
+    const conselheiro = conselheiros.includes(novo);
     const menor = NLK.idadeDe(novo, pedido.ano) < MAIORIDADE;
     // quem está à frente (sem Rei nem Rainha)
     const permanentes = permanentesDe(familia);
-    const aFrente = linha.slice(0, indice).filter((pessoa) => permanentes.indexOf(pessoa) < 0).length;
+    const aFrente = linha.slice(0, indice).filter((pessoa) => !permanentes.includes(pessoa)).length;
 
     // grupo igual ao de quem fica antes
     const grupoDe = {};
     familia.sucessao.grupos.forEach((grupo, i) => grupo.pessoas.forEach((pessoa) => { grupoDe[pessoa.id] = i; }));
     grupoDe[ID_SIMULADO] = indice > 0 ? grupoDe[linha[indice - 1].id] : 0;
     const vistas = linha.map((pessoa, i) =>
-      Object.assign({}, pessoa, { posicao: i + 1, ce: conselheiros.indexOf(pessoa) >= 0 })
+      Object.assign({}, pessoa, { posicao: i + 1, ce: conselheiros.includes(pessoa) })
     );
     const grupos = familia.sucessao.grupos.map((grupo, i) => ({
       titulo: grupo.titulo,
@@ -295,8 +295,8 @@
       parentesco: parentescoComORei(familia, novo, membro),
       // quem desce e quem entra ou sai
       desceram: linhaBase.slice(indice),
-      perdem: linhaBase.filter((pessoa) => pessoa.ce && conselheiros.indexOf(pessoa) < 0),
-      ganham: linhaBase.filter((pessoa) => !pessoa.ce && conselheiros.indexOf(pessoa) >= 0),
+      perdem: linhaBase.filter((pessoa) => pessoa.ce && !conselheiros.includes(pessoa)),
+      ganham: linhaBase.filter((pessoa) => !pessoa.ce && conselheiros.includes(pessoa)),
       sucessao: { rei: Object.assign({}, familia.sucessao.rei, { ce: true }), grupos },
     };
   }

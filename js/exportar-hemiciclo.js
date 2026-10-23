@@ -15,7 +15,7 @@
 
   const tela = document.createElement('canvas').getContext('2d');
 
-  const texto = (conteudo, negrito) => ({ tipo: 'texto', conteudo, negrito: negrito === true });
+  const texto = (conteudo, negrito = false) => ({ tipo: 'texto', conteudo, negrito });
   const bolinha = (cor) => ({ tipo: 'bolinha', cor });
   const amostra = () => ({ tipo: 'amostra' });
   const folga = (largura) => ({ tipo: 'folga', largura });
@@ -23,6 +23,26 @@
   function medirTexto(conteudo, peso, tamanho, fonte) {
     tela.font = peso + ' ' + tamanho + 'px ' + fonte;
     return tela.measureText(conteudo).width;
+  }
+
+  // tipos de letra da página
+  function fontes() {
+    return {
+      fonte: window.getComputedStyle(document.body).fontFamily,
+      fonteTitulo: window.getComputedStyle(document.querySelector('.cartao-titulo')).fontFamily,
+    };
+  }
+
+  // bolinha da cor dada, com contorno suave
+  function desenharBolinha(cx, cy, diametro, cor) {
+    return NLK.criarSvg('circle', {
+      cx,
+      cy,
+      r: diametro / 2,
+      fill: cor,
+      stroke: 'rgba(16, 27, 61, 0.25)',
+      'stroke-width': 1,
+    });
   }
 
   function larguraDe(parte, fonte) {
@@ -74,16 +94,7 @@
               )
             );
           } else if (parte.tipo === 'bolinha') {
-            destino.appendChild(
-              NLK.criarSvg('circle', {
-                cx: x + DIAMETRO / 2,
-                cy: y,
-                r: DIAMETRO / 2,
-                fill: parte.cor,
-                stroke: 'rgba(16, 27, 61, 0.25)',
-                'stroke-width': 1,
-              })
-            );
+            destino.appendChild(desenharBolinha(x + DIAMETRO / 2, y, DIAMETRO, parte.cor));
           } else if (parte.tipo === 'amostra') {
             destino.appendChild(
               NLK.criarSvg('rect', {
@@ -211,8 +222,7 @@
   }
 
   NLK.descarregarHemiciclo = function (resumo) {
-    const fonte = window.getComputedStyle(document.body).fontFamily;
-    const fonteTitulo = window.getComputedStyle(document.querySelector('.cartao-titulo')).fontFamily;
+    const { fonte, fonteTitulo } = fontes();
     const hemiciclo = prepararHemiciclo(NLK.dadosDoHemiciclo(resumo), resumo.governo ? 12 : 40);
 
     // Hemiciclo aninhado, por baixo do título.
@@ -258,6 +268,8 @@
     COR_FORTE,
     COR_TEXTO,
     medirTexto,
+    fontes,
+    desenharBolinha,
     preparar: prepararHemiciclo,
     camadas: camadasDoHemiciclo,
     criarRaiz,

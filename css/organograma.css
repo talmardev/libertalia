@@ -6,7 +6,6 @@
 
 .org-rolagem {
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
   scrollbar-color: #c9d0e6 transparent;
 }

@@ -179,7 +179,7 @@
 
   // Desenha a árvore (interativa por omissão)
   NLK.criarArvore = function (contentor, familia, opcoes) {
-    const interativa = !opcoes || opcoes.interativa !== false;
+    const { interativa = true } = opcoes || {};
 
     const esquerda = Math.min(...familia.pessoas.map((p) => p.x)) - LARGURA / 2 - MARGEM;
     const direita = Math.max(...familia.pessoas.map((p) => p.x)) + LARGURA / 2 + MARGEM;

@@ -9,7 +9,7 @@ window.NLK = window.NLK || {};
   const PROPOSTA = /^([IVXLCDM]+)\.(\d+)\.(\d+)$/;
   const CODIGOS = { 'a favor': 'F', favor: 'F', contra: 'C', abst: 'A', abstencao: 'A' };
 
-  const tem = (objeto, chave) => Object.prototype.hasOwnProperty.call(objeto, chave);
+  const { tem } = NLK;
 
   // linhas de cima: uma coluna por proposta
   function encontrarLinhas(topo, cRotulo) {
@@ -110,8 +110,8 @@ window.NLK = window.NLK || {};
       return [];
     }
     const cRotulo = linhaDosIds.findIndex((c, k) => k < primeira && c.trim() === '#');
-    const L = encontrarLinhas(topo, cRotulo);
-    if (!L.titulo) {
+    const cima = encontrarLinhas(topo, cRotulo);
+    if (!cima.titulo) {
       avisos.avisar(ficheiro + ': não encontro a linha «Titulo»; sem votações.');
       return [];
     }
@@ -119,12 +119,12 @@ window.NLK = window.NLK || {};
 
     const votacoes = [];
     const idsVistos = new Set();
-    const largura = Math.max.apply(null, linhas.map((l) => l.length));
+    const largura = Math.max(...linhas.map((l) => l.length));
     for (let j = primeira; j < largura; j += 1) {
-      const titulo = texto(L.titulo, j);
+      const titulo = texto(cima.titulo, j);
       if (titulo === '') {
         // coluna-modelo ao fundo: só avisa se tiver votos
-        if (grelha.some(({ linha }) => ['', 'n/a'].indexOf(simplificar(celula(linha, j))) < 0)) {
+        if (grelha.some(({ linha }) => !['', 'n/a'].includes(simplificar(celula(linha, j))))) {
           avisos.avisar(ficheiro + ': a coluna ' + letraDaColuna(j) + ' tem votos mas não tem título (ignorada).');
         }
         continue;
@@ -142,18 +142,18 @@ window.NLK = window.NLK || {};
         continue;
       }
       idsVistos.add(id);
-      if (idsDasLegislaturas.indexOf(legislatura) < 0) {
+      if (!idsDasLegislaturas.includes(legislatura)) {
         avisos.avisar('Proposta ' + id + ': a legislatura ' + legislatura + ' não tem deputados nas alocações (ignorada).');
         continue;
       }
-      if (L.legislatura && celula(L.legislatura, j).toUpperCase() !== legislatura) {
-        avisos.avisar('Proposta ' + id + ': a linha Legislatura diz «' + celula(L.legislatura, j) + '».');
+      if (cima.legislatura && celula(cima.legislatura, j).toUpperCase() !== legislatura) {
+        avisos.avisar('Proposta ' + id + ': a linha Legislatura diz «' + celula(cima.legislatura, j) + '».');
       }
-      if (L.votacao && celula(L.votacao, j) !== partes[2]) {
-        avisos.avisar('Proposta ' + id + ': a linha Votação diz «' + celula(L.votacao, j) + '».');
+      if (cima.votacao && celula(cima.votacao, j) !== partes[2]) {
+        avisos.avisar('Proposta ' + id + ': a linha Votação diz «' + celula(cima.votacao, j) + '».');
       }
-      if (L.proposta && celula(L.proposta, j) !== partes[3]) {
-        avisos.avisar('Proposta ' + id + ': a linha Proposta diz «' + celula(L.proposta, j) + '».');
+      if (cima.proposta && celula(cima.proposta, j) !== partes[3]) {
+        avisos.avisar('Proposta ' + id + ': a linha Proposta diz «' + celula(cima.proposta, j) + '».');
       }
 
       const { votos, total } = lerVotos(grelha, j, id, legislatura, ficheiro, avisos);
@@ -162,22 +162,22 @@ window.NLK = window.NLK || {};
 
       // totais da folha contra os dos partidos
       [['favor', 'F', 'A FAVOR'], ['contra', 'C', 'CONTRA'], ['abst', 'A', 'ABST']].forEach(([chave, codigo, nome]) => {
-        if (!L[chave]) return;
-        const esperado = inteiroDaCelula(L[chave], j, ficheiro, avisos);
+        if (!cima[chave]) return;
+        const esperado = inteiroDaCelula(cima[chave], j, ficheiro, avisos);
         if (esperado !== total[codigo]) {
           avisos.avisar('Proposta ' + id + ': ' + nome + ' soma ' + total[codigo] + ' nos partidos e a folha diz ' + esperado + '.');
         }
       });
       // grelha incompleta: o aviso do partido chega
-      const conferirFaltam = faltantes === 0 && L.faltam && celula(L.faltam, j) !== '';
-      if (conferirFaltam && inteiroDaCelula(L.faltam, j, ficheiro, avisos) !== faltam) {
-        avisos.avisar('Proposta ' + id + ': faltam ' + faltam + ' nos partidos e a folha diz ' + celula(L.faltam, j) + '.');
+      const conferirFaltam = faltantes === 0 && cima.faltam && celula(cima.faltam, j) !== '';
+      if (conferirFaltam && inteiroDaCelula(cima.faltam, j, ficheiro, avisos) !== faltam) {
+        avisos.avisar('Proposta ' + id + ': faltam ' + faltam + ' nos partidos e a folha diz ' + celula(cima.faltam, j) + '.');
       }
 
       // o resultado vem da folha
-      let resultado = simplificar(celula(L.resultado, j)).toUpperCase();
+      let resultado = simplificar(celula(cima.resultado, j)).toUpperCase();
       if (resultado !== '' && resultado !== 'APROVADA' && resultado !== 'REJEITADA') {
-        avisos.avisar('Proposta ' + id + ': o resultado «' + celula(L.resultado, j) + '» não é APROVADA nem REJEITADA (ignorado).');
+        avisos.avisar('Proposta ' + id + ': o resultado «' + celula(cima.resultado, j) + '» não é APROVADA nem REJEITADA (ignorado).');
         resultado = '';
       }
       if (resultado !== '' && total.F + total.C + total.A > 0) {
@@ -193,10 +193,10 @@ window.NLK = window.NLK || {};
         votacao: Number(partes[2]),
         proposta: Number(partes[3]),
         titulo,
-        proponente: texto(L.proponente, j),
-        alianca: texto(L.familia, j) === '0' ? '' : texto(L.familia, j),
+        proponente: texto(cima.proponente, j),
+        alianca: texto(cima.familia, j) === '0' ? '' : texto(cima.familia, j),
         resultado,
-        descricao: semTravessoes(((L.descricao && L.descricao[j]) || '').replace(/\r\n?/g, '\n').trim()),
+        descricao: semTravessoes(((cima.descricao && cima.descricao[j]) || '').replace(/\r\n?/g, '\n').trim()),
         votos,
       });
     }

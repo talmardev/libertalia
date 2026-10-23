@@ -2,6 +2,7 @@
 
 window.NLK = window.NLK || {};
 
+// Criar elementos e funções comuns às páginas
 (function (NLK) {
   const NS_SVG = 'http://www.w3.org/2000/svg';
 
@@ -25,6 +26,81 @@ window.NLK = window.NLK || {};
 
   NLK.criarSvg = (etiqueta, atributos, filhos) =>
     preencher(document.createElementNS(NS_SVG, etiqueta), atributos, filhos);
+
+  // ícone de traço, na cor do texto
+  NLK.criarIcone = (desenho, espessura = '2.2', juncao = null) =>
+    NLK.criarSvg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', focusable: 'false' }, [
+      NLK.criarSvg('path', {
+        d: desenho,
+        fill: 'none',
+        stroke: 'currentColor',
+        'stroke-width': espessura,
+        'stroke-linecap': 'round',
+        'stroke-linejoin': juncao,
+      }),
+    ]);
+
+  // cruz de fechar
+  NLK.criarIconeFechar = () => NLK.criarIcone('M6 6l12 12M18 6L6 18');
+
+  // bolinha com a cor dada
+  NLK.criarBolinha = (cor) => NLK.criar('span', { class: 'bolinha', estilo: { backgroundColor: cor } });
+
+  // botões redondos de escolha única
+  NLK.criarChips = (contentor, nome, itens, aoMudar) => {
+    contentor.textContent = '';
+    return itens.map((item, indice) => {
+      const entrada = NLK.criar('input', { type: 'radio', name: nome, value: item.id });
+      entrada.addEventListener('change', () => aoMudar(item, indice));
+      contentor.appendChild(NLK.criar('label', { class: 'chip' }, [entrada, NLK.criar('span', {}, [item.texto])]));
+      return entrada;
+    });
+  };
+
+  // mantém a escolha visível no seletor
+  NLK.centrarChip = (contentor, entrada) => {
+    if (contentor.scrollWidth <= contentor.clientWidth) return;
+    const chip = entrada.parentElement;
+    contentor.scrollLeft = chip.offsetLeft - (contentor.clientWidth - chip.offsetWidth) / 2;
+  };
+
+  // a gaveta tapou o elemento: a página sobe
+  NLK.rolarAteVisivel = (elemento, gaveta) => {
+    const caixa = elemento.getBoundingClientRect();
+    const topoGaveta = gaveta.getBoundingClientRect().top;
+    if (caixa.bottom <= topoGaveta - 12) return;
+    window.scrollBy({
+      top: caixa.bottom - topoGaveta + 24,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    });
+  };
+
+  // limita o valor ao intervalo
+  NLK.limitar = (valor, minimo, maximo) => Math.min(maximo, Math.max(minimo, valor));
+
+  // espaço fixo: não deixa quebrar a linha
+  NLK.ESPACO_FIXO = String.fromCharCode(160);
+
+  // propriedade do próprio objeto
+  NLK.tem = (objeto, chave) => Object.prototype.hasOwnProperty.call(objeto, chave);
+
+  // endereço partilhável, sem recarregar a página
+  NLK.guardarEndereco = (texto) => {
+    try {
+      history.replaceState(null, '', '#' + texto);
+    } catch (erro) {
+      // file:// pode não deixar mudar o endereço
+    }
+  };
+
+  // endereço atual em minúsculas, ou vazio
+  NLK.lerEndereco = () => {
+    try {
+      return decodeURIComponent(location.hash.replace(/^#/, '')).toLowerCase();
+    } catch (erro) {
+      return '';
+    }
+  };
 
   const formatoInteiro = new Intl.NumberFormat('pt-PT');
   const formatoDecimal = new Intl.NumberFormat('pt-PT', {
@@ -55,11 +131,7 @@ window.NLK = window.NLK || {};
 
   // Ano do relógio, nunca abaixo do mínimo
   NLK.anoAtual = () => {
-    try {
-      const ano = new Date().getFullYear();
-      return Number.isFinite(ano) ? Math.max(NLK.ANO_MINIMO, ano) : NLK.ANO_MINIMO;
-    } catch (erro) {
-      return NLK.ANO_MINIMO;
-    }
+    const ano = new Date().getFullYear();
+    return Number.isFinite(ano) ? Math.max(NLK.ANO_MINIMO, ano) : NLK.ANO_MINIMO;
   };
 })(window.NLK);

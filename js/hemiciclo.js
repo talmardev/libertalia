@@ -2,6 +2,7 @@
 
 window.NLK = window.NLK || {};
 
+// Hemiciclo: geometria e desenho em SVG
 (function (NLK) {
   const PI = Math.PI;
   const PREENCHIMENTO = 0.43; // Raio do lugar face ao espaço
@@ -14,10 +15,7 @@ window.NLK = window.NLK || {};
   const PASSOS_ALISAMENTO = 62;
   const FORCA_ALISAMENTO = 0.6;
   const DISTANCIA_PONTOS = 1 / 6;
-
-  function limitar(valor, minimo, maximo) {
-    return Math.min(maximo, Math.max(minimo, valor));
-  }
+  const { limitar } = NLK;
 
   // Arranque e chegada suaves, de 0 a 1.
   function suavizar(t) {
@@ -299,7 +297,7 @@ window.NLK = window.NLK || {};
       pontoPolar(g, raioInterior, cortes[primeira]),
       pontoPolar(g, g.raiosLinhas[primeira], cortes[primeira]),
     ];
-    for (let i = primeira; i < ultima; i += 1) troco(i).forEach((p) => pontos.push(p));
+    for (let i = primeira; i < ultima; i += 1) pontos.push(...troco(i));
     pontos.push(pontoPolar(g, raioExterior, cortes[ultima]));
     return {
       pontos,
@@ -314,8 +312,8 @@ window.NLK = window.NLK || {};
   function calcularRecinto(g, de, ate) {
     if (g.raiosLinhas.length === 0 || de >= ate) return [];
     const filas = g.lugares.slice(de, ate).map((lugar) => lugar.linha);
-    const primeira = Math.min.apply(null, filas);
-    const ultima = Math.max.apply(null, filas);
+    const primeira = Math.min(...filas);
+    const ultima = Math.max(...filas);
 
     // Só as pontas levam folga
     const folga = folgaRecinto(g);
@@ -327,9 +325,9 @@ window.NLK = window.NLK || {};
     const direita = calcularLado(g, ate, primeira, ultima, folgas);
 
     const pontos = esquerda.pontos.slice();
-    arco(g, esquerda.raioExterior, esquerda.anguloExterior, direita.anguloExterior).forEach((p) => pontos.push(p));
-    direita.pontos.slice().reverse().forEach((p) => pontos.push(p));
-    arco(g, esquerda.raioInterior, direita.anguloInterior, esquerda.anguloInterior).forEach((p) => pontos.push(p));
+    pontos.push(...arco(g, esquerda.raioExterior, esquerda.anguloExterior, direita.anguloExterior));
+    pontos.push(...direita.pontos.slice().reverse());
+    pontos.push(...arco(g, esquerda.raioInterior, direita.anguloInterior, esquerda.anguloInterior));
     return alisar(g, pontos, true);
   }
 
@@ -384,6 +382,8 @@ window.NLK = window.NLK || {};
     let circulos = {};
     let tamanhos = null; // tamanhos máximos do texto do centro, em pixéis
 
+    const larguraDoContentor = () => Math.floor(contentor.getBoundingClientRect().width);
+
     function grupoPorId(id) {
       return dados.grupos.find((g) => g.id === id) || null;
     }
@@ -395,7 +395,7 @@ window.NLK = window.NLK || {};
       let seguido = false;
       dados.grupos.forEach((grupo) => {
         const fim = inicio + grupo.lugares;
-        const doGoverno = dados.governo.indexOf(grupo.id) >= 0;
+        const doGoverno = dados.governo.includes(grupo.id);
         if (doGoverno && seguido) blocos[blocos.length - 1].ate = fim;
         else if (doGoverno) blocos.push({ de: inicio, ate: fim });
         seguido = doGoverno;
@@ -455,7 +455,7 @@ window.NLK = window.NLK || {};
 
     function aplicarDestaque() {
       Object.keys(circulos).forEach((id) => {
-        const destacado = destaque.indexOf(id) >= 0;
+        const destacado = destaque.includes(id);
         circulos[id].forEach((c) => c.classList.toggle('destaque', destacado));
       });
       svg.classList.toggle('com-destaque', destaque.length > 0);
@@ -469,7 +469,7 @@ window.NLK = window.NLK || {};
     }
 
     function desenhar() {
-      const largura = Math.floor(contentor.getBoundingClientRect().width);
+      const largura = larguraDoContentor();
       if (!dados) return;
       // Escondido: desenha quando tiver largura
       if (largura < 40) {
@@ -552,8 +552,7 @@ window.NLK = window.NLK || {};
     }
 
     new ResizeObserver(() => {
-      const largura = Math.floor(contentor.getBoundingClientRect().width);
-      if (largura !== larguraDesenhada) desenhar();
+      if (larguraDoContentor() !== larguraDesenhada) desenhar();
     }).observe(contentor);
 
     return {

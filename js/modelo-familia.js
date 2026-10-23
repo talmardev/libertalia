@@ -67,7 +67,7 @@
       const pessoa = obter(entrada.pessoa);
       pessoa.posicao = entrada.posicao;
       pessoa.ce = entrada.ce;
-      pessoa.ultimo = entrada.ultimo === true;
+      pessoa.ultimo = Boolean(entrada.ultimo);
       if (entrada.posicao === null) {
         sucessao.rei = pessoa;
       } else {
@@ -87,7 +87,7 @@
       // Príncipe da Herança: filho mais velho do herdeiro
       if (pessoa.pais.some((pai) => pai.posicao === 1 && maisVelho(pai.filhos) === pessoa)) papeis.push('heranca');
       papeis.push('principe');
-      pessoa.papel = ORDEM_TITULOS.find((papel) => papeis.indexOf(papel) >= 0);
+      pessoa.papel = ORDEM_TITULOS.find((papel) => papeis.includes(papel));
       pessoa.titulo =
         TITULOS[pessoa.papel][pessoa.sexo] + (pessoa.papel === 'monarca' ? ' ' + pessoa.reinado.nome : '');
     });

@@ -68,7 +68,7 @@ NLK.dadosOrganograma = {
     },
   ],
 
-  // legenda: ligacoes com legenda false ficam de fora
+  // semLegenda: o tipo não aparece na legenda
   tipos: {
     elege: { nome: 'Elege ou aprova' },
     nomeia: { nome: 'Nomeia' },
@@ -76,7 +76,7 @@ NLK.dadosOrganograma = {
     fiscaliza: { nome: 'Fiscaliza ou sanciona', tracejado: '7 5' },
     rei: { nome: 'Competência do Rei' },
     liga: { nome: 'Liga', tracejado: '3 4', semSeta: true },
-    pertence: { nome: 'Pertence', legenda: false, semSeta: true },
+    pertence: { nome: 'Pertence', semLegenda: true, semSeta: true },
   },
 
   caixas: [

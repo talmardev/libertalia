@@ -1,5 +1,6 @@
 'use strict';
 
+// Rodapé com logótipos e ligações externas
 (function (NLK) {
   // logótipos, da esquerda para a direita
   const LOGOTIPOS = [

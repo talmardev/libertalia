@@ -6,6 +6,7 @@ window.NLK = window.NLK || {};
 (function (NLK) {
   const SEPARADORES = [',', ';', '\t'];
   const LINHAS_DE_AMOSTRA = 10;
+  const TOTAL = /^(total|totais|soma)$/;
   // caracteres por código: o ficheiro não os mostra
   const CARACTER = (codigo) => String.fromCharCode(codigo);
   const MARCAS = new RegExp('[' + CARACTER(0x300) + '-' + CARACTER(0x36f) + ']', 'g');
@@ -42,9 +43,9 @@ window.NLK = window.NLK || {};
       if (c === '"') entreAspas = !entreAspas;
       else if (entreAspas) continue;
       else if (c === '\n') linhas += 1;
-      else if (SEPARADORES.indexOf(c) >= 0) contagens[SEPARADORES.indexOf(c)] += 1;
+      else if (SEPARADORES.includes(c)) contagens[SEPARADORES.indexOf(c)] += 1;
     }
-    const maximo = Math.max.apply(null, contagens);
+    const maximo = Math.max(...contagens);
     return maximo === 0 ? SEPARADORES[0] : SEPARADORES[contagens.indexOf(maximo)];
   }
 
@@ -122,6 +123,11 @@ window.NLK = window.NLK || {};
     return String(texto).normalize('NFD').replace(MARCAS, '').toLowerCase().trim();
   }
 
+  // linha de total (Total, Totais ou Soma)
+  function eTotal(texto) {
+    return TOTAL.test(simplificar(texto));
+  }
+
   // troca travessões por um hífen
   function semTravessoes(texto) {
     return texto.replace(TRAVESSOES, '-').replace(/-{2,}/g, '-');
@@ -149,7 +155,7 @@ window.NLK = window.NLK || {};
   // a linha tem todas estas colunas?
   function temColunas(linha, rotulos) {
     const celulas = linha.map(simplificar);
-    return rotulos.every((rotulo) => celulas.indexOf(rotulo) >= 0);
+    return rotulos.every((rotulo) => celulas.includes(rotulo));
   }
 
   // descarrega um CSV como texto
@@ -173,7 +179,7 @@ window.NLK = window.NLK || {};
       lista,
       notas,
       avisar(mensagem) {
-        if (lista.indexOf(mensagem) < 0) lista.push(mensagem);
+        if (!lista.includes(mensagem)) lista.push(mensagem);
       },
       anotar(mensagem) {
         notas.push(mensagem);
@@ -192,6 +198,7 @@ window.NLK = window.NLK || {};
     letraDaColuna,
     referencia,
     simplificar,
+    eTotal,
     semTravessoes,
     erroDeDados,
   };

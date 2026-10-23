@@ -49,9 +49,7 @@
   let anunciadas = [];
   let iniciado = false;
 
-  function limitar(valor, minimo, maximo) {
-    return Math.min(maximo, Math.max(minimo, valor));
-  }
+  const { limitar } = NLK;
 
   // Arranque e chegada suaves.
   function suavizar(p) {

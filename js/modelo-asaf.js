@@ -4,8 +4,7 @@ window.NLK = window.NLK || {};
 
 // Modelo da ASAF: dados e contas das vistas
 (function (NLK) {
-  const { coresDosVotos, corFalta } = NLK.configuracao.asaf;
-  const COR_FALTA = corFalta;
+  const { coresDosVotos, corFalta: COR_FALTA } = NLK.configuracao.asaf;
 
   // votos pela ordem da legenda (código dos dados)
   NLK.votosAsaf = [
@@ -177,7 +176,6 @@ window.NLK = window.NLK || {};
   };
 
   const ROTULOS_ESTADO = { aprovada: 'Aprovada', rejeitada: 'Rejeitada', 'em-curso': 'Em curso' };
-  const ESPACO_FIXO = String.fromCharCode(160);
 
   // textos partilhados pela página e pela imagem
 
@@ -195,7 +193,7 @@ window.NLK = window.NLK || {};
       texto =
         t.faltam === t.total
           ? 'Ainda ninguém votou.'
-          : 'Faltam votar ' + NLK.formatarInteiro(t.faltam) + ESPACO_FIXO + (t.faltam === 1 ? 'deputado' : 'deputados') + '.';
+          : 'Faltam votar ' + NLK.formatarInteiro(t.faltam) + NLK.ESPACO_FIXO + (t.faltam === 1 ? 'deputado' : 'deputados') + '.';
       if (resumo.provisorio) texto += ' Por agora, a proposta está ' + resumo.provisorio + '.';
     } else {
       texto =
