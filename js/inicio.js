@@ -9,6 +9,10 @@
   const frases = Array.from(inicio.querySelectorAll('.inicio-frase'));
   const descer = inicio.querySelector('.inicio-descer');
 
+  // feriado: sem entrada, tudo já de pé
+  const semEntrada = Boolean(NLK.feriados && NLK.feriados.ativo);
+  if (semEntrada) inicio.classList.add('sem-entrada');
+
   function mostrarFrase(frase) {
     frase.classList.add('visivel');
   }
@@ -208,7 +212,7 @@
   }
 
   if (NLK.bandeiras) {
-    NLK.bandeiras.iniciar(eventos);
+    NLK.bandeiras.iniciar(eventos, { semEntrada });
   } else {
     frases.forEach(mostrarFrase);
     inicio.classList.add('pronto');

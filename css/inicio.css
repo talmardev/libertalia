@@ -55,6 +55,12 @@
   transform: none;
 }
 
+/* feriado: o lema aparece sem subir */
+.inicio.sem-entrada .inicio-frase-texto,
+.inicio.sem-entrada .inicio-descer {
+  transition: none;
+}
+
 /* Lugar onde as bandeiras ficam (medido por bandeiras.js). */
 .inicio-palco {
   flex: 1 1 auto;

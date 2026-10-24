@@ -102,6 +102,7 @@ window.NLK = window.NLK || {};
     }
   };
 
+  // tira ".html" do endereço mostrado no navegador
   if (location.protocol === 'http:' || location.protocol === 'https:') {
     const limpo = location.pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
     if (limpo !== location.pathname) {
