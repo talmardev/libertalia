@@ -102,6 +102,17 @@ window.NLK = window.NLK || {};
     }
   };
 
+  if (location.protocol === 'http:' || location.protocol === 'https:') {
+    const limpo = location.pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
+    if (limpo !== location.pathname) {
+      try {
+        history.replaceState(null, '', limpo + location.search + location.hash);
+      } catch (erro) {
+        // sem permissão: fica o endereço normal
+      }
+    }
+  }
+
   const formatoInteiro = new Intl.NumberFormat('pt-PT');
   const formatoDecimal = new Intl.NumberFormat('pt-PT', {
     minimumFractionDigits: 1,
