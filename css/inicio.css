@@ -414,8 +414,9 @@
   text-decoration: none;
 }
 
-/* Instrução pequena por cima da imagem. */
-.ligacao-dica {
+/* Instrução única, centrada por cima dos cartões. */
+.ligacoes-dica {
+  margin: 0 0 20px;
   color: #5a6482;
   font-size: 0.6875rem;
   font-weight: 700;
@@ -500,10 +501,6 @@
 }
 
 /* Lugar vazio: moldura tracejada e losango dourado */
-.ligacao-vazia .ligacao-dica {
-  display: none;
-}
-
 .ligacao-vazia .ligacao-imagem {
   border: 2px dashed #d6cfb8;
   background: rgba(255, 255, 255, 0.55);
@@ -549,12 +546,6 @@
   /* a ordem do HTML é a do ecrã */
   .ligacao-ativa {
     grid-column: auto;
-  }
-
-  /* instrução invisível mas com espaço, para alinhar */
-  .ligacao-vazia .ligacao-dica {
-    display: block;
-    visibility: hidden;
   }
 }
 
