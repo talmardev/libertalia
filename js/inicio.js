@@ -5,7 +5,7 @@
   const inicio = document.getElementById('inicio');
   if (!inicio) return;
 
-  const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const semMovimento = NLK.semMovimento();
   const frases = Array.from(inicio.querySelectorAll('.inicio-frase'));
   const descer = inicio.querySelector('.inicio-descer');
 
@@ -115,7 +115,7 @@
     const segundos = ultimoQuadro === null ? 1 / 60 : Math.min(agora - ultimoQuadro, 50) / 1000;
     ultimoQuadro = agora;
     const limite = VELOCIDADE_LENTA * segundos;
-    const passo = Math.max(-limite, Math.min(limite, pendente));
+    const passo = NLK.limitar(pendente, -limite, limite);
     pendente -= passo;
     // algo mexeu na página: segue a real
     if (Math.abs(window.scrollY - posicao) > 1.5) posicao = window.scrollY;
@@ -131,7 +131,7 @@
 
   // junta o pedido; a página segue devagar
   function acrescentar(pixeis) {
-    pendente = Math.max(-MAXIMO_PENDENTE, Math.min(MAXIMO_PENDENTE, pendente + pixeis * FATOR_LENTO));
+    pendente = NLK.limitar(pendente + pixeis * FATOR_LENTO, -MAXIMO_PENDENTE, MAXIMO_PENDENTE);
     if (quadroPedido) return;
     quadroPedido = true;
     posicao = window.scrollY;

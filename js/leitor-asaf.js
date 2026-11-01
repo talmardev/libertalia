@@ -4,7 +4,7 @@ window.NLK = window.NLK || {};
 
 // Leitor dos CSV da ASAF, com as validações
 (function (NLK) {
-  const { ler, celula, texto, inteiroDaCelula, temColunas, simplificar, eTotal, semTravessoes, erroDeDados } = NLK.csv;
+  const { ler, celula, texto, inteiroDaCelula, temColunas, colunaDe, simplificar, eTotal, semTravessoes, erroDeDados } = NLK.csv;
 
   const LEGISLATURA = /^([IVXLCDM]+)\s+Legislatura\b/i;
   const COR = /^#[0-9a-f]{6}$/i;
@@ -29,10 +29,9 @@ window.NLK = window.NLK || {};
     const iCabecalho = linhas.findIndex((l) => temColunas(l, ['nacao', 'partido', 'alianca']));
     if (iCabecalho < 0) throw erroDeDados(ficheiro + ': não encontro a linha de cabeçalho (Nação, Partido, Aliança...).');
     const cabecalho = linhas[iCabecalho];
-    const coluna = (rotulo) => cabecalho.findIndex((c) => simplificar(c) === rotulo);
-    const cNacao = coluna('nacao');
-    const cPartido = coluna('partido');
-    const cAlianca = coluna('alianca');
+    const cNacao = colunaDe(cabecalho, 'nacao');
+    const cPartido = colunaDe(cabecalho, 'partido');
+    const cAlianca = colunaDe(cabecalho, 'alianca');
 
     const legislaturas = [];
     legislaturasDoCabecalho(cabecalho).forEach((legislatura) => {
@@ -87,8 +86,8 @@ window.NLK = window.NLK || {};
       return vazio;
     }
     const cabecalho = linhas[iNacoes];
-    const cNome = cabecalho.findIndex((c) => simplificar(c) === 'nacao');
-    const cAtual = cabecalho.findIndex((c) => simplificar(c) === 'atual');
+    const cNome = colunaDe(cabecalho, 'nacao');
+    const cAtual = colunaDe(cabecalho, 'atual');
     const legislaturas = legislaturasDoCabecalho(cabecalho);
     const iAliancas = linhas.findIndex((l, i) => i > iNacoes && simplificar(celula(l, cNome)) === 'alianca');
 
@@ -141,10 +140,9 @@ window.NLK = window.NLK || {};
       return nacoes;
     }
     const cabecalho = linhas[iCabecalho];
-    const coluna = (rotulo) => cabecalho.findIndex((c) => simplificar(c) === rotulo);
-    const cNome = coluna('nacao');
-    const cInfluencia = coluna('influencia');
-    const cProporcional = coluna('proporcional');
+    const cNome = colunaDe(cabecalho, 'nacao');
+    const cInfluencia = colunaDe(cabecalho, 'influencia');
+    const cProporcional = colunaDe(cabecalho, 'proporcional');
     linhas.slice(iCabecalho + 1).forEach((l) => {
       const nome = texto(l, cNome);
       if (nome === '' || eTotal(nome)) return;

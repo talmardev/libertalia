@@ -4,10 +4,10 @@ window.NLK = window.NLK || {};
 
 // Leitor das votações da ASAF
 (function (NLK) {
-  const { ler, celula, texto, inteiroDaCelula, temColunas, letraDaColuna, referencia, simplificar, semTravessoes } = NLK.csv;
+  const { ler, celula, texto, inteiroDaCelula, temColunas, colunaDe, letraDaColuna, referencia, simplificar, semTravessoes } = NLK.csv;
 
   const PROPOSTA = /^([IVXLCDM]+)\.(\d+)\.(\d+)$/;
-  const CODIGOS = { 'a favor': 'F', favor: 'F', contra: 'C', abst: 'A', abstencao: 'A' };
+  const CODIGOS = { 'a favor': 'F', favor: 'F', contra: 'C', abst: 'A', abstencao: 'A', ausente: 'P', 'nao participou': 'P', 'n/p': 'P' };
 
   const { tem } = NLK;
 
@@ -64,7 +64,7 @@ window.NLK = window.NLK || {};
   // votos de uma proposta e totais
   function lerVotos(grelha, j, id, legislatura, ficheiro, avisos) {
     const votos = {};
-    const total = { F: 0, C: 0, A: 0 };
+    const total = { F: 0, C: 0, A: 0, P: 0 };
     grelha.forEach(({ linha, partido }) => {
       const valor = celula(linha, j);
       if (valor === '') return;
@@ -99,9 +99,8 @@ window.NLK = window.NLK || {};
       return [];
     }
     const cabecalhoDaGrelha = linhas[iGrelha];
-    const indice = (rotulo) => cabecalhoDaGrelha.findIndex((c) => simplificar(c) === rotulo);
-    const colunas = { nacao: indice('nacao'), partido: indice('partido') };
-    const primeira = Math.max(colunas.nacao, colunas.partido, indice('alianca'), indice('key')) + 1;
+    const colunas = { nacao: colunaDe(cabecalhoDaGrelha, 'nacao'), partido: colunaDe(cabecalhoDaGrelha, 'partido') };
+    const primeira = Math.max(colunas.nacao, colunas.partido, colunaDe(cabecalhoDaGrelha, 'alianca'), colunaDe(cabecalhoDaGrelha, 'key')) + 1;
 
     const topo = linhas.slice(0, iGrelha);
     const linhaDosIds = topo.find((l) => l.slice(0, primeira).some((c) => c.trim() === '#'));
@@ -158,7 +157,7 @@ window.NLK = window.NLK || {};
 
       const { votos, total } = lerVotos(grelha, j, id, legislatura, ficheiro, avisos);
       const lugares = partidos.reduce((soma, p) => soma + (p.lugares[legislatura] || 0), 0);
-      const faltam = lugares - total.F - total.C - total.A;
+      const faltam = lugares - total.F - total.C - total.A - total.P;
 
       // totais da folha contra os dos partidos
       [['favor', 'F', 'A FAVOR'], ['contra', 'C', 'CONTRA'], ['abst', 'A', 'ABST']].forEach(([chave, codigo, nome]) => {
@@ -170,8 +169,12 @@ window.NLK = window.NLK || {};
       });
       // grelha incompleta: o aviso do partido chega
       const conferirFaltam = faltantes === 0 && cima.faltam && celula(cima.faltam, j) !== '';
-      if (conferirFaltam && inteiroDaCelula(cima.faltam, j, ficheiro, avisos) !== faltam) {
-        avisos.avisar('Proposta ' + id + ': faltam ' + faltam + ' nos partidos e a folha diz ' + celula(cima.faltam, j) + '.');
+      // a folha pode contar os ausentes
+      if (conferirFaltam) {
+        const faltamDaFolha = inteiroDaCelula(cima.faltam, j, ficheiro, avisos);
+        if (faltamDaFolha !== faltam && faltamDaFolha !== faltam + total.P) {
+          avisos.avisar('Proposta ' + id + ': faltam ' + faltam + ' nos partidos e a folha diz ' + celula(cima.faltam, j) + '.');
+        }
       }
 
       // o resultado vem da folha

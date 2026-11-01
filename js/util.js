@@ -64,6 +64,9 @@ window.NLK = window.NLK || {};
     contentor.scrollLeft = chip.offsetLeft - (contentor.clientWidth - chip.offsetWidth) / 2;
   };
 
+  // quem pediu menos movimento no sistema
+  NLK.semMovimento = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   // a gaveta tapou o elemento: a página sobe
   NLK.rolarAteVisivel = (elemento, gaveta) => {
     const caixa = elemento.getBoundingClientRect();
@@ -71,7 +74,7 @@ window.NLK = window.NLK || {};
     if (caixa.bottom <= topoGaveta - 12) return;
     window.scrollBy({
       top: caixa.bottom - topoGaveta + 24,
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      behavior: NLK.semMovimento() ? 'auto' : 'smooth',
     });
   };
 

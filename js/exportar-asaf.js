@@ -15,6 +15,16 @@
   const ESPACAMENTO_SELO = 0.06; // em tamanhos da letra, como no CSS
   const TAMANHO_ESTADO = 20;
   const ESPACO_ESTADO = 16; // entre o selo e a frase
+  const FONTE_CARIMBO = 'Impact, "Arial Black", "Helvetica Neue", Arial, sans-serif'; // como no CSS
+  const TAMANHO_CARIMBO = 34;
+  const ESPACAMENTO_CARIMBO = 0.08;
+  const BORDA_CARIMBO = 4.5;
+  const FOLGA_CARIMBO = 3; // entre a borda e a linha de dentro
+  const MARGEM_H_CARIMBO = 26;
+  const ALTURA_CARIMBO = 62;
+  const RAIO_CARIMBO = 11.5; // o mesmo nos dois
+  const SOBRA_CARIMBO = 14; // o que a inclinação ocupa a mais
+  const INCLINACAO_CARIMBO = -7;
   const TAMANHO_LEGENDA = 22;
   const LINHA_LEGENDA = 34;
   const DIAMETRO = 16; // bolinha da cor do voto
@@ -64,6 +74,52 @@
     } finally {
       hospedeiro.remove();
     }
+  }
+
+  // carimbo inclinado de tinta gasta, como na página
+  function desenharCarimbo(rotulo, cor, cx, cy) {
+    const texto = rotulo.toUpperCase();
+    const espacamento = ESPACAMENTO_CARIMBO * TAMANHO_CARIMBO;
+    const largura = Math.round(
+      peca.medirTexto(texto, 400, TAMANHO_CARIMBO, FONTE_CARIMBO) + espacamento * texto.length + 2 * (MARGEM_H_CARIMBO + BORDA_CARIMBO)
+    );
+    const x = cx - largura / 2;
+    const y = cy - ALTURA_CARIMBO / 2;
+    const linha = (recuo, espessura) =>
+      NLK.criarSvg('rect', {
+        x: x + recuo,
+        y: y + recuo,
+        width: largura - 2 * recuo,
+        height: ALTURA_CARIMBO - 2 * recuo,
+        rx: Math.max(RAIO_CARIMBO - recuo, 2),
+        fill: 'none',
+        stroke: cor,
+        'stroke-width': espessura,
+      });
+    // tinta só onde o ruído é branco
+    const filtro = NLK.criarSvg('filter', { id: 'nlk-tinta', 'color-interpolation-filters': 'sRGB' }, [
+      NLK.criarSvg('feTurbulence', { type: 'fractalNoise', baseFrequency: 0.56, numOctaves: 3, seed: 7 }),
+      NLK.criarSvg('feColorMatrix', { values: '0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 20 0 0 0 -4.4' }),
+    ]);
+    const mascara = NLK.criarSvg('mask', { id: 'nlk-gasto', maskUnits: 'userSpaceOnUse', x, y, width: largura, height: ALTURA_CARIMBO }, [
+      NLK.criarSvg('rect', { x, y, width: largura, height: ALTURA_CARIMBO, filter: 'url(#nlk-tinta)' }),
+    ]);
+    const tinta = NLK.criarSvg('g', { transform: 'rotate(' + INCLINACAO_CARIMBO + ' ' + cx + ' ' + cy + ')', mask: 'url(#nlk-gasto)' }, [
+      linha(BORDA_CARIMBO / 2, BORDA_CARIMBO),
+      linha(BORDA_CARIMBO + FOLGA_CARIMBO + 0.75, 1.5),
+      escrever(texto, {
+        x: cx,
+        y: cy + 1,
+        'text-anchor': 'middle',
+        'dominant-baseline': 'central',
+        'font-family': FONTE_CARIMBO,
+        'font-size': TAMANHO_CARIMBO,
+        'font-weight': 400,
+        'letter-spacing': espacamento,
+        fill: cor,
+      }),
+    ]);
+    return NLK.criarSvg('g', {}, [NLK.criarSvg('defs', {}, [filtro, mascara]), tinta]);
   }
 
   // legenda em linhas iguais, como o título
@@ -175,31 +231,31 @@
     // Título e proponente, centrados.
     const fimMeta = desenharCabecalho(camadas, votacao.titulo, NLK.descreverVotacaoAsaf(votacao), fonte, fonteTitulo);
 
-    // Selo do resultado e frase do que falta
-    const rotulo = estado.rotulo.toUpperCase();
-    const espacamento = ESPACAMENTO_SELO * TAMANHO_SELO;
-    const larguraSelo = peca.medirTexto(rotulo, 700, TAMANHO_SELO, fonte) + espacamento * rotulo.length + 2 * MARGEM_SELO;
-    const frase = resumo.estado === 'em-curso' ? estado.texto : '';
-    const larguraFrase = frase ? peca.medirTexto(frase, 400, TAMANHO_ESTADO, fonte) : 0;
-    const esquerda = MARGEM + (LARGURA - larguraSelo - (frase ? ESPACO_ESTADO + larguraFrase : 0)) / 2;
-    const topoSelo = fimMeta + 26;
-    const centroSelo = topoSelo + ALTURA_SELO / 2;
-    camadas.push(
-      NLK.criarSvg('rect', { x: esquerda, y: topoSelo, width: larguraSelo, height: ALTURA_SELO, rx: ALTURA_SELO / 2, fill: cores.fundo }),
-      escrever(rotulo, {
-        x: esquerda + larguraSelo / 2,
-        y: centroSelo,
-        'text-anchor': 'middle',
-        'dominant-baseline': 'central',
-        'font-family': fonte,
-        'font-size': TAMANHO_SELO,
-        'font-weight': 700,
-        'letter-spacing': espacamento,
-        fill: cores.texto,
-      })
-    );
-    if (frase) {
+    // em curso: selo e frase; o resto, carimbo
+    const emCurso = resumo.estado === 'em-curso';
+    const topoSelo = fimMeta + (emCurso ? 26 : 18);
+    const alturaSelo = emCurso ? ALTURA_SELO : ALTURA_CARIMBO + 2 * SOBRA_CARIMBO;
+    if (emCurso) {
+      const rotulo = estado.rotulo.toUpperCase();
+      const espacamento = ESPACAMENTO_SELO * TAMANHO_SELO;
+      const larguraSelo = peca.medirTexto(rotulo, 700, TAMANHO_SELO, fonte) + espacamento * rotulo.length + 2 * MARGEM_SELO;
+      const frase = estado.texto;
+      const larguraFrase = peca.medirTexto(frase, 400, TAMANHO_ESTADO, fonte);
+      const esquerda = MARGEM + (LARGURA - larguraSelo - (ESPACO_ESTADO + larguraFrase)) / 2;
+      const centroSelo = topoSelo + ALTURA_SELO / 2;
       camadas.push(
+        NLK.criarSvg('rect', { x: esquerda, y: topoSelo, width: larguraSelo, height: ALTURA_SELO, rx: ALTURA_SELO / 2, fill: cores.fundo }),
+        escrever(rotulo, {
+          x: esquerda + larguraSelo / 2,
+          y: centroSelo,
+          'text-anchor': 'middle',
+          'dominant-baseline': 'central',
+          'font-family': fonte,
+          'font-size': TAMANHO_SELO,
+          'font-weight': 700,
+          'letter-spacing': espacamento,
+          fill: cores.texto,
+        }),
         escrever(frase, {
           x: esquerda + larguraSelo + ESPACO_ESTADO,
           y: centroSelo,
@@ -209,10 +265,12 @@
           fill: COR_TEXTO,
         })
       );
+    } else {
+      camadas.push(desenharCarimbo(estado.rotulo, cores.texto, MARGEM + LARGURA / 2, topoSelo + alturaSelo / 2));
     }
 
     // Hemiciclo com total ao centro, legenda por baixo
-    const topoHemiciclo = topoSelo + ALTURA_SELO + 16;
+    const topoHemiciclo = topoSelo + alturaSelo + (emCurso ? 16 : 4);
     camadas.push(...peca.camadas(hemiciclo, topoHemiciclo, fonte));
     const legenda = NLK.criarSvg('g');
     const fim = desenharLegenda(legenda, NLK.legendaDosVotosAsaf(resumo), topoHemiciclo + hemiciclo.altura + 20, fonte);

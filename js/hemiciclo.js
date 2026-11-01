@@ -367,7 +367,7 @@ window.NLK = window.NLK || {};
 
   // Desenha o hemiciclo; refaz-se ao redimensionar
   NLK.criarHemiciclo = function (contentor, opcoes) {
-    const margemTopo = opcoes && typeof opcoes.margemTopo === 'number' ? opcoes.margemTopo : MARGEM.topo;
+    const { margemTopo = MARGEM.topo } = opcoes || {};
     const svg = NLK.criarSvg('svg', { class: 'hemiciclo-svg', role: 'img' });
     const numero = NLK.criar('strong', { class: 'hemiciclo-numero' });
     const nome = NLK.criar('span', { class: 'hemiciclo-nome' });

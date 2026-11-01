@@ -69,5 +69,7 @@ NLK.configuracao = {
     // cor por voto (F, C ou A)
     coresDosVotos: { F: '#1f9d55', C: '#d93a35', A: '#f2c200' },
     corFalta: '#9aa3b2',
+    // lugares de quem não participou (AUSENTE)
+    corAusente: '#dde1e9',
   },
 };

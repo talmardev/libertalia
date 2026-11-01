@@ -138,7 +138,7 @@
 
   function aplicar() {
     // teclado, depois fixada, depois rato
-    const id = estado.foco !== null ? estado.foco : estado.fixada !== null ? estado.fixada : estado.rato;
+    const id = estado.foco || estado.fixada || estado.rato;
     const vizinhas = id === null ? [] : vizinhasDe(id);
     organograma.svg.classList.toggle('com-destaque', id !== null);
     Object.keys(organograma.caixas).forEach((chave) => {

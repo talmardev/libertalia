@@ -114,7 +114,7 @@
   // Estado
 
   function aplicar() {
-    const id = estado.rato !== null ? estado.rato : estado.foco !== null ? estado.foco : estado.fixada;
+    const id = estado.rato || estado.foco || estado.fixada;
     Object.keys(arvore.cartoes).forEach((chave) => {
       const cartao = arvore.cartoes[chave];
       cartao.classList.toggle('ativa', chave === id);

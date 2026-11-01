@@ -50,7 +50,7 @@
   const TEMPO_MAXIMO = 15000; // sem bandeira, o texto aparece
 
   const raiz = document.documentElement;
-  const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const semMovimento = NLK.semMovimento();
   let aberto = false;
 
   // feriado de hoje, pelo relógio local

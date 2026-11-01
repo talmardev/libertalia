@@ -88,6 +88,28 @@
   color: #8a6100;
 }
 
+/* Aprovada e Rejeitada: carimbo de tinta */
+
+.votacao-estado .selo-aprovada,
+.votacao-estado .selo-rejeitada {
+  margin: 8px 10px 8px 6px;
+  padding: 6px 18px 5px;
+  border: 3px solid currentColor;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: inset 0 0 0 2px #ffffff, inset 0 0 0 3px currentColor;
+  font-family: Impact, "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  transform: rotate(-7deg);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='110'%3E%3Cfilter id='r' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 20 0 0 0 -4.4'/%3E%3C/filter%3E%3Crect width='180' height='110' filter='url(%23r)'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='110'%3E%3Cfilter id='r' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 20 0 0 0 -4.4'/%3E%3C/filter%3E%3Crect width='180' height='110' filter='url(%23r)'/%3E%3C/svg%3E");
+  -webkit-mask-size: 180px 110px;
+  mask-size: 180px 110px;
+}
+
 /* Legenda por baixo do hemiciclo: votos ou alianças */
 
 .legenda-hemiciclo {

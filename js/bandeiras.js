@@ -2,7 +2,7 @@
 
 // Bandeiras animadas: três na entrada, uma nos feriados
 (function (NLK) {
-  const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const semMovimento = NLK.semMovimento();
 
   // Vento de cada bandeira (uma entrada por bandeira)
   const VENTO = [
@@ -279,7 +279,6 @@
       desenharMastro(item);
       desenharBandeira(item, t, vento);
       ctx.globalAlpha = 1;
-      ctx.setTransform(escalaPixeis, 0, 0, escalaPixeis, 0, 0);
     }
 
     function desenhar(t) {

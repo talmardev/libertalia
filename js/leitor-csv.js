@@ -158,6 +158,11 @@ window.NLK = window.NLK || {};
     return rotulos.every((rotulo) => celulas.includes(rotulo));
   }
 
+  // posição da coluna com este rótulo, ou -1
+  function colunaDe(cabecalho, rotulo) {
+    return cabecalho.findIndex((c) => simplificar(c) === rotulo);
+  }
+
   // descarrega um CSV como texto
   function carregar(caminho) {
     return fetch(caminho, { cache: 'no-cache' }).then(
@@ -195,6 +200,7 @@ window.NLK = window.NLK || {};
     texto,
     inteiroDaCelula,
     temColunas,
+    colunaDe,
     letraDaColuna,
     referencia,
     simplificar,

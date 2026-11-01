@@ -162,7 +162,7 @@
       const centros = uniao.filhos.map((filho) => filho.x);
       const minimo = Math.min(origemX, ...centros);
       const maximo = Math.max(origemX, ...centros);
-      let d = '';
+      let d;
       if (minimo === maximo) {
         d = 'M' + origemX + ' ' + origemY + ' V' + topoFilhos;
       } else {

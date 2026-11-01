@@ -44,8 +44,9 @@
     }
 
     // Votos da nação ou do total
-    function celulaVotosDaNacao(contagens, comFalta) {
+    function celulaVotosDaNacao(contagens, comAusentes, comFalta) {
       const pares = NLK.votosAsaf.map((v) => parDeVoto(v.cor, v.nome, contagens[v.codigo]));
+      if (comAusentes) pares.push(parDeVoto(NLK.corAusenteAsaf, 'Ausentes', contagens.P));
       if (comFalta) pares.push(parDeVoto(NLK.corFaltaAsaf, 'Em falta', contagens.faltam));
       return NLK.criar('td', { class: 'col-voto' }, pares);
     }
@@ -300,7 +301,7 @@
     function celulaBarra(nacao) {
       const segmentos = NLK.votosAsaf
         .map((v) => ({ cor: v.cor, n: nacao[v.codigo] }))
-        .concat([{ cor: NLK.corFaltaAsaf, n: nacao.faltam }])
+        .concat([{ cor: NLK.corAusenteAsaf, n: nacao.P }, { cor: NLK.corFaltaAsaf, n: nacao.faltam }])
         .filter((s) => s.n > 0);
       return NLK.criar('td', { class: 'col-barra', 'aria-hidden': 'true' }, [
         NLK.criar(
@@ -313,6 +314,7 @@
 
     function construirTabelaVotos(resumo) {
       const t = resumo.totais;
+      const comAusentes = t.P > 0;
       const comFalta = t.faltam > 0;
 
       preencherCorpo(porId('corpo-votos'), resumo.porNacao, (nacao) => {
@@ -326,7 +328,7 @@
         const nacaoTr = linhaDaNacao(
           nacao.nacao,
           destaqueVotos.registar(selecaoDaNacao(nacao)),
-          [numero(nacao.lugares), celulaVotosDaNacao(nacao, comFalta), celulaBarra(nacao)],
+          [numero(nacao.lugares), celulaVotosDaNacao(nacao, comAusentes, comFalta), celulaBarra(nacao)],
           partidosTr
         );
         return { nacaoTr, partidosTr };
@@ -338,7 +340,7 @@
         NLK.criar('tr', {}, [
           NLK.criar('td', { class: 'col-nome' }, ['Total']),
           numero(t.total),
-          celulaVotosDaNacao(t, comFalta),
+          celulaVotosDaNacao(t, comAusentes, comFalta),
           NLK.criar('td', { class: 'col-barra' }),
         ])
       );

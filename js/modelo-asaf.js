@@ -4,7 +4,7 @@ window.NLK = window.NLK || {};
 
 // Modelo da ASAF: dados e contas das vistas
 (function (NLK) {
-  const { coresDosVotos, corFalta: COR_FALTA } = NLK.configuracao.asaf;
+  const { coresDosVotos, corFalta: COR_FALTA, corAusente: COR_AUSENTE } = NLK.configuracao.asaf;
 
   // votos pela ordem da legenda (código dos dados)
   NLK.votosAsaf = [
@@ -13,11 +13,13 @@ window.NLK = window.NLK || {};
     { codigo: 'A', nome: 'Abstenção', cor: coresDosVotos.A },
   ];
   NLK.corFaltaAsaf = COR_FALTA;
+  NLK.corAusenteAsaf = COR_AUSENTE;
 
   const FALTA = { codigo: '', nome: 'Ainda não votou', cor: COR_FALTA };
+  const AUSENTE = { codigo: 'P', nome: 'Não participou', cor: COR_AUSENTE };
 
   function votoPorCodigo(codigo) {
-    return NLK.votosAsaf.find((v) => v.codigo === codigo) || FALTA;
+    return NLK.votosAsaf.find((v) => v.codigo === codigo) || (codigo === AUSENTE.codigo ? AUSENTE : FALTA);
   }
 
   function lugaresDe(partido, legislatura) {
@@ -123,7 +125,7 @@ window.NLK = window.NLK || {};
       }))
       .filter((l) => l.lugares > 0);
 
-    const totais = { F: 0, C: 0, A: 0, faltam: 0, total: 0 };
+    const totais = { F: 0, C: 0, A: 0, P: 0, faltam: 0, total: 0 };
     linhas.forEach((l) => {
       totais.total += l.lugares;
       if (l.voto.codigo === '') totais.faltam += l.lugares;
@@ -133,8 +135,8 @@ window.NLK = window.NLK || {};
     // resultado da folha é provisório se faltam votos
     const daFolha = votacao.resultado === 'APROVADA' ? 'aprovada' : votacao.resultado === 'REJEITADA' ? 'rejeitada' : null;
     const resultado = daFolha || (totais.F > totais.C ? 'aprovada' : 'rejeitada');
-    const decidido = totais.faltam === 0 && totais.total > 0;
     const temVotos = totais.F + totais.C + totais.A > 0;
+    const decidido = totais.faltam === 0 && temVotos;
     const estado = decidido ? resultado : 'em-curso';
 
     const porNacao = agruparPorNacao(modelo, linhas);
@@ -142,6 +144,7 @@ window.NLK = window.NLK || {};
       n.F = 0;
       n.C = 0;
       n.A = 0;
+      n.P = 0;
       n.faltam = 0;
       n.partidos.forEach((l) => {
         if (l.voto.codigo === '') n.faltam += l.lugares;
@@ -191,7 +194,7 @@ window.NLK = window.NLK || {};
     let texto;
     if (resumo.estado === 'em-curso') {
       texto =
-        t.faltam === t.total
+        t.faltam === t.total - t.P
           ? 'Ainda ninguém votou.'
           : 'Faltam votar ' + NLK.formatarInteiro(t.faltam) + NLK.ESPACO_FIXO + (t.faltam === 1 ? 'deputado' : 'deputados') + '.';
       if (resumo.provisorio) texto += ' Por agora, a proposta está ' + resumo.provisorio + '.';
@@ -200,12 +203,16 @@ window.NLK = window.NLK || {};
         NLK.formatarInteiro(t.F) + ' a favor, ' + NLK.formatarInteiro(t.C) + ' contra e ' +
         NLK.formatarInteiro(t.A) + (t.A === 1 ? ' abstenção.' : ' abstenções.');
     }
+    if (t.P > 0) {
+      texto += ' ' + NLK.formatarInteiro(t.P) + NLK.ESPACO_FIXO + (t.P === 1 ? 'deputado não participou.' : 'deputados não participaram.');
+    }
     return { rotulo: ROTULOS_ESTADO[resumo.estado], texto };
   };
 
-  // legenda dos votos (mais os que faltam)
+  // legenda dos votos, ausentes e faltas
   NLK.legendaDosVotosAsaf = function (resumo) {
     const itens = NLK.votosAsaf.map((v) => ({ cor: v.cor, nome: v.nome, lugares: resumo.totais[v.codigo] }));
+    if (resumo.totais.P > 0) itens.push({ cor: COR_AUSENTE, nome: 'Não participaram', lugares: resumo.totais.P });
     if (resumo.totais.faltam > 0) itens.push({ cor: COR_FALTA, nome: 'Ainda não votaram', lugares: resumo.totais.faltam });
     return itens;
   };
