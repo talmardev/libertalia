@@ -1,0 +1,227 @@
+/* Embaixadas: lista, perfil e parlamento */
+
+/* Caminho de navegação */
+
+.migalhas {
+  margin: 0 0 16px;
+  font-size: 0.9375rem;
+}
+
+.migalhas ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin: 0;
+  padding: 0;
+  color: #5a6482;
+  list-style: none;
+}
+
+.migalhas li + li::before {
+  content: "/";
+  margin-right: 10px;
+  color: #b9bfd3;
+}
+
+.migalhas a {
+  color: #00228e;
+  text-decoration: none;
+}
+
+.migalhas a:hover {
+  text-decoration: underline;
+}
+
+/* Cabeçalho com a bandeira */
+
+.nacao-cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nacao-bandeira {
+  display: block;
+  flex: none;
+  width: auto;
+  height: 64px;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(16, 27, 61, 0.3);
+}
+
+.nacao-cabecalho-grande .nacao-bandeira {
+  height: 104px;
+}
+
+/* Lista das embaixadas */
+
+.embaixadas-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.embaixada-cartao {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #e3dfd1;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(16, 27, 61, 0.04), 0 8px 24px rgba(16, 27, 61, 0.05);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.embaixada-cartao:hover,
+.embaixada-cartao:focus-visible {
+  border-color: #00228e;
+  box-shadow: 0 1px 2px rgba(16, 27, 61, 0.08), 0 12px 28px rgba(0, 34, 142, 0.14);
+}
+
+.embaixada-bandeira {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  background: #f1eee3;
+  object-fit: contain;
+}
+
+.embaixada-nome {
+  padding: 14px 16px 16px;
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style", Georgia, serif;
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: #00228e;
+  text-align: center;
+}
+
+/* Perfil da nação */
+
+.pagina-cabecalho + .cartao {
+  margin-top: 32px;
+}
+
+.perfil-camaras {
+  margin: 8px 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.perfil-camaras li {
+  padding: 12px 0;
+  border-top: 1px solid #ece8db;
+}
+
+.perfil-camaras li:first-child {
+  border-top: 0;
+}
+
+.perfil-camara-nome {
+  font-weight: 600;
+}
+
+.perfil-camara-tipo {
+  margin-left: 8px;
+  color: #5a6482;
+}
+
+.botao-principal {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: #00228e;
+  color: #ffe14f;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.botao-principal:hover {
+  background: #0a2fa8;
+}
+
+/* Parlamento: um bloco por câmara */
+
+.camara {
+  margin-top: 40px;
+}
+
+.camara-cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+}
+
+.camara-titulo {
+  margin: 0;
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style", Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #101b3d;
+}
+
+.camara-tipo {
+  color: #5a6482;
+}
+
+.camara .seletor {
+  margin: 16px 0;
+}
+
+.camara .cartao {
+  margin-bottom: 0;
+}
+
+.camara-cabecalho + .cartao {
+  margin-top: 16px;
+}
+
+/* Ecrãs estreitos */
+
+@media (max-width: 640px) {
+  .nacao-cabecalho {
+    gap: 14px;
+  }
+
+  .nacao-bandeira {
+    height: 48px;
+  }
+
+  .nacao-cabecalho-grande .nacao-bandeira {
+    height: 72px;
+  }
+
+  .embaixadas-lista {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .camara {
+    margin-top: 32px;
+  }
+
+  .camara-titulo {
+    font-size: 1.5rem;
+  }
+
+  .camara .seletor {
+    margin: 12px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .embaixada-cartao,
+  .botao-principal {
+    transition: none;
+  }
+}

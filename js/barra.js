@@ -11,6 +11,7 @@
   const DIREITA = [
     { pagina: 'assembleia', texto: 'Assembleia do Reino', href: 'assembleia.html' },
     { pagina: 'asaf', texto: 'ASAF', href: 'asaf.html' },
+    { pagina: 'embaixadas', texto: 'Embaixadas', href: 'embaixadas/index.html' },
   ];
 
   const barra = document.getElementById('barra');

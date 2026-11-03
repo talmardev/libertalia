@@ -72,4 +72,95 @@ NLK.configuracao = {
     // lugares de quem não participou (AUSENTE)
     corAusente: '#dde1e9',
   },
+
+  // nações com parlamento alojado no site
+  embaixadas: [
+    {
+      id: 'olarista',
+      nome: 'Olarista',
+      bandeira: 'media/embaixadas/bandeiras/olarista.png',
+      parlamento: {
+        nome: 'Forneiro Nacional',
+        // cor por partido, para todas as câmaras
+        cores: { Liberal: '#a80000', 'Médio': '#373737', Conservador: '#004080' },
+        camaras: [
+          {
+            id: 'conselheiros',
+            nome: 'Câmara dos Conselheiros',
+            tipo: 'Câmara alta',
+            ficheiro: 'media/embaixadas/parlamentos/olarista-conselheiros.csv',
+          },
+          {
+            id: 'representantes',
+            nome: 'Câmara dos Representantes',
+            tipo: 'Câmara baixa',
+            ficheiro: 'media/embaixadas/parlamentos/olarista-representantes.csv',
+          },
+        ],
+      },
+    },
+    {
+      id: 'espargos',
+      nome: 'Espargos',
+      bandeira: 'media/embaixadas/bandeiras/espargos.png',
+      parlamento: {
+        nome: 'Parlamento',
+        cores: {
+          'Partido de Ecolignum': '#2e9e4a',
+          'Partido Rublevka': '#d62f2f',
+          'Chega Espargos!': '#9aa0a6',
+          'Partido do Mindelo': '#2f6fdb',
+          'Partido Holandês': '#f28c28',
+        },
+        camaras: [{ id: 'unica', ficheiro: 'media/embaixadas/parlamentos/espargos.csv' }],
+      },
+    },
+    {
+      id: 'samosil',
+      nome: 'Samosil',
+      bandeira: 'media/embaixadas/bandeiras/samosil.png',
+      parlamento: {
+        nome: 'Parlamento',
+        cores: {
+          PDNS: '#2e9e4a',
+          PLS: '#f28c28',
+          PNS: '#2f6fdb',
+          PTS: '#d62f2f',
+          PCS: '#f2c200',
+          PR: '#111111',
+        },
+        camaras: [{ id: 'unica', ficheiro: 'media/embaixadas/parlamentos/samosil.csv' }],
+      },
+    },
+    {
+      id: 'herya',
+      nome: 'Herya',
+      bandeira: 'media/embaixadas/bandeiras/herya.jpg',
+      parlamento: {
+        nome: 'Parlamento',
+        cores: {
+          PC: '#f22602',
+          PAH: '#000000',
+          MEL: '#ec5f9c',
+          PNR: '#8c0d0d',
+          PID: '#ce0de7',
+          PFR: '#560075',
+          PE: '#11f211',
+          PIC: '#035f03',
+          MPLA: '#035f03',
+          PPD: '#29c2f5',
+          CM: '#878787',
+          PLI: '#ffe01a',
+          BM: '#68c1df',
+          PCH: '#1437e6',
+          LNH: '#061c74',
+          'ENU (PNR/PID)': '#8c0d0d',
+        },
+        camaras: [
+          { id: 'nacional', nome: 'Parlamento Nacional', ficheiro: 'media/embaixadas/parlamentos/herya-nacional.csv' },
+          { id: 'colonial', nome: 'Parlamento Colonial', ficheiro: 'media/embaixadas/parlamentos/herya-colonial.csv' },
+        ],
+      },
+    },
+  ],
 };

@@ -67,11 +67,11 @@
     );
 
     const detalhes = [
+      NLK.criar('p', { class: 'ficha-titulo' }, [dados.titulo]),
       NLK.criar('div', { class: 'ficha-cabecalho' }, [
         coroa ? NLK.criar('span', { class: 'ficha-coroa' }, [coroa]) : null,
         NLK.criar('p', { class: 'ficha-nome' }, [dados.nome]),
       ]),
-      NLK.criar('p', { class: 'ficha-titulo' }, [dados.titulo]),
       linhas,
     ];
     const retrato = retratos[id] || null;

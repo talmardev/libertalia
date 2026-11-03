@@ -98,12 +98,13 @@
 }
 
 .ficha-titulo {
-  margin: 6px 0 0;
+  margin: 0 0 6px;
+  padding-right: 28px;
   font-family: "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style", Georgia, serif;
   font-size: 1rem;
   font-style: italic;
   line-height: 1.3;
-  color: #7a5b00;
+  color: #00228e;
 }
 
 .ficha-linhas {
@@ -229,7 +230,8 @@
   }
 
   .ficha.com-retrato .ficha-titulo {
-    margin-top: 8px;
+    margin-bottom: 8px;
+    padding-right: 36px;
     font-size: 1.3rem;
   }
 

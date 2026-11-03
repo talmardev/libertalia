@@ -90,7 +90,7 @@ window.NLK = window.NLK || {};
   // endereço partilhável, sem recarregar a página
   NLK.guardarEndereco = (texto) => {
     try {
-      history.replaceState(null, '', '#' + texto);
+      history.replaceState(null, '', location.pathname + location.search + (texto === '' ? '' : '#' + texto));
     } catch (erro) {
       // file:// pode não deixar mudar o endereço
     }

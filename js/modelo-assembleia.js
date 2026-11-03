@@ -117,11 +117,13 @@ window.NLK = window.NLK || {};
     return brutos; //não faço a mínima ideia de como é que isto funciona mas ok, funciona
   }
 
-  // lê o CSV e regista os avisos
-  NLK.lerAssembleia = function (texto, avisos) {
+  // lê o CSV; opcoes servem outros parlamentos
+  NLK.lerAssembleia = function (texto, avisos, opcoes) {
     const csv = NLK.csv;
-    const config = NLK.configuracao.assembleia;
-    const ficheiro = NLK.configuracao.ficheiros.assembleia.split('/').pop();
+    const {
+      config = NLK.configuracao.assembleia,
+      ficheiro = NLK.configuracao.ficheiros.assembleia.split('/').pop(),
+    } = opcoes || {};
     // cabeçalho: primeira linha com duas células
     const todas = csv.ler(texto);
     const linhas = todas.slice(Math.max(0, todas.findIndex((l) => l.filter((c) => c.trim() !== '').length >= 2)));
@@ -141,7 +143,7 @@ window.NLK = window.NLK || {};
     if (mantidas.length === 0) throw csv.erroDeDados(ficheiro + ' não tem nenhuma legislatura com deputados.');
 
     const legislaturas = mantidas.map((i) => colunas[i].legislatura);
-    nomearLegislaturas(legislaturas);
+    if (!config.semNumeracao) nomearLegislaturas(legislaturas);
     legislaturas.forEach((legislatura) => {
       legislatura.governo = tem(config.governos, legislatura.rotulo) ? config.governos[legislatura.rotulo] : null;
     });

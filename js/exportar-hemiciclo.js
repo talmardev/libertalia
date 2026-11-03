@@ -12,6 +12,9 @@
   const COR_TITULO = '#00228e';
   const COR_FORTE = '#101b3d';
   const COR_TEXTO = '#3b4566';
+  const TAMANHO_APOIO = 20; // linha por baixo do título
+  const DESCIDA_APOIO = 52; // do título ao hemiciclo, com essa linha
+  const COR_APOIO = '#5a6482';
 
   const tela = document.createElement('canvas').getContext('2d');
 
@@ -221,13 +224,22 @@
     return { raiz, largura, altura };
   }
 
-  NLK.descarregarHemiciclo = function (resumo) {
+  // opcoes: titulo, apoio, nome e ajustes
+  NLK.descarregarHemiciclo = function (resumo, opcoes) {
+    const id = resumo.legislatura.id.replace(/[^a-z0-9]+/g, '-');
+    const {
+      titulo = resumo.legislatura.titulo,
+      apoio = null,
+      nome = 'assembleia-' + id + '.png',
+      ajustes = {},
+    } = opcoes || {};
     const { fonte, fonteTitulo } = fontes();
-    const hemiciclo = prepararHemiciclo(NLK.dadosDoHemiciclo(resumo), resumo.governo ? 12 : 40);
+    const dados = Object.assign(NLK.dadosDoHemiciclo(resumo), ajustes);
+    const hemiciclo = prepararHemiciclo(dados, resumo.governo || dados.semMaioria ? 12 : 40);
 
     // Hemiciclo aninhado, por baixo do título.
     const baseTitulo = MARGEM + TAMANHO_TITULO - 6;
-    const topoHemiciclo = baseTitulo + 20;
+    const topoHemiciclo = baseTitulo + (apoio ? DESCIDA_APOIO : 20);
 
     const camadas = [
       NLK.criarSvg(
@@ -241,9 +253,27 @@
           'font-weight': 600,
           fill: COR_TITULO,
         },
-        [resumo.legislatura.titulo]
+        [titulo]
       ),
-    ].concat(camadasDoHemiciclo(hemiciclo, topoHemiciclo, fonte));
+    ];
+    if (apoio) {
+      camadas.push(
+        NLK.criarSvg(
+          'text',
+          {
+            x: MARGEM + LARGURA / 2,
+            y: baseTitulo + 30,
+            'text-anchor': 'middle',
+            'dominant-baseline': 'central',
+            'font-family': fonte,
+            'font-size': TAMANHO_APOIO,
+            fill: COR_APOIO,
+          },
+          [apoio]
+        )
+      );
+    }
+    camadas.push(...camadasDoHemiciclo(hemiciclo, topoHemiciclo, fonte));
 
     // Legendas: o governo (se houver) e os partidos.
     const legendas = NLK.criarSvg('g');
@@ -255,8 +285,7 @@
     camadas.push(legendas);
 
     const imagem = criarRaiz(camadas, fim);
-    const id = resumo.legislatura.id.replace(/[^a-z0-9]+/g, '-');
-    return NLK.descarregarSvgComoPng(imagem.raiz, imagem.largura, imagem.altura, 'assembleia-' + id + '.png');
+    return NLK.descarregarSvgComoPng(imagem.raiz, imagem.largura, imagem.altura, nome);
   };
 
   // Peças comuns às imagens de hemiciclos.
