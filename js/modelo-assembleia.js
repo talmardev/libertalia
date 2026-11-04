@@ -261,4 +261,23 @@ window.NLK = window.NLK || {};
       rotuloTotal: resumo.total === 1 ? 'deputado' : 'deputados',
     };
   };
+
+  // lê a câmara de uma embaixada
+  NLK.carregarCamara = function (nacao, camara) {
+    const avisos = NLK.criarAvisos();
+    return NLK.csv.carregar(camara.ficheiro).then((texto) => ({
+      modelo: NLK.lerAssembleia(texto, avisos, {
+        ficheiro: camara.ficheiro.split('/').pop(),
+        config: { cores: nacao.parlamento.cores, governos: {}, titulos: {}, semNumeracao: true },
+      }),
+      avisos: avisos.lista,
+      notas: avisos.notas,
+    }));
+  };
+
+  // sem maioria e em lugares
+  NLK.ajustesDoParlamento = (resumo) => ({
+    rotuloTotal: resumo.total === 1 ? 'lugar' : 'lugares',
+    semMaioria: true,
+  });
 })(window.NLK);

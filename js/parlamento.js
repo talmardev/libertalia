@@ -1,47 +1,27 @@
 'use strict';
 
-// Controlador da página do parlamento de uma nação
+// Controlador da página de uma câmara do parlamento
 (function (NLK) {
   const principal = document.getElementById('conteudo');
   const carregamento = NLK.iniciarCarregamento(principal);
   const nacao = NLK.configuracao.embaixadas.find((n) => n.id === document.body.getAttribute('data-nacao'));
+  const camara = nacao && nacao.parlamento.camaras.find((c) => c.id === document.body.getAttribute('data-camara'));
   let ultimoPonteiro = 'mouse';
 
-  if (!nacao) {
-    NLK.mostrarFalha(principal, carregamento, NLK.csv.erroDeDados('Esta embaixada não está em js/configuracao.js.'));
+  if (!camara) {
+    NLK.mostrarFalha(principal, carregamento, NLK.csv.erroDeDados('Esta câmara não está em js/configuracao.js.'));
     return;
   }
 
-  carregar(nacao)
+  NLK.carregarCamara(nacao, camara)
     .then((dados) => {
       NLK.concluirCarregamento(principal, carregamento, dados.avisos, dados.notas);
-      iniciar(dados.camaras);
+      iniciar(dados.modelo);
     })
     .catch((erro) => NLK.mostrarFalha(principal, carregamento, erro));
 
-  // lê o CSV de cada câmara
-  function carregar(embaixada) {
-    const avisos = NLK.criarAvisos();
-    const { cores, camaras } = embaixada.parlamento;
-    const leituras = camaras.map((camara) =>
-      NLK.csv.carregar(camara.ficheiro).then((texto) => ({
-        camara,
-        modelo: NLK.lerAssembleia(texto, avisos, {
-          ficheiro: camara.ficheiro.split('/').pop(),
-          config: { cores, governos: {}, titulos: {}, semNumeracao: true },
-        }),
-      }))
-    );
-    return Promise.all(leituras).then((lidas) => ({ camaras: lidas, avisos: avisos.lista, notas: avisos.notas }));
-  }
-
-  // sem maioria e em lugares
-  function ajustesDoHemiciclo(resumo) {
-    return { rotuloTotal: resumo.total === 1 ? 'lugar' : 'lugares', semMaioria: true };
-  }
-
   // título, apoio e nome da imagem descarregada
-  function opcoesDaImagem(camara, resumo) {
+  function opcoesDaImagem(resumo) {
     const { parlamento } = nacao;
     const legislatura = resumo.legislatura;
     const apoio = [nacao.nome, camara.nome ? parlamento.nome : null, 'Legislatura ' + legislatura.rotulo];
@@ -50,7 +30,7 @@
       titulo: camara.nome || parlamento.nome,
       apoio: apoio.filter((parte) => parte !== null).join(' · '),
       nome: ficheiro.filter((parte) => parte !== null).join('-').replace(/[^a-z0-9]+/g, '-') + '.png',
-      ajustes: ajustesDoHemiciclo(resumo),
+      ajustes: NLK.ajustesDoParlamento(resumo),
     };
   }
 
@@ -62,16 +42,15 @@
     return NLK.criar('span', { class: 'var var-' + direcao }, [sinal + NLK.formatarInteiro(Math.abs(n))]);
   }
 
-  // um bloco por câmara: seletor, hemiciclo e tabela
-  function criarPainel(camara, modelo, raiz, aoMudar) {
+  function iniciar(modelo) {
+    const raiz = document.getElementById('camara');
     const legislaturas = modelo.legislaturas;
     const ultimo = legislaturas.length - 1;
-    const prefixo = 'camara-' + camara.id;
     const estado = { indice: -1, hover: null, fixado: null };
     let linhas = {};
 
     const seletor = NLK.criar('div', { class: 'seletor-lista' });
-    const titulo = NLK.criar('h' + (camara.nome ? '3' : '2'), { class: 'cartao-titulo', id: prefixo + '-legislatura' });
+    const titulo = NLK.criar('h2', { class: 'cartao-titulo', id: 'titulo-legislatura' });
     const legenda = NLK.criar('p', { class: 'cartao-meta' });
     const contentorHemiciclo = NLK.criar('div', { class: 'hemiciclo' });
     const corpo = NLK.criar('tbody', { role: 'rowgroup' });
@@ -87,12 +66,6 @@
     ]);
     const semRepresentacao = NLK.criar('p', { class: 'sem-representacao', hidden: '' });
 
-    const cabecalho = camara.nome
-      ? NLK.criar('div', { class: 'camara-cabecalho' }, [
-          NLK.criar('h2', { class: 'camara-titulo', id: prefixo + '-nome' }, [camara.nome]),
-          camara.tipo ? NLK.criar('span', { class: 'camara-tipo' }, [camara.tipo]) : null,
-        ])
-      : null;
     const caixaDoSeletor =
       legislaturas.length > 1
         ? NLK.criar('fieldset', { class: 'seletor' }, [
@@ -100,35 +73,28 @@
             seletor,
           ])
         : null;
-
-    const cartao = NLK.criar('section', { class: 'cartao', 'aria-labelledby': prefixo + '-legislatura' }, [
+    const cartao = NLK.criar('section', { class: 'cartao', 'aria-labelledby': 'titulo-legislatura' }, [
       NLK.criar('div', { class: 'cartao-cabecalho' }, [titulo, legenda]),
       contentorHemiciclo,
       tabela,
       semRepresentacao,
     ]);
-    raiz.appendChild(
-      NLK.criar('section', { class: 'camara', 'aria-labelledby': prefixo + (camara.nome ? '-nome' : '-legislatura') }, [
-        cabecalho,
-        caixaDoSeletor,
-        cartao,
-      ])
-    );
+    raiz.appendChild(NLK.criar('div', { class: 'camara' }, [caixaDoSeletor, cartao]));
     const hemiciclo = NLK.criarHemiciclo(contentorHemiciclo);
 
     // legislatura à vista (a que se descarrega)
     let resumoAtual = null;
     NLK.criarBotaoDescarregar(cartao, 'Descarregar em PNG: ' + (camara.nome || nacao.parlamento.nome), () =>
-      NLK.descarregarHemiciclo(resumoAtual, opcoesDaImagem(camara, resumoAtual))
+      NLK.descarregarHemiciclo(resumoAtual, opcoesDaImagem(resumoAtual))
     );
 
     const entradas = NLK.criarChips(
       seletor,
-      'legislatura-' + camara.id,
+      'legislatura',
       legislaturas.map((legislatura) => ({ id: legislatura.id, texto: legislatura.rotulo })),
       (item, indice) => {
         selecionar(indice);
-        aoMudar();
+        guardarEndereco();
       }
     );
 
@@ -214,6 +180,14 @@
       });
     }
 
+    document.addEventListener(
+      'pointerdown',
+      (e) => {
+        ultimoPonteiro = e.pointerType;
+      },
+      true
+    );
+
     document.addEventListener('click', (e) => {
       if (estado.fixado === null) return;
       if (contentorHemiciclo.contains(e.target) || tabela.contains(e.target)) return;
@@ -245,55 +219,30 @@
       legenda.hidden = resumo.anterior === null;
       legenda.textContent = resumo.anterior ? 'Variação face a ' + resumo.anterior.rotulo + '.' : '';
 
-      hemiciclo.definir(Object.assign(NLK.dadosDoHemiciclo(resumo), ajustesDoHemiciclo(resumo)));
+      hemiciclo.definir(Object.assign(NLK.dadosDoHemiciclo(resumo), NLK.ajustesDoParlamento(resumo)));
       tabela.classList.toggle('sem-variacao', resumo.anterior === null);
       construirTabela(resumo.hemiciclo);
       mostrarSemLugares(resumo.semLugares);
       aplicar();
     }
 
-    return {
-      // escolhe pelo endereço, senão a mais recente
-      escolher(ids) {
-        const encontrada = legislaturas.findIndex((legislatura) => ids.includes(legislatura.id));
-        const indice = encontrada >= 0 ? encontrada : ultimo;
-        if (indice !== estado.indice) selecionar(indice);
-      },
-      // a mais recente fica fora do endereço
-      idParaOEndereco() {
-        return estado.indice === ultimo ? null : legislaturas[estado.indice].id;
-      },
-    };
-  }
+    // Endereço partilhável: a mais recente fica sem #
 
-  function iniciar(camaras) {
-    const raiz = document.getElementById('camaras');
-
-    document.addEventListener(
-      'pointerdown',
-      (e) => {
-        ultimoPonteiro = e.pointerType;
-      },
-      true
-    );
-
-    // Endereço partilhável: .../parlamento#2011-2020&2006-2010
-
-    function idsDoEndereco() {
-      return NLK.lerEndereco().split('&').filter((id) => id !== '');
+    function indiceDoEndereco() {
+      const encontrada = legislaturas.findIndex((legislatura) => legislatura.id === NLK.lerEndereco());
+      return encontrada >= 0 ? encontrada : ultimo;
     }
 
     function guardarEndereco() {
-      const ids = paineis
-        .map((painel) => painel.idParaOEndereco())
-        .filter((id, i, lista) => id !== null && lista.indexOf(id) === i);
-      NLK.guardarEndereco(ids.join('&'));
+      NLK.guardarEndereco(estado.indice === ultimo ? '' : legislaturas[estado.indice].id);
     }
 
-    const paineis = camaras.map(({ camara, modelo }) => criarPainel(camara, modelo, raiz, guardarEndereco));
-    paineis.forEach((painel) => painel.escolher(idsDoEndereco()));
+    selecionar(indiceDoEndereco());
     guardarEndereco();
 
-    window.addEventListener('hashchange', () => paineis.forEach((painel) => painel.escolher(idsDoEndereco())));
+    window.addEventListener('hashchange', () => {
+      const indice = indiceDoEndereco();
+      if (indice !== estado.indice) selecionar(indice);
+    });
   }
 })(window.NLK);

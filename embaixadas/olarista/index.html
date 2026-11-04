@@ -11,6 +11,7 @@
   <link rel="icon" type="image/png" href="media/esferaarmilar.png">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/pagina.css">
+  <link rel="stylesheet" href="css/hemiciclo.css">
   <link rel="stylesheet" href="css/embaixadas.css">
 </head>
 <body data-pagina="embaixadas" data-nacao="olarista">
@@ -30,16 +31,22 @@
       </div>
     </div>
 
-    <section class="cartao" aria-labelledby="titulo-parlamento">
-      <div class="cartao-cabecalho">
-        <h2 class="cartao-titulo" id="titulo-parlamento">Forneiro Nacional</h2>
-        <p class="cartao-meta">Parlamento</p>
+    <section aria-labelledby="titulo-parlamento">
+      <h2 class="previas-titulo" id="titulo-parlamento">Forneiro Nacional</h2>
+      <div class="previas">
+        <a class="previa" href="embaixadas/olarista/parlamento/conselheiros.html" data-camara="conselheiros">
+          <span class="previa-instrucao">Clique na imagem para visitar</span>
+          <div class="hemiciclo"></div>
+          <span class="previa-nome">Câmara dos Conselheiros</span>
+          <span class="previa-meta">Câmara alta</span>
+        </a>
+        <a class="previa" href="embaixadas/olarista/parlamento/representantes.html" data-camara="representantes">
+          <span class="previa-instrucao">Clique na imagem para visitar</span>
+          <div class="hemiciclo"></div>
+          <span class="previa-nome">Câmara dos Representantes</span>
+          <span class="previa-meta">Câmara baixa</span>
+        </a>
       </div>
-      <ul class="perfil-camaras">
-        <li><span class="perfil-camara-nome">Câmara dos Conselheiros</span><span class="perfil-camara-tipo">Câmara alta</span></li>
-        <li><span class="perfil-camara-nome">Câmara dos Representantes</span><span class="perfil-camara-tipo">Câmara baixa</span></li>
-      </ul>
-      <a class="botao-principal" href="embaixadas/olarista/parlamento.html">Ver o parlamento</a>
     </section>
   </main>
 
@@ -49,5 +56,10 @@
   <script src="js/feriados.js" defer></script>
   <script src="js/barra.js" defer></script>
   <script src="js/rodape.js" defer></script>
+  <script src="js/configuracao.js" defer></script>
+  <script src="js/leitor-csv.js" defer></script>
+  <script src="js/modelo-assembleia.js" defer></script>
+  <script src="js/hemiciclo.js" defer></script>
+  <script src="js/embaixadas.js" defer></script>
 </body>
 </html>

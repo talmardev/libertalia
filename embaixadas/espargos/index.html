@@ -11,6 +11,7 @@
   <link rel="icon" type="image/png" href="media/esferaarmilar.png">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/pagina.css">
+  <link rel="stylesheet" href="css/hemiciclo.css">
   <link rel="stylesheet" href="css/embaixadas.css">
 </head>
 <body data-pagina="embaixadas" data-nacao="espargos">
@@ -30,12 +31,15 @@
       </div>
     </div>
 
-    <section class="cartao" aria-labelledby="titulo-parlamento">
-      <div class="cartao-cabecalho">
-        <h2 class="cartao-titulo" id="titulo-parlamento">Parlamento</h2>
-        <p class="cartao-meta">Parlamento</p>
+    <section aria-label="Parlamento">
+      <div class="previas previas-uma">
+        <a class="previa" href="embaixadas/espargos/parlamento.html" data-camara="unica">
+          <span class="previa-instrucao">Clique na imagem para visitar</span>
+          <div class="hemiciclo"></div>
+          <span class="previa-nome">Parlamento</span>
+          <span class="previa-meta"></span>
+        </a>
       </div>
-      <a class="botao-principal" href="embaixadas/espargos/parlamento.html">Ver o parlamento</a>
     </section>
   </main>
 
@@ -45,5 +49,10 @@
   <script src="js/feriados.js" defer></script>
   <script src="js/barra.js" defer></script>
   <script src="js/rodape.js" defer></script>
+  <script src="js/configuracao.js" defer></script>
+  <script src="js/leitor-csv.js" defer></script>
+  <script src="js/modelo-assembleia.js" defer></script>
+  <script src="js/hemiciclo.js" defer></script>
+  <script src="js/embaixadas.js" defer></script>
 </body>
 </html>

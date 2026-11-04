@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#00228e">
+  <meta name="description" content="Câmara dos Conselheiros de Olarista: composição por legislatura.">
+  <base href="../../../">
+  <title>Câmara dos Conselheiros · Forneiro Nacional · Olarista · New Libertalia Kingdom</title>
+  <link rel="icon" type="image/png" href="media/esferaarmilar.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pagina.css">
+  <link rel="stylesheet" href="css/hemiciclo.css">
+  <link rel="stylesheet" href="css/assembleia.css">
+  <link rel="stylesheet" href="css/embaixadas.css">
+</head>
+<body data-pagina="embaixadas" data-nacao="olarista" data-camara="conselheiros">
+  <header class="barra" id="barra"></header>
+
+  <main class="pagina" id="conteudo" data-estado="a-carregar">
+    <div class="pagina-cabecalho">
+      <nav class="migalhas" aria-label="Localização">
+        <ol>
+          <li><a href="embaixadas/index.html">Embaixadas</a></li>
+          <li><a href="embaixadas/olarista/index.html">Olarista</a></li>
+          <li aria-current="page">Câmara dos Conselheiros</li>
+        </ol>
+      </nav>
+      <div class="nacao-cabecalho">
+        <img class="nacao-bandeira" src="media/embaixadas/bandeiras/olarista.png" alt="Bandeira de Olarista">
+        <h1 class="pagina-titulo">Câmara dos Conselheiros</h1>
+      </div>
+      <p class="pagina-subtitulo">Câmara alta</p>
+    </div>
+
+    <noscript>
+      <p class="aviso">Esta página precisa de JavaScript para mostrar o hemiciclo e a tabela.</p>
+    </noscript>
+
+    <div id="camara"></div>
+  </main>
+
+  <footer class="rodape" id="rodape"></footer>
+
+  <script src="js/util.js" defer></script>
+  <script src="js/feriados.js" defer></script>
+  <script src="js/barra.js" defer></script>
+  <script src="js/rodape.js" defer></script>
+  <script src="js/configuracao.js" defer></script>
+  <script src="js/leitor-csv.js" defer></script>
+  <script src="js/modelo-assembleia.js" defer></script>
+  <script src="js/hemiciclo.js" defer></script>
+  <script src="js/exportar.js" defer></script>
+  <script src="js/exportar-hemiciclo.js" defer></script>
+  <script src="js/avisos.js" defer></script>
+  <script src="js/parlamento.js" defer></script>
+</body>
+</html>
