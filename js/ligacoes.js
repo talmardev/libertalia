@@ -44,8 +44,45 @@
     }, semImagem);
   }
 
+  // miniatura da página das embaixadas, a escala
+  const LARGURA_DA_PREVIA = 760;
+
+  function cartaoDasEmbaixadas() {
+    const contentor = document.getElementById('previa-embaixadas');
+    if (!contentor || !NLK.configuracao || !NLK.configuracao.embaixadas) return;
+
+    const cartoes = NLK.configuracao.embaixadas.map((nacao) =>
+      NLK.criar('li', {}, [
+        NLK.criar('div', { class: 'previa-cartao' }, [
+          NLK.criar('img', { class: 'previa-bandeira', src: nacao.bandeira, alt: '' }),
+          NLK.criar('span', { class: 'previa-nome' }, [nacao.nome]),
+        ]),
+      ])
+    );
+    const pagina = NLK.criar('div', { class: 'previa-pagina' }, [
+      NLK.criar('div', { class: 'previa-conteudo' }, [
+        NLK.criar('div', { class: 'previa-titulo' }, ['Embaixadas']),
+        NLK.criar('div', { class: 'previa-subtitulo' }, ['As nações amigas. Clique numa bandeira para ver o perfil.']),
+        NLK.criar('ul', { class: 'previa-lista' }, cartoes),
+      ]),
+    ]);
+    contentor.appendChild(pagina);
+
+    // ajusta a escala à largura do cartão
+    function ajustar() {
+      if (!contentor.clientWidth) return;
+      const escala = contentor.clientWidth / LARGURA_DA_PREVIA;
+      pagina.style.height = contentor.clientHeight / escala + 'px';
+      pagina.style.transform = 'scale(' + escala + ')';
+    }
+    ajustar();
+    if (window.ResizeObserver) new ResizeObserver(ajustar).observe(contentor);
+    else window.addEventListener('resize', ajustar);
+  }
+
   cartaoDaFamilia();
   cartaoDaAssembleia();
   cartaoDaConstituicao();
   cartaoDaAsaf();
+  cartaoDasEmbaixadas();
 })(window.NLK);
