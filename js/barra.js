@@ -2,17 +2,26 @@
 
 // Barra de navegação e menu lateral
 (function (NLK) {
-  // Páginas novas entram nestas listas
-  const ESQUERDA = [
-    { pagina: 'inicio', texto: 'Início', href: 'index.html' },
-    { pagina: 'constituicao', texto: 'Constituição', href: 'constituicao.html' },
-    { pagina: 'familia', texto: 'Família Real', href: 'familia.html' },
-  ];
-  const DIREITA = [
-    { pagina: 'assembleia', texto: 'Assembleia do Reino', href: 'assembleia.html' },
-    { pagina: 'asaf', texto: 'ASAF', href: 'asaf.html' },
-    { pagina: 'embaixadas', texto: 'Embaixadas', href: 'embaixadas/index.html' },
-  ];
+  // Páginas novas entram nestes grupos
+  const INICIO = { pagina: 'inicio', texto: 'Início', href: 'index.html' };
+  const ESQUERDA = {
+    id: 'libertalia',
+    texto: 'Libertalia',
+    ligacoes: [
+      { pagina: 'constituicao', texto: 'Constituição', href: 'constituicao.html' },
+      { pagina: 'familia', texto: 'Família Real', href: 'familia.html' },
+      { pagina: 'assembleia', texto: 'Assembleia do Reino', href: 'assembleia.html' },
+    ],
+  };
+  const DIREITA = {
+    id: 'exterior',
+    texto: 'Exterior',
+    ligacoes: [
+      { pagina: 'asaf', texto: 'ASAF', href: 'asaf.html' },
+      { pagina: 'embaixadas', texto: 'Embaixadas', href: 'embaixadas/index.html' },
+    ],
+  };
+  const GRUPOS = [ESQUERDA, DIREITA];
 
   const barra = document.getElementById('barra');
   if (!barra) return;
@@ -30,9 +39,50 @@
     ]);
   }
 
-  function lista(ligacoes, classe) {
-    return NLK.criar('ul', { class: 'barra-lista ' + classe }, ligacoes.map((ligacao) => item(ligacao, 'barra-ligacao')));
+  const botoesDeGrupo = [];
+
+  // grupo da barra: botão e painel
+  function grupo(dados) {
+    const botaoGrupo = NLK.criar(
+      'button',
+      {
+        class: 'barra-grupo-botao',
+        type: 'button',
+        'aria-expanded': 'false',
+        'aria-controls': 'painel-' + dados.id,
+        'data-ativo': dados.ligacoes.some((ligacao) => ligacao.pagina === paginaAtual) ? 'true' : null,
+      },
+      [NLK.criar('span', {}, [dados.texto]), NLK.criarIcone('M6 9.5l6 6 6-6', '2.4', 'round')]
+    );
+    const painel = NLK.criar(
+      'ul',
+      { class: 'barra-painel', id: 'painel-' + dados.id },
+      dados.ligacoes.map((ligacao) => item(ligacao, 'barra-ligacao'))
+    );
+    const elemento = NLK.criar('div', { class: 'barra-grupo' }, [botaoGrupo, painel]);
+    botoesDeGrupo.push(botaoGrupo);
+    // clique alterna; rato a sair fecha
+    botaoGrupo.addEventListener('click', () => {
+      const abrirAgora = botaoGrupo.getAttribute('aria-expanded') !== 'true';
+      fecharGrupos(botaoGrupo);
+      botaoGrupo.setAttribute('aria-expanded', abrirAgora ? 'true' : 'false');
+    });
+    elemento.addEventListener('mouseleave', () => fecharGrupos(null));
+    return elemento;
   }
+
+  function fecharGrupos(exceto) {
+    botoesDeGrupo.forEach((b) => {
+      if (b !== exceto) b.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  function lista(dados, classe) {
+    return NLK.criar('div', { class: 'barra-lista ' + classe }, [grupo(dados)]);
+  }
+
+  const listaEsquerda = lista(ESQUERDA, 'barra-lista-esquerda');
+  const listaDireita = lista(DIREITA, 'barra-lista-direita');
 
   const marca = NLK.criar(
     'a',
@@ -58,14 +108,21 @@
     NLK.criarIconeFechar(),
   ]);
 
-  const itensDoMenu = ESQUERDA.concat(DIREITA).map((ligacao) => item(ligacao, 'menu-ligacao'));
+  function listaDoMenu(ligacoes) {
+    return NLK.criar('ul', { class: 'menu-lista' }, ligacoes.map((ligacao) => item(ligacao, 'menu-ligacao')));
+  }
+
+  const blocosDoMenu = [listaDoMenu([INICIO])];
+  GRUPOS.forEach((dados) => {
+    blocosDoMenu.push(NLK.criar('h2', { class: 'menu-grupo' }, [dados.texto]), listaDoMenu(dados.ligacoes));
+  });
 
   const menu = NLK.criar(
     'div',
     { class: 'menu-lateral', id: 'menu-lateral', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Menu' },
     [
       NLK.criar('div', { class: 'menu-cabecalho' }, [fechar, NLK.criar('span', { class: 'menu-titulo' }, ['Menu'])]),
-      NLK.criar('nav', { 'aria-label': 'Páginas' }, [NLK.criar('ul', { class: 'menu-lista' }, itensDoMenu)]),
+      NLK.criar('nav', { 'aria-label': 'Páginas' }, blocosDoMenu),
       NLK.criar('div', { class: 'menu-rodape' }, [
         NLK.criar('img', { src: 'media/esferaarmilar.png', alt: '', width: '44', height: '44' }),
         NLK.criar('span', {}, ['New Libertalia Kingdom']),
@@ -110,6 +167,18 @@
     }
   });
 
+  // clique fora fecha os painéis, Escape também
+  document.addEventListener('click', (evento) => {
+    if (!evento.target.closest('.barra-grupo')) fecharGrupos(null);
+  });
+  document.addEventListener('keydown', (evento) => {
+    if (evento.key !== 'Escape') return;
+    const aAberto = botoesDeGrupo.find((b) => b.getAttribute('aria-expanded') === 'true');
+    if (!aAberto) return;
+    fecharGrupos(null);
+    if (barra.contains(document.activeElement)) aAberto.focus();
+  });
+
   // Escape fecha, Tab não sai do menu
   document.addEventListener('keydown', (evento) => {
     if (!aberto()) return;
@@ -145,9 +214,9 @@
   barra.appendChild(
     NLK.criar('nav', { class: 'barra-nav', 'aria-label': 'Principal' }, [
       botao,
-      lista(ESQUERDA, 'barra-lista-esquerda'),
+      listaEsquerda,
       marca,
-      lista(DIREITA, 'barra-lista-direita'),
+      listaDireita,
     ])
   );
   document.body.appendChild(fundo);

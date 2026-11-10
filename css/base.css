@@ -76,16 +76,19 @@ a {
 
 .barra-lista {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
+  align-self: stretch;
   margin: 0;
   padding: 0;
-  list-style: none;
+}
+
+.barra-lista-esquerda {
+  justify-self: end;
+  margin-right: clamp(0px, 4vw, 56px);
 }
 
 .barra-lista-direita {
-  justify-content: flex-end;
-  text-align: right;
+  justify-self: start;
+  margin-left: clamp(0px, 4vw, 56px);
 }
 
 .barra-marca {
@@ -104,51 +107,127 @@ a {
   transform: scale(1.07);
 }
 
+/* Grupos: botão e painel com as ligações */
+
+.barra-grupo {
+  position: relative;
+  display: flex;
+}
+
+.barra-grupo-botao {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.barra-grupo-botao span {
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.barra-grupo-botao svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s ease;
+}
+
+.barra-grupo-botao:hover,
+.barra-grupo-botao[aria-expanded="true"] {
+  color: #ffe14f;
+}
+
+.barra-grupo-botao[data-ativo="true"] span {
+  border-bottom-color: #ffe14f;
+}
+
+.barra-grupo-botao[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.barra-painel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1;
+  min-width: 100%;
+  width: max-content;
+  margin: 0;
+  padding: 6px 0;
+  border-top: 3px solid #e8be1a;
+  border-bottom: 3px solid #e8be1a;
+  background: #00228e;
+  box-shadow: 0 12px 28px rgba(16, 27, 61, 0.3);
+  list-style: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
+}
+
+.barra-grupo-botao[aria-expanded="true"] + .barra-painel {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+@media (hover: hover) {
+  .barra-grupo:hover .barra-painel {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .barra-grupo:hover .barra-grupo-botao {
+    color: #ffe14f;
+  }
+
+  .barra-grupo:hover .barra-grupo-botao svg {
+    transform: rotate(180deg);
+  }
+}
+
 .barra-ligacao {
   display: block;
-  padding: 8px 12px;
-  border-bottom: 2px solid transparent;
+  padding: 13px 24px 13px 21px;
+  border-left: 3px solid transparent;
   color: #ffffff;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   line-height: 1.3;
   text-transform: uppercase;
   text-decoration: none;
-  transition: color 0.2s ease, border-color 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
 .barra-ligacao:hover {
+  background: rgba(255, 255, 255, 0.08);
   color: #ffe14f;
 }
 
 .barra-ligacao[aria-current="page"] {
+  border-left-color: #ffe14f;
   color: #ffe14f;
-  border-bottom-color: #ffe14f;
 }
 
-/* 880px a 959px: ligações mais juntas para caber */
-@media (min-width: 880px) and (max-width: 959px) {
-  .barra-ligacao {
-    padding: 8px 9px;
-    letter-spacing: 0.09em;
-  }
-}
-
-/* 761px a 879px: barra mais junta também */
-@media (min-width: 761px) and (max-width: 879px) {
-  .barra-nav {
-    gap: 8px;
-    padding: 0 12px;
-  }
-
-  .barra-ligacao {
-    padding: 8px 5px;
-    letter-spacing: 0.05em;
-  }
-}
-
-/* 641px a 760px: letra cresce com a largura */
+/* 641px a 760px: barra mais junta */
 @media (min-width: 641px) and (max-width: 760px) {
   .barra-nav {
     gap: 6px;
@@ -160,10 +239,10 @@ a {
     height: 52px;
   }
 
-  .barra-ligacao {
-    padding: 8px 4px;
-    font-size: clamp(0.6875rem, calc(1.68vw + 0.23px), 0.8125rem);
-    letter-spacing: 0.04em;
+  .barra-grupo-botao {
+    padding: 0 6px;
+    font-size: 0.9375rem;
+    letter-spacing: 0.08em;
   }
 }
 
@@ -305,8 +384,19 @@ a {
 
   .menu-lista {
     margin: 0;
-    padding: 8px 0;
+    padding: 4px 0;
     list-style: none;
+  }
+
+  .menu-grupo {
+    margin: 0;
+    padding: 20px 24px 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    color: #ffe14f;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
   }
 
   .menu-ligacao {
