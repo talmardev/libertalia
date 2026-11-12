@@ -1,0 +1,465 @@
+/* Jogo dos serviços de inteligência (js/jogo.js) */
+
+/* aberto: a página por trás não rola */
+html.jogo-aberto,
+html.jogo-aberto body {
+  overflow: hidden;
+}
+
+.jogo [hidden] {
+  display: none !important;
+}
+
+.jogo {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 60;
+  overflow: hidden;
+  outline: none;
+  touch-action: none;
+  overscroll-behavior: none;
+  color: #ffffff;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  background-color: #050b2b;
+  background-image: repeating-linear-gradient(
+      115deg,
+      rgba(0, 34, 142, 0.32),
+      rgba(0, 34, 142, 0.32) 80px,
+      rgba(5, 11, 43, 0) 80px,
+      rgba(5, 11, 43, 0) 160px
+    ),
+    radial-gradient(ellipse at 50% 100%, rgba(0, 34, 142, 0.55), rgba(5, 11, 43, 0) 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.jogo.aberto {
+  opacity: 1;
+}
+
+.jogo-etiqueta {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  margin: 0;
+  padding-left: 12px;
+  border-left: 4px solid #e8be1a;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #e8be1a;
+}
+
+.jogo-sair {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px 0 12px;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  background: rgba(5, 11, 43, 0.6);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.jogo-sair svg {
+  width: 18px;
+  height: 18px;
+}
+
+.jogo-sair:hover,
+.jogo-sair:focus {
+  border-color: #e8be1a;
+  color: #e8be1a;
+  outline: none;
+}
+
+/* palco: retrato de um lado, conversa no outro */
+.jogo-palco {
+  position: absolute;
+  top: 64px;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 34fr) minmax(0, 66fr);
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "retrato coluna";
+  column-gap: 2vw;
+  padding: 0 4vw 5vh;
+}
+
+.jogo-palco.direita {
+  grid-template-columns: minmax(0, 66fr) minmax(0, 34fr);
+  grid-template-areas: "coluna retrato";
+}
+
+.jogo-palco.sem-retrato {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "coluna";
+}
+
+.jogo-palco.sem-retrato .jogo-retrato {
+  display: none;
+}
+
+.jogo-retrato {
+  position: relative;
+  grid-area: retrato;
+  min-height: 0;
+}
+
+.jogo-retrato.entra {
+  animation: jogo-entra 0.45s ease-out;
+}
+
+.jogo-palco.direita .jogo-retrato.entra {
+  animation-name: jogo-entra-direita;
+}
+
+@keyframes jogo-entra {
+  from {
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes jogo-entra-direita {
+  from {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* a placa de cor atrás do retrato */
+.jogo-placa {
+  position: absolute;
+  top: 10%;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  opacity: 0.92;
+  -webkit-clip-path: polygon(10% 0, 100% 8%, 90% 100%, 0 100%);
+  clip-path: polygon(10% 0, 100% 8%, 90% 100%, 0 100%);
+}
+
+.jogo-silhueta,
+.jogo-foto {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.jogo-foto {
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.jogo-coluna {
+  grid-area: coluna;
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 18px;
+  min-width: 0;
+  max-height: 100%;
+}
+
+.jogo-palco.sem-retrato .jogo-coluna {
+  width: 100%;
+  max-width: 62rem;
+  margin: 0 auto;
+}
+
+/* caixa de texto inclinada */
+.jogo-caixa {
+  position: relative;
+  isolation: isolate;
+  margin-top: 20px;
+  padding: 36px 40px 26px 44px;
+}
+
+.jogo-caixa::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  border: 3px solid #ffffff;
+  background: #02061a;
+  box-shadow: 8px 8px 0 #e8be1a;
+  transform: skewX(-4deg);
+}
+
+.jogo-nome {
+  position: absolute;
+  top: -22px;
+  left: 22px;
+  padding: 6px 24px 6px 20px;
+  border: 3px solid #ffffff;
+  color: #ffffff;
+  font-family: Impact, "Arial Black", Haettenschweiler, sans-serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: rotate(-2deg) skewX(-8deg);
+}
+
+.jogo-texto {
+  min-height: 4.4em;
+  margin: 0;
+  font-size: clamp(1.05rem, 2.1vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* invisível, para a caixa não saltar */
+.jogo-resto {
+  opacity: 0;
+}
+
+.jogo-seta {
+  position: absolute;
+  right: 30px;
+  bottom: 16px;
+  width: 0;
+  height: 0;
+  border-top: 14px solid #e8be1a;
+  border-right: 10px solid transparent;
+  border-left: 10px solid transparent;
+  opacity: 0;
+}
+
+.jogo-caixa.pronto .jogo-seta {
+  opacity: 1;
+  animation: jogo-pulsa 1s ease-in-out infinite;
+}
+
+@keyframes jogo-pulsa {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+/* escolhas à Persona */
+.jogo-escolhas {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  max-height: 46vh;
+  max-height: 46svh;
+  padding: 4px 14px 10px 10px;
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+
+.jogo-escolha {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  max-width: 100%;
+  padding: 12px 26px 12px 18px;
+  border: 3px solid #ffffff;
+  background: #ffffff;
+  color: #050b2b;
+  font: inherit;
+  font-size: clamp(1rem, 1.9vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  transform: skewX(-6deg);
+  transition: transform 0.12s ease, background-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.jogo-escolha > span {
+  display: block;
+  transform: skewX(6deg);
+}
+
+.jogo-escolha-numero {
+  font-family: Impact, "Arial Black", Haettenschweiler, sans-serif;
+  font-weight: 400;
+  color: #00228e;
+}
+
+.jogo-escolha:hover,
+.jogo-escolha:focus {
+  outline: none;
+  background: #e8be1a;
+  box-shadow: 6px 6px 0 #00228e;
+  transform: skewX(-6deg) translateX(-10px);
+}
+
+/* o fim da história */
+.jogo-fim {
+  position: absolute;
+  top: 64px;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 0 8vw 6vh;
+  text-align: center;
+}
+
+.jogo-fim-titulo {
+  margin: 0;
+  color: #e8be1a;
+  font-family: Impact, "Arial Black", Haettenschweiler, sans-serif;
+  font-size: clamp(3rem, 12vw, 6rem);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+}
+
+.jogo-fim-texto {
+  max-width: 40rem;
+  margin: 0;
+  font-size: clamp(1.05rem, 2.2vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.jogo-fim-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.jogo-botao {
+  min-height: 46px;
+  padding: 0 26px;
+  border: 3px solid #ffffff;
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transform: skewX(-6deg);
+}
+
+.jogo-botao.principal {
+  border-color: #e8be1a;
+  background: #e8be1a;
+  color: #050b2b;
+}
+
+.jogo-botao:hover,
+.jogo-botao:focus {
+  outline: none;
+  box-shadow: 5px 5px 0 #00228e;
+}
+
+/* estreito ou em pé: retrato por cima */
+@media (max-width: 720px), (orientation: portrait) {
+  .jogo-palco,
+  .jogo-palco.direita {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas: "retrato" "coluna";
+    row-gap: 6px;
+    padding: 0 14px 18px;
+  }
+
+  .jogo-palco.sem-retrato {
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: "coluna";
+  }
+
+  .jogo-retrato {
+    margin: 0 18% -6px;
+  }
+
+  .jogo-caixa {
+    padding: 34px 22px 22px 26px;
+  }
+
+  .jogo-texto {
+    min-height: 5.8em;
+  }
+
+  .jogo-escolhas {
+    max-height: 36vh;
+    max-height: 36svh;
+  }
+
+  .jogo-escolha {
+    padding: 10px 20px 10px 14px;
+  }
+
+  .jogo-etiqueta {
+    right: 120px;
+    font-size: 0.6875rem;
+  }
+}
+
+/* telemóvel deitado: tudo mais baixo */
+@media (max-height: 520px) {
+  .jogo-palco {
+    top: 52px;
+    padding-bottom: 12px;
+  }
+
+  .jogo-caixa {
+    padding: 28px 28px 16px 32px;
+  }
+
+  .jogo-texto {
+    min-height: 3em;
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jogo-retrato.entra,
+  .jogo-palco.direita .jogo-retrato.entra,
+  .jogo-caixa.pronto .jogo-seta {
+    animation: none;
+  }
+}
+
+@media print {
+  .jogo {
+    display: none;
+  }
+}
