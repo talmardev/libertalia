@@ -414,9 +414,10 @@
     mostrar: abrir,
   };
 
-  // sorteio ao carregar, sem pisar o feriado
+  // sorteio ao carregar, sem pisar feriado nem bandeiras
   const feriado = NLK.feriados && NLK.feriados.ativo;
-  if (!feriado && Math.random() < CHANCE && primeiraVez()) {
+  const naPaginaInicial = document.getElementById('inicio') !== null;
+  if (!feriado && !naPaginaInicial && Math.random() < CHANCE && primeiraVez()) {
     window.addEventListener('DOMContentLoaded', abrir);
   }
 })(window.NLK);
