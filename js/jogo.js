@@ -2,28 +2,16 @@
 
 // Jogo dos serviços de inteligência
 (function (NLK) {
-  const CHANCE = 1; // probabilidade ao carregar a página
+  const CHANCE = 0.1; // probabilidade ao carregar a página
   const CHAVE_SESSAO = 'nlk-jogo';
   const VELOCIDADE = 24; // milissegundos por letra
   const SAIDA = 400; // milissegundos, como no CSS
   const SEM_FALANTE = '#inicio';
   const ESCURO = '#0a1030';
 
-  const raiz = document.documentElement;
   const semMovimento = NLK.semMovimento();
   let aberto = false;
   let carregado = false;
-
-  // só uma vez por separador
-  function primeiraVez() {
-    try {
-      if (sessionStorage.getItem(CHAVE_SESSAO) !== null) return false;
-      sessionStorage.setItem(CHAVE_SESSAO, '1');
-      return true;
-    } catch (erro) {
-      return false;
-    }
-  }
 
   // estilos e história só carregam quando faz falta
   function carregar(aoTerminar, aoFalhar) {
@@ -103,7 +91,7 @@
 
   // desenha o jogo e trata da conversa
   function exibir(dados) {
-    const foco = document.activeElement;
+    let libertar = null;
     let estado = { cena: dados.inicio, indice: 0 };
     let falante = SEM_FALANTE;
     let figura = null;
@@ -121,6 +109,8 @@
     const texto = NLK.criar('p', { class: 'jogo-texto' }, [dito, resto]);
     const seta = NLK.criar('span', { class: 'jogo-seta', 'aria-hidden': 'true' });
     const caixa = NLK.criar('div', { class: 'jogo-caixa' }, [nome, texto, seta]);
+    // o leitor de ecrã ouve a frase inteira
+    const anuncio = NLK.criar('p', { class: 'so-leitor', role: 'status' });
     const escolhas = NLK.criar('div', { class: 'jogo-escolhas', role: 'group', 'aria-label': 'Escolhas', hidden: '' });
     const palco = NLK.criar('div', { class: 'jogo-palco' }, [retrato, NLK.criar('div', { class: 'jogo-coluna' }, [escolhas, caixa])]);
 
@@ -140,7 +130,7 @@
     const jogo = NLK.criar(
       'div',
       { class: 'jogo', role: 'dialog', 'aria-modal': 'true', 'aria-label': dados.titulo, tabindex: '-1' },
-      [NLK.criar('p', { class: 'jogo-etiqueta' }, [dados.titulo]), sair, palco, fim]
+      [NLK.criar('p', { class: 'jogo-etiqueta' }, [dados.titulo]), sair, palco, fim, anuncio]
     );
 
     // quem fala: retrato, nome e lado
@@ -241,6 +231,7 @@
         return;
       }
       definirFalante(passo.quem || null);
+      anuncio.textContent = (nome.hidden ? '' : nome.textContent + ': ') + passo.texto;
       escrever(passo.texto, () => {
         if (passo.escolhas) abrirEscolhas(passo.escolhas);
       });
@@ -290,6 +281,7 @@
       palco.hidden = true;
       fimTexto.textContent = final || '';
       fimTexto.hidden = !final;
+      anuncio.textContent = final ? 'Fim. ' + final : 'Fim.';
       fim.hidden = false;
       voltar.focus({ preventScroll: true });
     }
@@ -361,10 +353,8 @@
     function remover() {
       window.clearTimeout(temporizador);
       jogo.remove();
-      raiz.classList.remove('jogo-aberto');
-      raiz.style.paddingRight = '';
+      libertar();
       document.removeEventListener('keydown', aoTecla);
-      if (foco && foco !== document.body && document.contains(foco)) foco.focus();
       aberto = false;
     }
 
@@ -388,9 +378,7 @@
       jogo.addEventListener(tipo, (evento) => evento.stopPropagation(), { passive: true });
     });
 
-    const larguraBarra = window.innerWidth - raiz.clientWidth;
-    if (larguraBarra > 0) raiz.style.paddingRight = larguraBarra + 'px';
-    raiz.classList.add('jogo-aberto');
+    libertar = NLK.prenderPagina('jogo-aberto');
     document.body.appendChild(jogo);
     document.addEventListener('keydown', aoTecla);
     window.requestAnimationFrame(() => jogo.classList.add('aberto'));
@@ -417,7 +405,7 @@
   // sorteio ao carregar, sem pisar feriado nem bandeiras
   const feriado = NLK.feriados && NLK.feriados.ativo;
   const naPaginaInicial = document.getElementById('inicio') !== null;
-  if (!feriado && !naPaginaInicial && Math.random() < CHANCE && primeiraVez()) {
+  if (!feriado && !naPaginaInicial && Math.random() < CHANCE && NLK.primeiraVezNoSeparador(CHAVE_SESSAO)) {
     window.addEventListener('DOMContentLoaded', abrir);
   }
 })(window.NLK);

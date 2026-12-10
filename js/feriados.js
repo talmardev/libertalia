@@ -49,7 +49,6 @@
   const SAIDA = 600; // milissegundos, como no CSS
   const TEMPO_MAXIMO = 15000; // sem bandeira, o texto aparece
 
-  const raiz = document.documentElement;
   const semMovimento = NLK.semMovimento();
   let aberto = false;
 
@@ -57,18 +56,6 @@
   function feriadoDeHoje() {
     const hoje = new Date();
     return FERIADOS.find((feriado) => feriado.dia === hoje.getDate() && feriado.mes === hoje.getMonth() + 1) || null;
-  }
-
-  // só a 1.ª página de cada separador conta
-  function primeiraVisita() {
-    try {
-      if (sessionStorage.getItem(CHAVE_SESSAO) !== null) return false;
-      sessionStorage.setItem(CHAVE_SESSAO, '1');
-      return true;
-    } catch (erro) {
-      // sem armazenamento nunca repete
-      return false;
-    }
   }
 
   // bandeiras.js só carrega quando faz falta
@@ -85,7 +72,7 @@
 
   // desenha o aviso e trata do seu fim
   function exibir(feriado) {
-    const foco = document.activeElement;
+    let libertar = null;
     let bandeiras = null;
     let temporizador = 0;
     let textoVisivel = false;
@@ -136,10 +123,8 @@
     function remover() {
       if (bandeiras) bandeiras.parar();
       aviso.remove();
-      raiz.classList.remove('feriado-aberto');
-      raiz.style.paddingRight = '';
+      libertar();
       document.removeEventListener('keydown', aoTecla);
-      if (foco && foco !== document.body && document.contains(foco)) foco.focus();
       aberto = false;
     }
 
@@ -153,9 +138,7 @@
     }
 
     // a página por trás não rola nem salta
-    const larguraBarra = window.innerWidth - raiz.clientWidth;
-    if (larguraBarra > 0) raiz.style.paddingRight = larguraBarra + 'px';
-    raiz.classList.add('feriado-aberto');
+    libertar = NLK.prenderPagina('feriado-aberto');
     document.body.appendChild(aviso);
     aviso.addEventListener('click', () => {
       if (pronto) fechar();
@@ -177,7 +160,7 @@
   }
 
   // a visita conta em qualquer página
-  const primeira = primeiraVisita();
+  const primeira = NLK.primeiraVezNoSeparador(CHAVE_SESSAO);
   const hoje = primeira ? feriadoDeHoje() : null;
 
   NLK.feriados = {

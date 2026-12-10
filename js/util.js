@@ -67,6 +67,32 @@ window.NLK = window.NLK || {};
   // quem pediu menos movimento no sistema
   NLK.semMovimento = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // verdadeiro só na 1.ª vez do separador
+  NLK.primeiraVezNoSeparador = (chave) => {
+    try {
+      if (sessionStorage.getItem(chave) !== null) return false;
+      sessionStorage.setItem(chave, '1');
+      return true;
+    } catch (erro) {
+      // sem armazenamento nunca repete
+      return false;
+    }
+  };
+
+  // janela por cima: página parada, devolve o libertar
+  NLK.prenderPagina = (classe) => {
+    const raiz = document.documentElement;
+    const foco = document.activeElement;
+    const larguraBarra = window.innerWidth - raiz.clientWidth;
+    if (larguraBarra > 0) raiz.style.paddingRight = larguraBarra + 'px';
+    raiz.classList.add(classe);
+    return () => {
+      raiz.classList.remove(classe);
+      raiz.style.paddingRight = '';
+      if (foco && foco !== document.body && document.contains(foco)) foco.focus();
+    };
+  };
+
   // a gaveta tapou o elemento: a página sobe
   NLK.rolarAteVisivel = (elemento, gaveta) => {
     const caixa = elemento.getBoundingClientRect();
