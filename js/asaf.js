@@ -446,6 +446,8 @@
     let abaAtual = null;
 
     function mostrarAba(nome, comFoco) {
+      // sem votações não há separador a abrir
+      if (nome === 'votacoes' && modelo.votacoes.length === 0) return;
       // abriu nos deputados: ainda sem proposta
       if (nome === 'votacoes' && votacaoAtual === null) mostrarProposta(modelo.votacoes[modelo.votacoes.length - 1]);
       abaAtual = nome;

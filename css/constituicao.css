@@ -108,7 +108,6 @@
 .indice-artigos {
   margin-top: 4px;
   padding-left: 12px;
-  border-left: 2px solid #dfe5f6;
 }
 
 .indice-artigos a {
@@ -152,7 +151,6 @@
 
 .preambulo {
   padding: 4px 0 4px 22px;
-  border-left: 3px solid #c9a227;
   font-style: italic;
 }
 

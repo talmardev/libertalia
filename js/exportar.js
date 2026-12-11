@@ -98,7 +98,10 @@
       botao.setAttribute('aria-busy', 'true');
       Promise.resolve()
         .then(aoClicar)
-        .catch(() => window.alert('Não foi possível criar a imagem.'))
+        .catch((erro) => {
+          console.error(erro);
+          window.alert('Não foi possível criar a imagem.');
+        })
         .then(() => {
           botao.disabled = false;
           botao.removeAttribute('aria-busy');

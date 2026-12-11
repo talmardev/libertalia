@@ -410,7 +410,6 @@
   max-width: calc(100% - 16px);
   padding: 16px 18px 16px;
   border: 1px solid #d9d4c2;
-  border-top: 4px solid #00228e;
   border-radius: 12px;
   background: #ffffff;
   box-shadow: 0 2px 4px rgba(16, 27, 61, 0.08), 0 16px 40px rgba(16, 27, 61, 0.24);
@@ -425,22 +424,6 @@
 /* fixada: aceita cliques */
 .org-ficha.fixada {
   pointer-events: auto;
-}
-
-.org-ficha-coroa {
-  border-top-color: #d4b02a;
-}
-
-.org-ficha-executivo {
-  border-top-color: #12795a;
-}
-
-.org-ficha-judiciario {
-  border-top-color: #9b1f45;
-}
-
-.org-ficha-estados {
-  border-top-color: #5b3a96;
 }
 
 @keyframes org-ficha-entrada {

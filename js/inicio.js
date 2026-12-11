@@ -55,7 +55,7 @@
   }
 
   function nomeDaPagina(endereco) {
-    return endereco.pathname.split('/').pop() || 'index.html';
+    return endereco.pathname.replace(/index\.html$/, '').replace(/\.html$/, '').replace(/\/$/, '');
   }
 
   // ligação clicada, se leva a outra página
