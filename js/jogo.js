@@ -2,7 +2,7 @@
 
 // Jogo dos serviços de inteligência
 (function (NLK) {
-  const CHANCE = 0.1; // probabilidade ao carregar a página
+  const CHANCE = 0; // probabilidade ao carregar a página
   const CHAVE_SESSAO = 'nlk-jogo';
   const VELOCIDADE = 24; // milissegundos por letra
   const SAIDA = 400; // milissegundos, como no CSS

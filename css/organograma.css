@@ -576,3 +576,60 @@
     overscroll-behavior: contain;
   }
 }
+
+/* Lista por braço, só no telemóvel */
+
+.org-lista {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .org-quadro {
+    display: none;
+  }
+
+  .org-lista {
+    display: block;
+  }
+
+  .org-lista-grupo h3 {
+    margin: 20px 0 8px;
+    color: #00228e;
+    font-size: 1.0625rem;
+  }
+
+  .org-lista-grupo:first-child h3 {
+    margin-top: 4px;
+  }
+
+  .org-lista-item {
+    border-top: 1px solid #ece8db;
+  }
+
+  .org-lista-item summary {
+    padding: 12px 0;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .org-lista-sub {
+    display: block;
+    color: #5a6482;
+    font-size: 0.875rem;
+    font-weight: 400;
+  }
+
+  .org-lista-item p,
+  .org-lista-item ul {
+    margin: 0 0 10px;
+    line-height: 1.5;
+  }
+
+  .org-lista-item ul {
+    padding-left: 20px;
+  }
+
+  .org-lista-item a {
+    color: #00228e;
+  }
+}

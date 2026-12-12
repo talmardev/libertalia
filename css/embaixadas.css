@@ -238,3 +238,88 @@
     transition: none;
   }
 }
+
+/* Atalho para a lista de parlamentos */
+
+.pagina-atalho {
+  margin: 20px 0 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.pagina-atalho a {
+  color: #00228e;
+}
+
+.pagina-atalho a::after {
+  content: "\2192";
+  margin-left: 8px;
+}
+
+/* Lista de parlamentos: bandeira, nome e prévias */
+
+.parlamentos-nacao {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  padding: 24px 0;
+  border-top: 1px solid #ece8db;
+}
+
+.parlamentos-identidade {
+  flex: none;
+  width: 150px;
+  text-align: center;
+}
+
+.parlamentos-bandeira {
+  display: block;
+  width: auto;
+  height: 56px;
+  margin: 0 auto;
+  border-radius: 5px;
+  box-shadow: 0 1px 3px rgba(16, 27, 61, 0.3);
+}
+
+.parlamentos-nome {
+  margin: 10px 0 0;
+  color: #00228e;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.parlamentos-parlamento {
+  margin: 4px 0 0;
+  color: #5a6482;
+  font-size: 0.875rem;
+}
+
+.parlamentos-previas {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 360px));
+  gap: 16px;
+  min-width: 0;
+}
+
+.parlamentos-previas .previa {
+  padding: 12px 14px 14px;
+}
+
+.parlamentos-previas .previa-nome {
+  margin-top: 8px;
+  font-size: 1.125rem;
+}
+
+@media (max-width: 640px) {
+  .parlamentos-nacao {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .parlamentos-identidade {
+    width: auto;
+  }
+}

@@ -1,17 +1,25 @@
 'use strict';
 
-// Perfil: a prévia de cada câmara
+// Prévias dos parlamentos, no perfil e na lista
 (function (NLK) {
-  const nacao = NLK.configuracao.embaixadas.find((n) => n.id === document.body.getAttribute('data-nacao'));
-  if (!nacao) return;
+  function nacaoDe(ligacao) {
+    const id = ligacao.getAttribute('data-nacao') || document.body.getAttribute('data-nacao');
+    return NLK.configuracao.embaixadas.find((n) => n.id === id);
+  }
 
+  function falhou(contentor, erro) {
+    console.error(erro);
+    contentor.hidden = true;
+  }
+
+  // câmaras das nações, legislatura mais recente
   document.querySelectorAll('.previa[data-camara]').forEach((ligacao) => {
-    const camara = nacao.parlamento.camaras.find((c) => c.id === ligacao.getAttribute('data-camara'));
+    const nacao = nacaoDe(ligacao);
+    const camara = nacao && nacao.parlamento.camaras.find((c) => c.id === ligacao.getAttribute('data-camara'));
     const contentor = ligacao.querySelector('.hemiciclo');
     const meta = ligacao.querySelector('.previa-meta');
     if (!camara) return;
 
-    // a legislatura mais recente, sem interação
     NLK.carregarCamara(nacao, camara)
       .then(({ modelo, avisos }) => {
         avisos.forEach((aviso) => console.warn(aviso));
@@ -19,9 +27,18 @@
         NLK.criarHemiciclo(contentor).definir(Object.assign(NLK.dadosDoHemiciclo(resumo), NLK.ajustesDoParlamento(resumo)));
         meta.textContent = [camara.tipo, 'Legislatura ' + resumo.legislatura.rotulo].filter((parte) => parte).join(' · ');
       })
-      .catch((erro) => {
-        console.error(erro);
-        contentor.hidden = true;
-      });
+      .catch((erro) => falhou(contentor, erro));
+  });
+
+  // Assembleia do Reino, na lista geral
+  document.querySelectorAll('.previa[data-assembleia]').forEach((ligacao) => {
+    const contentor = ligacao.querySelector('.hemiciclo');
+    NLK.carregarAssembleia()
+      .then((modelo) => {
+        const resumo = NLK.resumirLegislatura(modelo, modelo.legislaturas.length - 1);
+        NLK.criarHemiciclo(contentor, { margemTopo: resumo.governo ? 12 : 40 }).definir(NLK.dadosDoHemiciclo(resumo));
+        ligacao.querySelector('.previa-meta').textContent = resumo.legislatura.titulo;
+      })
+      .catch((erro) => falhou(contentor, erro));
   });
 })(window.NLK);

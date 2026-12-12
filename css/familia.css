@@ -466,66 +466,33 @@
 .simulador-rotulo {
   display: block;
   margin-bottom: 6px;
-  color: #5a6482;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  color: #101b3d;
+  font-size: 0.9375rem;
+  font-weight: 600;
 }
 
 .simulador-escolhas {
   display: flex;
+  gap: 20px;
 }
 
 .simulador-opcao {
-  position: relative;
   display: flex;
-  flex: 1 1 0;
-}
-
-.simulador-opcao input {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
   cursor: pointer;
 }
 
-.simulador-opcao span {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  justify-content: center;
-  padding: 9px 12px;
-  border: 1px solid #c9d0e6;
-  background: #ffffff;
-  color: #101b3d;
-  font-weight: 600;
-  line-height: 1.3;
-  text-align: center;
+.simulador-opcao input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #00228e;
+  cursor: pointer;
 }
 
-.simulador-opcao:first-child span {
-  border-radius: 10px 0 0 10px;
-}
-
-.simulador-opcao:last-child span {
-  margin-left: -1px;
-  border-radius: 0 10px 10px 0;
-}
-
-.simulador-opcao input:checked + span {
-  position: relative;
-  z-index: 1;
-  border-color: #00228e;
-  background: #00228e;
-  color: #ffffff;
-}
-
-.simulador-opcao input:focus-visible + span {
+.simulador-opcao input:focus-visible {
   outline: 3px solid #00228e;
   outline-offset: 2px;
 }
@@ -562,31 +529,19 @@
 }
 
 .simulacao {
-  padding: 20px 22px;
-  border: 1px solid #dbe3f7;
-  border-radius: 14px;
-  background: #f6f8fe;
+  padding-top: 20px;
+  border-top: 1px solid #ece8db;
 }
 
 .simulacao-etiqueta {
-  display: inline-block;
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: #e0e8fb;
-  color: #00228e;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  display: none;
 }
 
 .simulacao-nome {
-  margin: 8px 0 0;
-  font-family: "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style", Georgia, serif;
-  font-size: 1.625rem;
-  font-weight: 600;
-  line-height: 1.15;
-  color: #00228e;
+  margin: 0;
+  color: #101b3d;
+  font-size: 1.25rem;
+  font-weight: 700;
 }
 
 .simulacao-filiacao {
@@ -599,37 +554,35 @@
   grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 20px 40px;
   margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid #dbe3f7;
 }
 
 .simulacao-linhas {
   display: grid;
-  gap: 12px;
+  gap: 8px;
   margin: 0;
 }
 
 .simulacao-linha {
-  display: grid;
-  grid-template-columns: 10.5rem minmax(0, 1fr);
-  align-items: baseline;
-  gap: 2px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
 }
 
 .simulacao-linha dt,
 .simulacao-subtitulo {
   color: #5a6482;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.simulacao-linha dt::after {
+  content: ":";
 }
 
 .simulacao-linha dd {
   margin: 0;
   color: #101b3d;
   font-weight: 600;
-  text-align: right;
 }
 
 .simulacao-parentesco {
@@ -657,8 +610,6 @@
 
 .simulacao-detalhes {
   margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px solid #dbe3f7;
 }
 
 .simulacao-detalhes summary {
@@ -699,20 +650,8 @@
 }
 
 @media (max-width: 480px) {
-  .simulacao {
-    padding: 16px 14px;
-  }
-
   .simulacao-nome {
-    font-size: 1.375rem;
-  }
-
-  .simulacao-linha {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .simulacao-linha dd {
-    text-align: left;
+    font-size: 1.125rem;
   }
 }
 

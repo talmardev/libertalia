@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#00228e">
+  <meta name="description" content="Lista de todos os parlamentos registados, com ligação a cada um.">
+  <base href="../">
+  <title>Parlamentos · Embaixadas · New Libertalia Kingdom</title>
+  <link rel="icon" type="image/png" href="media/esferaarmilar.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pagina.css">
+  <link rel="stylesheet" href="css/hemiciclo.css">
+  <link rel="stylesheet" href="css/embaixadas.css">
+</head>
+<body data-pagina="embaixadas">
+  <header class="barra" id="barra"></header>
+
+  <main class="pagina" id="conteudo">
+    <div class="pagina-cabecalho">
+      <nav class="migalhas" aria-label="Localização">
+        <ol>
+          <li><a href="embaixadas/index.html">Embaixadas</a></li>
+          <li aria-current="page">Parlamentos</li>
+        </ol>
+      </nav>
+      <h1 class="pagina-titulo">Parlamentos</h1>
+    </div>
+
+    <section class="parlamentos-nacao" aria-label="New Libertalia Kingdom">
+      <div class="parlamentos-identidade">
+        <img class="parlamentos-bandeira" src="media/bandeira.png" alt="Bandeira de New Libertalia Kingdom">
+        <h2 class="parlamentos-nome">New Libertalia Kingdom</h2>
+      </div>
+      <div class="parlamentos-previas">
+        <a class="previa" href="assembleia.html" data-assembleia>
+          <div class="hemiciclo"></div>
+          <span class="previa-nome">Assembleia do Reino</span>
+          <span class="previa-meta"></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="parlamentos-nacao" aria-label="Olarista">
+      <div class="parlamentos-identidade">
+        <img class="parlamentos-bandeira" src="media/embaixadas/bandeiras/olarista.png" alt="Bandeira de Olarista">
+        <h2 class="parlamentos-nome">Olarista</h2>
+        <p class="parlamentos-parlamento">Forneiro Nacional</p>
+      </div>
+      <div class="parlamentos-previas">
+        <a class="previa" href="embaixadas/olarista/parlamento/conselheiros.html" data-nacao="olarista" data-camara="conselheiros">
+          <div class="hemiciclo"></div>
+          <span class="previa-nome">Câmara dos Conselheiros</span>
+          <span class="previa-meta"></span>
+        </a>
+        <a class="previa" href="embaixadas/olarista/parlamento/representantes.html" data-nacao="olarista" data-camara="representantes">
+          <div class="hemiciclo"></div>
+          <span class="previa-nome">Câmara dos Representantes</span>
+          <span class="previa-meta"></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="parlamentos-nacao" aria-label="Espargos">
+      <div class="parlamentos-identidade">
+        <img class="parlamentos-bandeira" src="media/embaixadas/bandeiras/espargos.png" alt="Bandeira de Espargos">
+        <h2 class="parlamentos-nome">Espargos</h2>
+      </div>
+      <div class="parlamentos-previas">
+        <a class="previa" href="embaixadas/espargos/parlamento.html" data-nacao="espargos" data-camara="unica">
+          <div class="hemiciclo"></div>
+          <span class="previa-nome">Veche de Espargos</span>
+          <span class="previa-meta"></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="parlamentos-nacao" aria-label="Samosil">
+      <div class="parlamentos-identidade">
+        <img class="parlamentos-bandeira" src="media/embaixadas/bandeiras/samosil.png" alt="Bandeira de Samosil">
+        <h2 class="parlamentos-nome">Samosil</h2>
+      </div>
+      <div class="parlamentos-previas">
+        <a class="previa" href="embaixadas/samosil/parlamento.html" data-nacao="samosil" data-camara="unica">
+          <div class="hemiciclo"></div>
+          <span class="previa-nome">Parlamento</span>
+          <span class="previa-meta"></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="parlamentos-nacao" aria-label="Herya">
+      <div class="parlamentos-identidade">
+        <img class="parlamentos-bandeira" src="media/embaixadas/bandeiras/herya.jpg" alt="Bandeira de Herya">
+        <h2 class="parlamentos-nome">Herya</h2>
+      </div>
+      <div class="parlamentos-previas">
+        <a class="previa" href="embaixadas/herya/parlamento/nacional.html" data-nacao="herya" data-camara="nacional">
+          <div class="hemiciclo"></div>
+          <span class="previa-nome">Parlamento Nacional</span>
+          <span class="previa-meta"></span>
+        </a>
+        <a class="previa" href="embaixadas/herya/parlamento/colonial.html" data-nacao="herya" data-camara="colonial">
+          <div class="hemiciclo"></div>
+          <span class="previa-nome">Parlamento Colonial</span>
+          <span class="previa-meta"></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape" id="rodape"></footer>
+
+  <script src="js/util.js" defer></script>
+  <script src="js/feriados.js" defer></script>
+  <script src="js/jogo.js" defer></script>
+  <script src="js/barra.js" defer></script>
+  <script src="js/rodape.js" defer></script>
+  <script src="js/configuracao.js" defer></script>
+  <script src="js/leitor-csv.js" defer></script>
+  <script src="js/modelo-assembleia.js" defer></script>
+  <script src="js/hemiciclo.js" defer></script>
+  <script src="js/embaixadas.js" defer></script>
+</body>
+</html>

@@ -362,4 +362,36 @@
 
     return { svg, caixas: grupos, fundos, ligacoes };
   };
+
+  const ORDEM_DA_LISTA = ['povo', 'legislativo', 'executivo', 'coroa', 'judiciario', 'estados'];
+
+  // Lista simples por braço, para o telemóvel
+  NLK.criarListaOrganograma = function (contentor, dados) {
+    ORDEM_DA_LISTA.forEach((chave) => {
+      const caixas = dados.caixas.filter((caixa) => caixa.grupo === chave);
+      if (caixas.length === 0) return;
+      const itens = caixas.map((caixa) => {
+        const filhos = [NLK.criar('p', {}, [caixa.resumo])];
+        if (caixa.artigos.length > 0) {
+          const ligacoes = [];
+          caixa.artigos.forEach((numero, i) => {
+            if (i > 0) ligacoes.push(', ');
+            ligacoes.push(NLK.criar('a', { href: '#artigo-' + numero }, [String(numero)]));
+          });
+          filhos.push(NLK.criar('p', { class: 'org-lista-artigos' }, ['Artigos: '].concat(ligacoes)));
+        }
+        if (caixa.pontos.length > 0) {
+          filhos.push(NLK.criar('ul', {}, caixa.pontos.map((ponto) => NLK.criar('li', {}, [ponto]))));
+        }
+        if (caixa.pagina) filhos.push(NLK.criar('p', {}, [NLK.criar('a', { href: caixa.pagina.href }, [caixa.pagina.texto])]));
+        const sub = (caixa.sub || []).join(' ');
+        const titulo = NLK.criar('summary', {}, [caixa.nome]);
+        if (sub) titulo.appendChild(NLK.criar('span', { class: 'org-lista-sub' }, [sub]));
+        return NLK.criar('details', { class: 'org-lista-item' }, [titulo].concat(filhos));
+      });
+      contentor.appendChild(
+        NLK.criar('section', { class: 'org-lista-grupo' }, [NLK.criar('h3', {}, [dados.grupos[chave].nome])].concat(itens))
+      );
+    });
+  };
 })(window.NLK);

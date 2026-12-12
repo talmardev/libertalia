@@ -104,7 +104,7 @@ NLK.configuracao = {
       nome: 'Espargos',
       bandeira: 'media/embaixadas/bandeiras/espargos.png',
       parlamento: {
-        nome: 'Parlamento',
+        nome: 'Veche de Espargos',
         cores: {
           'Partido de Ecolignum': '#2e9e4a',
           'Partido Rublevka': '#d62f2f',

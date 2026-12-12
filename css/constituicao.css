@@ -19,8 +19,9 @@
   text-align: center;
 }
 
-/* instrução do título (rato ou toque) */
-.org-dica-toque {
+/* instrução do título (rato, toque ou lista) */
+.org-dica-toque,
+.org-dica-lista {
   display: none;
 }
 
@@ -78,7 +79,6 @@
 
 .indice-preambulo {
   margin-bottom: 14px;
-  font-family: "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style", Georgia, serif;
   font-weight: 600;
 }
 
@@ -95,7 +95,6 @@
 
 .indice-secao-link {
   display: block;
-  font-family: "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style", Georgia, serif;
   font-weight: 600;
   line-height: 1.3;
 }
@@ -125,141 +124,87 @@
 }
 
 .indice-numero {
-  color: #7a5b00;
-  font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  color: #5a6482;
+  font-weight: 400;
 }
 
-/* Texto: coluna de leitura, em serifa */
+/* Texto: simples, só o necessário para ler bem */
 
 .texto-constitucional {
-  max-width: 44rem;
-  margin: 40px auto 0;
-  font-family: "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style", Georgia, serif;
-  font-size: 1.125rem;
-  line-height: 1.75;
+  max-width: 60rem;
+  margin: 32px auto 0;
+  font-size: 1.25rem;
+  line-height: 1.7;
   color: #101b3d;
 }
 
 .texto-constitucional p {
-  margin: 0 0 0.9em;
-  text-wrap: pretty;
-}
-
-.preambulo {
-  padding: 4px 0 4px 22px;
-  font-style: italic;
+  margin: 0 0 0.8em;
 }
 
 .preambulo-titulo {
-  margin: 0 0 12px;
-  font-size: 1.5rem;
-  font-style: normal;
-  font-weight: 600;
-  color: #00228e;
+  margin: 0 0 8px;
+  font-size: 1.625rem;
+  font-weight: 700;
 }
 
 .secao {
-  margin-top: 64px;
+  margin-top: 48px;
   scroll-margin-top: 96px;
 }
 
 .secao-titulo {
   display: flex;
   flex-direction: column;
-  gap: 4px;
   margin: 0 0 8px;
-  padding-top: 20px;
-  border-top: 3px solid #e8be1a;
+  font-size: 1.625rem;
+  font-weight: 700;
 }
 
 .secao-numero,
 .artigo-numero {
-  color: #7a5b00;
-  font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.secao-nome {
-  font-size: 1.875rem;
-  font-weight: 600;
-  line-height: 1.15;
-  color: #00228e;
+  font-size: 1rem;
+  font-weight: 400;
+  color: #5a6482;
 }
 
 /* subsecções (4.1 e 4.2) */
 .secao-sub {
-  margin-top: 40px;
+  margin-top: 32px;
 }
 
 .secao-sub .secao-titulo {
-  border-top: 2px solid #ecd9a0;
-}
-
-.secao-sub .secao-nome {
-  font-size: 1.5rem;
+  font-size: 1.375rem;
 }
 
 .artigo {
-  margin-top: 32px;
-  padding: 4px 0;
+  margin-top: 24px;
   scroll-margin-top: 96px;
 }
 
 .artigo-titulo {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  margin: 0 0 10px;
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+  font-weight: 700;
 }
 
-.artigo-nome {
-  font-size: 1.3125rem;
-  font-weight: 600;
-  line-height: 1.25;
-  color: #00228e;
-}
-
-/* alíneas e números, com o marcador de lado */
-.alinea,
-.numero {
-  display: flex;
-  gap: 0.6em;
-  padding-left: 0.5em;
-}
-
+/* alíneas e números, com a marca em linha */
 .marca {
-  flex: none;
-  min-width: 1.5em;
-  color: #00228e;
-  font-weight: 600;
-}
-
-.alinea-texto {
-  flex: 1;
-  min-width: 0;
+  margin-right: 0.4em;
+  font-weight: 700;
 }
 
 .itens {
-  margin: 0 0 0.9em;
-  padding-left: 2.6em;
-}
-
-.itens li {
-  margin-bottom: 0.25em;
+  margin: 0 0 0.8em;
+  padding-left: 1.6em;
 }
 
 /* artigo aberto por uma ligação */
 .artigo:target {
-  border-radius: 6px;
   background: #fff8e1;
-  box-shadow: 0 0 0 12px #fff8e1;
+  box-shadow: 0 0 0 8px #fff8e1;
 }
 
 /* ecrãs estreitos */
@@ -267,6 +212,22 @@
 @media (max-width: 1040px) {
   .org-dica {
     display: block;
+  }
+}
+
+/* no telemóvel há lista e não rolagem */
+@media (max-width: 720px) {
+  .org-dica {
+    display: none;
+  }
+
+  .org-dica-rato,
+  .org-dica-toque {
+    display: none;
+  }
+
+  .org-dica-lista {
+    display: inline;
   }
 }
 
@@ -281,38 +242,12 @@
   }
 
   .texto-constitucional {
-    margin-top: 28px;
-    font-size: 1.0625rem;
+    margin-top: 24px;
+    font-size: 1.125rem;
   }
 
   .secao {
-    margin-top: 48px;
-  }
-
-  .secao-nome {
-    font-size: 1.5rem;
-  }
-
-  .secao-sub .secao-nome {
-    font-size: 1.3125rem;
-  }
-
-  .artigo-nome {
-    font-size: 1.1875rem;
-  }
-
-  .preambulo {
-    padding-left: 14px;
-  }
-
-  .alinea,
-  .numero {
-    gap: 0.5em;
-    padding-left: 0;
-  }
-
-  .itens {
-    padding-left: 1.6em;
+    margin-top: 40px;
   }
 
   .indice-nav {

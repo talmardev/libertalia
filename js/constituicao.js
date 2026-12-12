@@ -9,6 +9,8 @@
 
   const dados = NLK.dadosOrganograma;
   const organograma = NLK.criarOrganograma(raiz, dados);
+  const lista = document.getElementById('org-lista');
+  if (lista) NLK.criarListaOrganograma(lista, dados);
   const caixas = {};
   dados.caixas.forEach((caixa) => {
     caixas[caixa.id] = caixa;
