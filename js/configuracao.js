@@ -71,13 +71,32 @@ NLK.configuracao = {
     corFalta: '#9aa3b2',
     // lugares de quem não participou (AUSENTE)
     corAusente: '#dde1e9',
+    // quinzenas acabadas: quem não votou não participou
+    quinzenasTerminadas: ['I.1', 'I.2', 'I.3'],
   },
+
+  // escala de viagem das embaixadas
+  niveisDeViagem: [
+    { nivel: 1, nome: 'Precauções Normais', descricao: 'Viajem segura, serviços de segurança e saúde estáveis.' },
+    { nivel: 2, nome: 'Maior Precaução', descricao: 'Crime frequente contra turistas. Serviços de segurança e saúde pouco estáveis.' },
+    {
+      nivel: 3,
+      nome: 'Reconsidere viagem',
+      descricao: 'Crise política ou social moderada, grande dificuldade nas autoridades locais em manterem a segurança e a saúde.',
+    },
+    {
+      nivel: 4,
+      nome: 'Não viaje',
+      descricao: 'A sua segurança e saúde estão num risco muito elevado. Se estiver no território considere voltar para NLK.',
+    },
+  ],
 
   // nações com parlamento alojado no site
   embaixadas: [
     {
       id: 'olarista',
       nome: 'Olarista',
+      nivel: 1,
       bandeira: 'media/embaixadas/bandeiras/olarista.png',
       parlamento: {
         nome: 'Forneiro Nacional',
@@ -102,6 +121,7 @@ NLK.configuracao = {
     {
       id: 'espargos',
       nome: 'Espargos',
+      nivel: 1,
       bandeira: 'media/embaixadas/bandeiras/espargos.png',
       parlamento: {
         nome: 'Veche de Espargos',
@@ -118,6 +138,7 @@ NLK.configuracao = {
     {
       id: 'samosil',
       nome: 'Samosil',
+      nivel: 1,
       bandeira: 'media/embaixadas/bandeiras/samosil.png',
       parlamento: {
         nome: 'Parlamento',
@@ -135,6 +156,7 @@ NLK.configuracao = {
     {
       id: 'herya',
       nome: 'Herya',
+      nivel: 2,
       bandeira: 'media/embaixadas/bandeiras/herya.jpg',
       parlamento: {
         nome: 'Parlamento',
