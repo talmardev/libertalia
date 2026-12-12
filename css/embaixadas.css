@@ -323,3 +323,74 @@
     width: auto;
   }
 }
+
+/* Nível de viagem */
+
+.nivel-1 {
+  color: #1a7f37;
+}
+
+.nivel-2 {
+  color: #8a6d00;
+}
+
+.nivel-3 {
+  color: #c2570c;
+}
+
+.nivel-4 {
+  color: #c62828;
+}
+
+.nivel-viagem {
+  margin-top: 28px;
+  max-width: 640px;
+}
+
+.nivel-titulo {
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+
+.nivel-titulo a {
+  color: #00228e;
+  font-weight: 600;
+}
+
+.nivel-atual {
+  margin: 2px 0 0;
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.nivel-descricao {
+  margin: 4px 0 0;
+  line-height: 1.5;
+}
+
+.nivel-escala {
+  margin-top: 12px;
+}
+
+.nivel-escala summary {
+  color: #00228e;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nivel-escala dl {
+  margin: 12px 0 0;
+}
+
+.nivel-linha {
+  margin-bottom: 12px;
+}
+
+.nivel-linha dt {
+  font-weight: 700;
+}
+
+.nivel-linha dd {
+  margin: 2px 0 0;
+  line-height: 1.5;
+}

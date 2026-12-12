@@ -4,7 +4,7 @@ window.NLK = window.NLK || {};
 
 // Modelo da ASAF: dados e contas das vistas
 (function (NLK) {
-  const { coresDosVotos, corFalta: COR_FALTA, corAusente: COR_AUSENTE } = NLK.configuracao.asaf;
+  const { coresDosVotos, corFalta: COR_FALTA, corAusente: COR_AUSENTE, quinzenasTerminadas = [] } = NLK.configuracao.asaf;
 
   // votos pela ordem da legenda (código dos dados)
   NLK.votosAsaf = [
@@ -18,8 +18,16 @@ window.NLK = window.NLK || {};
   const FALTA = { codigo: '', nome: 'Ainda não votou', cor: COR_FALTA };
   const AUSENTE = { codigo: 'P', nome: 'Não participou', cor: COR_AUSENTE };
 
-  function votoPorCodigo(codigo) {
-    return NLK.votosAsaf.find((v) => v.codigo === codigo) || (codigo === AUSENTE.codigo ? AUSENTE : FALTA);
+  // célula vazia numa quinzena acabada conta como ausente
+  function votoPorCodigo(codigo, terminada) {
+    const voto = NLK.votosAsaf.find((v) => v.codigo === codigo);
+    if (voto) return voto;
+    return codigo === AUSENTE.codigo || (terminada && !codigo) ? AUSENTE : FALTA;
+  }
+
+  function quinzenaTerminada(votacao) {
+    const id = (votacao.legislatura + '.' + votacao.votacao).toLowerCase();
+    return quinzenasTerminadas.some((q) => q.toLowerCase() === id);
   }
 
   function lugaresDe(partido, legislatura) {
@@ -117,11 +125,12 @@ window.NLK = window.NLK || {};
 
   // Uma votação: totais, estado e votos
   NLK.resumirVotacaoAsaf = function (modelo, votacao) {
+    const terminada = quinzenaTerminada(votacao);
     const linhas = modelo.partidos
       .map((partido) => ({
         partido,
         lugares: lugaresDe(partido, votacao.legislatura),
-        voto: votoPorCodigo(votacao.votos[partido.id]),
+        voto: votoPorCodigo(votacao.votos[partido.id], terminada),
       }))
       .filter((l) => l.lugares > 0);
 
