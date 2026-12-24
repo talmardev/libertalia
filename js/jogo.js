@@ -407,5 +407,8 @@
   const naPaginaInicial = document.getElementById('inicio') !== null;
   if (!feriado && !naPaginaInicial && Math.random() < CHANCE && NLK.primeiraVezNoSeparador(CHAVE_SESSAO)) {
     window.addEventListener('DOMContentLoaded', abrir);
+  } else if (!feriado && /[?&]jogo(&|=|$)/.test(window.location.search)) {
+    // ?jogo abre-o sempre
+    window.addEventListener('DOMContentLoaded', abrir);
   }
 })(window.NLK);

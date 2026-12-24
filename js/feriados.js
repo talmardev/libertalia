@@ -161,7 +161,10 @@
 
   // a visita conta em qualquer página
   const primeira = NLK.primeiraVezNoSeparador(CHAVE_SESSAO);
-  const hoje = primeira ? feriadoDeHoje() : null;
+  // ?feriado=id mostra esse feriado
+  const pedido = /[?&]feriado=([a-z]+)/.exec(window.location.search);
+  const forcado = pedido && FERIADOS.find((item) => item.id === pedido[1]);
+  const hoje = forcado || (primeira ? feriadoDeHoje() : null);
 
   NLK.feriados = {
     // verdadeiro na 1.ª página de um feriado
