@@ -239,6 +239,24 @@
   }
 }
 
+/* Texto da nação, num cartão */
+
+.perfil-texto {
+  max-width: 760px;
+  margin: 28px 0 0;
+}
+
+.perfil-texto .cartao-titulo {
+  margin-bottom: 10px;
+}
+
+.perfil-texto-corpo {
+  margin: 0;
+  font-size: 1.1875rem;
+  line-height: 1.7;
+  color: #101b3d;
+}
+
 /* Atalho para a lista de parlamentos */
 
 .pagina-atalho {

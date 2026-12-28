@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#00228e">
+  <meta name="robots" content="noindex">
+  <title>Página não encontrada | New Libertalia Kingdom</title>
+  <script>
+    // shortcut: assume o repositório libertalia, mudar se o nome mudar
+    // os recursos escrevem-se por script, para valerem a partir da raiz
+    var RAIZ = location.pathname.indexOf('/libertalia/') === 0 ? '/libertalia/' : '/';
+    if (location.protocol !== 'file:') document.write('<base href="' + RAIZ + '">');
+    document.write('<link rel="icon" type="image/png" href="media/esferaarmilar.png">');
+    document.write('<link rel="stylesheet" href="css/base.css">');
+    document.write('<link rel="stylesheet" href="css/pagina.css">');
+  </script>
+  <style>
+    .pagina-atalhos { margin: 28px 0 0; padding: 0; list-style: none; }
+    .pagina-atalhos li { margin: 0 0 12px; font-size: 1.125rem; font-weight: 700; }
+    .pagina-atalhos a { color: #00228e; }
+    .pagina-atalhos a::after { content: "\2192"; margin-left: 8px; }
+  </style>
+</head>
+<body data-pagina="404">
+  <header class="barra" id="barra"></header>
+
+  <main class="pagina" id="conteudo">
+    <div class="pagina-cabecalho">
+      <h1 class="pagina-titulo">Página não encontrada</h1>
+      <p class="pagina-subtitulo">O endereço que abriu não existe, ou a página mudou de sítio.</p>
+    </div>
+
+    <ul class="pagina-atalhos">
+      <li><a href="index.html">Voltar à página inicial</a></li>
+      <li><a href="constituicao.html">Constituição</a></li>
+      <li><a href="familia.html">Família Real</a></li>
+      <li><a href="assembleia.html">Assembleia do Reino</a></li>
+      <li><a href="asaf.html">ASAF</a></li>
+      <li><a href="embaixadas/index.html">Embaixadas</a></li>
+    </ul>
+  </main>
+
+  <footer class="rodape" id="rodape"></footer>
+
+  <script>
+    ['util', 'feriados', 'jogo', 'barra', 'rodape'].forEach(function (nome) {
+      document.write('<script src="js/' + nome + '.js" defer><\/script>');
+    });
+  </script>
+</body>
+</html>

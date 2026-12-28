@@ -97,6 +97,7 @@ NLK.configuracao = {
       id: 'olarista',
       nome: 'Olarista',
       nivel: 1,
+      texto: 'Olarista é um dos amigos mais próximos de Libertalia. A amizade foi-se construindo em visitas e celebrações partilhadas e ficou provada nas horas mais difíceis, quando Olarista estendeu a mão ao nosso povo. Libertalia não esquece e vê em Olarista um parceiro de confiança, hoje e amanhã.',
       bandeira: 'media/embaixadas/bandeiras/olarista.png',
       parlamento: {
         nome: 'Forneiro Nacional',
@@ -122,6 +123,7 @@ NLK.configuracao = {
       id: 'espargos',
       nome: 'Espargos',
       nivel: 1,
+      texto: 'Libertalia olha para Espargos com interesse e boa vontade. É uma nação com voz própria e com o seu próprio parlamento, com quem Libertalia quer conhecer-se melhor e construir, passo a passo, uma relação de respeito e cooperação.',
       bandeira: 'media/embaixadas/bandeiras/espargos.png',
       parlamento: {
         nome: 'Veche de Espargos',
@@ -139,6 +141,7 @@ NLK.configuracao = {
       id: 'samosil',
       nome: 'Samosil',
       nivel: 1,
+      texto: 'Samosil é um dos grandes parceiros de Libertalia e um amigo com quem se conversa sempre de frente. Os dois países comerciam e cooperam em benefício dos seus povos e, onde há diferenças, Libertalia prefere a franqueza e a diplomacia ao silêncio. A porta de Libertalia está sempre aberta a Samosil.',
       bandeira: 'media/embaixadas/bandeiras/samosil.png',
       parlamento: {
         nome: 'Parlamento',
@@ -157,6 +160,7 @@ NLK.configuracao = {
       id: 'herya',
       nome: 'Herya',
       nivel: 2,
+      texto: 'Libertalia respeita Herya e quer com ela uma relação de paz e de entendimento. As duas nações têm interesses comuns na região de Saudoso e o diálogo mostrou que, havendo vontade dos dois lados, as divergências resolvem-se à mesa e não pela tensão. Libertalia quer continuar por esse caminho, o da cooperação e da confiança.',
       bandeira: 'media/embaixadas/bandeiras/herya.jpg',
       parlamento: {
         nome: 'Parlamento',
