@@ -220,7 +220,7 @@
     }
     const caixa = NLK.criar(
       'section',
-      { class: 'bio', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Biografia de ' + pessoa.nomeCompleto, tabindex: '-1' },
+      { class: imagem ? 'bio' : 'bio sem-foto', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Biografia de ' + pessoa.nomeCompleto, tabindex: '-1' },
       [
         fechar,
         imagem

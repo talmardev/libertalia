@@ -815,6 +815,13 @@ html.bio-aberta body {
   outline: none;
 }
 
+/* sem foto: janela mais estreita */
+.bio.sem-foto {
+  max-width: 940px;
+  height: auto;
+  max-height: 100%;
+}
+
 /* foto inteira, a largura segue a altura */
 .bio-foto {
   position: relative;
@@ -952,7 +959,7 @@ html.bio-aberta body {
 .bio-texto p {
   margin: 8px 0 0;
   color: #1c2547;
-  font-size: clamp(0.9375rem, 2.05vh, 1.15rem);
+  font-size: clamp(0.9375rem, 1.95vh, 1.15rem);
   line-height: 1.6;
 }
 
