@@ -51,7 +51,8 @@
 
   // Ficha
 
-  function preencherFicha(id, fixada) {
+  // título, nome e linhas da pessoa
+  function detalhesDaFicha(id) {
     // idades dos vivos: ano do relógio
     const dados = NLK.fichaDaPessoa(familia.porId[id], NLK.anoAtual());
     const coroa = NLK.criarIconeCoroa(dados.papel);
@@ -66,7 +67,7 @@
       )
     );
 
-    const detalhes = [
+    return [
       NLK.criar('p', { class: 'ficha-titulo' }, [dados.titulo]),
       NLK.criar('div', { class: 'ficha-cabecalho' }, [
         coroa ? NLK.criar('span', { class: 'ficha-coroa' }, [coroa]) : null,
@@ -74,6 +75,20 @@
       ]),
       linhas,
     ];
+  }
+
+  function preencherFicha(id, fixada) {
+    const detalhes = detalhesDaFicha(id);
+    // quem tem biografia avisa do clique
+    if (familia.porId[id].biografia) {
+      detalhes.push(
+        NLK.criar('p', { class: 'ficha-dica' }, [
+          NLK.criar('span', { class: 'dica-rato' }, ['Clique']),
+          NLK.criar('span', { class: 'dica-toque' }, ['Toque']),
+          ' para ler a biografia.',
+        ])
+      );
+    }
     const retrato = retratos[id] || null;
 
     ficha.textContent = '';
@@ -118,7 +133,7 @@
     Object.keys(arvore.cartoes).forEach((chave) => {
       const cartao = arvore.cartoes[chave];
       cartao.classList.toggle('ativa', chave === id);
-      cartao.setAttribute('aria-pressed', chave === estado.fixada ? 'true' : 'false');
+      if (!familia.porId[chave].biografia) cartao.setAttribute('aria-pressed', chave === estado.fixada ? 'true' : 'false');
       if (chave === id) cartao.setAttribute('aria-describedby', 'ficha');
       else cartao.removeAttribute('aria-describedby');
     });
@@ -156,6 +171,86 @@
     aplicar();
   }
 
+  // Biografia em janela, só para quem a tem
+
+  let biografia = null;
+  let libertarPagina = null;
+
+  // quem tem biografia abre uma janela
+  familia.pessoas.forEach((pessoa) => {
+    const cartao = arvore.cartoes[pessoa.id];
+    if (!pessoa.biografia || !cartao) return;
+    cartao.removeAttribute('aria-pressed');
+    cartao.setAttribute('aria-haspopup', 'dialog');
+  });
+
+  function fecharBiografia() {
+    if (biografia === null) return;
+    biografia.parentNode.removeChild(biografia);
+    biografia = null;
+    libertarPagina();
+  }
+
+  function abrirBiografia(id) {
+    const pessoa = familia.porId[id];
+    fecharBiografia();
+    estado.rato = null;
+    estado.fixada = null;
+    aplicar();
+
+    const fechar = NLK.criar('button', { class: 'bio-fechar', type: 'button', 'aria-label': 'Fechar' }, [
+      NLK.criarIconeFechar(),
+    ]);
+    // miniatura primeiro, depois a versão grande
+    const imagem = pessoa.retrato
+      ? NLK.criar('img', {
+          class: 'bio-retrato',
+          src: pessoa.retrato,
+          alt: 'Retrato de ' + pessoa.nomeCompleto,
+          width: '480',
+          height: '720',
+        })
+      : null;
+    if (imagem && pessoa.retratoGrande) {
+      const grande = new Image();
+      grande.onload = () => {
+        imagem.src = pessoa.retratoGrande;
+      };
+      grande.src = pessoa.retratoGrande;
+    }
+    const caixa = NLK.criar(
+      'section',
+      { class: 'bio', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Biografia de ' + pessoa.nomeCompleto, tabindex: '-1' },
+      [
+        fechar,
+        imagem
+          ? NLK.criar('div', { class: 'bio-foto', estilo: { backgroundImage: 'url(' + pessoa.retrato + ')' } }, [imagem])
+          : null,
+        NLK.criar(
+          'div',
+          { class: 'bio-corpo' },
+          detalhesDaFicha(id).concat([
+            NLK.criar('p', { class: 'bio-rotulo' }, ['Biografia']),
+            NLK.criar('div', { class: 'bio-texto' }, pessoa.biografia.map((texto) => NLK.criar('p', {}, [texto]))),
+          ])
+        ),
+      ]
+    );
+    biografia = NLK.criar('div', { class: 'bio-fundo' }, [caixa]);
+    biografia.addEventListener('click', (e) => {
+      if (e.target === biografia || e.target.closest('.bio-fechar')) fecharBiografia();
+    });
+    libertarPagina = NLK.prenderPagina('bio-aberta');
+    document.body.appendChild(biografia);
+    caixa.focus();
+  }
+
+  // com biografia abre janela, senão fixa
+  function acionar(id) {
+    if (familia.porId[id].biografia) abrirBiografia(id);
+    else alternarFixada(id);
+  }
+
   // rato mostra, clique ou toque fixa
   arvore.svg.addEventListener('pointerover', (e) => {
     if (e.pointerType === 'mouse') apontar(idDe(e.target));
@@ -165,7 +260,7 @@
   });
   arvore.svg.addEventListener('click', (e) => {
     const id = idDe(e.target);
-    if (id !== null) alternarFixada(id);
+    if (id !== null) acionar(id);
   });
 
   // Teclado: foco mostra, Enter ou espaço fixa
@@ -182,7 +277,7 @@
     const id = idDe(e.target);
     if (id !== null && (e.key === 'Enter' || e.key === ' ')) {
       e.preventDefault();
-      alternarFixada(id);
+      acionar(id);
     }
   });
 
@@ -194,6 +289,15 @@
     if (!e.target.closest('.pessoa, .ficha')) libertar();
   });
   document.addEventListener('keydown', (e) => {
+    if (biografia !== null) {
+      if (e.key === 'Escape') fecharBiografia();
+      // só o botão de fechar aceita foco
+      else if (e.key === 'Tab') {
+        e.preventDefault();
+        biografia.querySelector('.bio-fechar').focus();
+      }
+      return;
+    }
     if (e.key === 'Escape') libertar();
   });
 

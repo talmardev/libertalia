@@ -36,10 +36,22 @@ NLK.dadosFamilia = {
 
     { id: 'julia', nome: ['Júlia Moura'], sexo: 'f', nasc: 1984, morte: null, local: 'Libertalia',
       linha: 4, x: 131,
-      retrato: 'media/retratos/ficha/julia.jpg' },
+      retrato: 'media/retratos/ficha/julia.jpg',
+      retratoGrande: 'media/retratos/grande/julia.jpg',
+      biografia: [
+        'Nasceu no seio de uma família de classe média. Aos 18 anos, num evento da Universidade Nobre de Faro, conheceu o então Príncipe Herdeiro Edwards e os dois tornaram-se grandes amigos antes de se tornarem um casal.',
+        'Nas primeiras semanas de relação, Júlia pensava que Edwards era apenas de uma família rica. Só quando a mãe dele quis conhecê-la é que lhe contou que era o Príncipe Herdeiro, e a reação dela ficou na história da família: "A Rainha quer-me conhecer a mim?" Dias depois, os pais de Júlia jantaram no Palácio Real com D. Inês, D. João e Edwards e, perante o espanto de todos, foi D. Inês quem os tranquilizou: não tinham de se preocupar com o estatuto social.',
+        'Casou com o Rei em 2008, com um cortejo que juntou cerca de 25 mil pessoas nas ruas da capital, e é mãe de Joana, Ricardo e Gonçalo. Rainha Consorte desde 2014, acompanha o Rei nas cerimónias nacionais e nas visitas de Estado, como a que fizeram a Olarista, e já foi indicada por ele como Representante Real quando se ausentou do País. Na vida em família, foi ela quem publicou o vídeo com todos a cantar os parabéns ao Rei no seu aniversário, e no Natal de 2026 falou ao telefone, ao lado dele, com famílias que perderam alguém nos ataques das facções.',
+      ] },
     { id: 'edwards3', nome: ['D. Edwards III'], sexo: 'm', nasc: 1979, morte: null, local: 'Libertalia', //Sua Majestade o Rei
       linha: 4, x: 321,
-      retrato: 'media/retratos/ficha/edwards3.jpg' },
+      retrato: 'media/retratos/ficha/edwards3.jpg',
+      retratoGrande: 'media/retratos/grande/edwards3.jpg',
+      biografia: [
+        'Nasceu no Hospital da Realeza, filho de D. Inês e de D. João. Nessa tarde, uma multidão encheu as ruas à volta do hospital e viu o pai mostrá-lo da varanda, como manda a tradição quando nasce um herdeiro. Cresceu num ambiente reservado e só aos 16 anos saiu dele, ao entrar na Escola Secundária Farense, uma escola pública. Foi o primeiro membro da Família Real a fazê-lo e o exemplo ficou: é o caminho que os novos membros da família seguem até hoje.',
+        'Aos 18 anos entrou na Universidade Nobre de Faro, onde se licenciou em Assuntos da Realeza e fez depois o mestrado em Ciência Política. Foi também na universidade que conheceu Júlia Moura. Casaram em 2008 e têm três filhos: Joana, Ricardo e Gonçalo. Quando volta à universidade, gosta de recordar os seus tempos de estudante e de o fazer com humor. Gosta também de desporto: em 2006 marcou três golos num jogo de futebol amador no Estádio Nacional, organizado para incentivar a prática desportiva.',
+        'Foi Ministro da Realeza entre 2006 e 2011. Em 2014, quando D. Inês decidiu abdicar, subiu ao trono a 3 de outubro e foi coroado a 19 de novembro, perante chefes de Estado e de Governo de países vizinhos e aliados. Desde então aproximou o discurso de Natal dos Libertalians: foi o primeiro a fazê-lo fora do interior do Palácio, nos jardins, e nunca o faz sentado. Em 2026 terminou a mensagem a sentar-se à mesa de Natal com a Rainha e os três filhos, uma imagem de família que os Libertalians acolheram com enorme carinho.',
+      ] },
     { id: 'clara', nome: ['Clara'], sexo: 'f', nasc: 1983, morte: null, local: 'Libertalia',
       linha: 4, x: 467 },
     { id: 'lucas', nome: ['Lucas'], sexo: 'm', nasc: 1986, morte: null, local: 'Libertalia',
@@ -53,7 +65,13 @@ NLK.dadosFamilia = {
 
     { id: 'joana', nome: ['Joana de', 'Lourenço'], sexo: 'f', nasc: 2004, morte: null, local: 'Libertalia', //crush de todos os putos do secundario em Libertalia
       linha: 5, x: 78,
-      retrato: 'media/retratos/ficha/joana.jpg' },
+      retrato: 'media/retratos/ficha/joana.jpg',
+      retratoGrande: 'media/retratos/grande/joana.jpg',
+      biografia: [
+        'Nasceu no Hospital da Realeza e nunca tinha havido tanta gente à porta do hospital para conhecer um futuro monarca. Foi o pai quem a mostrou da varanda, já perto da meia-noite, com D. Inês ao lado. Era Princesa da Herança quando, em 2014, a avó abdicou e ela passou, com apenas 10 anos, a Princesa Herdeira.',
+        'Até ao 9.º ano estudou num ambiente muito protegido e foi no 10.º que mudou para uma escola pública, onde fez o seu grupo de amigos, com duas amigas que já a acompanhavam desde o 7.º ano. Frequentou depois a Universidade Nobre de Faro, onde recebeu um prémio de mérito pelos resultados académicos, e aos 18 anos tornou-se Conselheira de Estado. Gosta de começar o dia com uma corrida, muitas vezes com primos, de aprender qualquer coisa nova ao fim da tarde e de passar as noites com a família e os amigos, entre concertos, cinema ou simplesmente em casa.',
+        'É uma figura de referência para os jovens de Libertalia e defende que se fale abertamente de saúde mental, com mais apoio psicológico nas escolas e nas universidades. Em 2026, durante os Ataques das Facções e com os pais em visita de Estado a Olarista, assumiu a representação da Coroa no Comando Nacional e falou ao País. O Supremo Tribunal reconheceu, por unanimidade, que agiu dentro da lei, e o Rei condecorou-a com a Medalha de Mérito da Defesa Interna. Aos jovens que a admiram deixa uma mensagem simples: coragem e autenticidade.',
+      ] },
     { id: 'ricardo', nome: ['Ricardo de', 'Lourenço'], sexo: 'm', nasc: 2007, morte: null, local: 'Libertalia',
       linha: 5, x: 226 },
     { id: 'goncalo', nome: ['Gonçalo de', 'Lourenço'], sexo: 'm', nasc: 2010, morte: null, local: 'Libertalia',
