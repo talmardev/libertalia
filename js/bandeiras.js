@@ -52,14 +52,17 @@
   }
 
   // Uma instância desenha as bandeiras de uma tela
-  function criarBandeiras(tela, palco, quantas) {
+  function criarBandeiras(tela, palco, quantas, opcoes) {
     if (!tela || !palco || !tela.getContext) return null;
+    // imagens: ficheiros; ordem: imagem de cada bandeira
+    const { imagens = null, ordem = null } = opcoes || {};
 
     const ctx = tela.getContext('2d');
     const ventos = VENTO.slice(0, quantas);
     const FIM_ENTRADA = INICIO + (ventos.length - 1) * INTERVALO + DURACAO_SUBIDA;
 
-    const imagem = new Image();
+    const lista = (imagens || ['media/bandeira.png']).map(() => new Image());
+    const imagem = lista[0];
     let ouvintes = {};
     let pedido = false;
     let itens = [];
@@ -77,8 +80,8 @@
     let parado = false;
 
     // Medidas a partir da largura da bandeira
-    function medidas(largura) {
-      const altura = Math.round(largura * (imagem.naturalHeight / imagem.naturalWidth));
+    function medidas(largura, base = imagem) {
+      const altura = Math.round(largura * (base.naturalHeight / base.naturalWidth));
       const espessura = Math.max(3, largura * 0.016);
       const raioPonta = espessura * 1.05;
       const folgaTopo = raioPonta + espessura * 0.9; // da ponta do mastro ao topo da bandeira
@@ -91,14 +94,39 @@
     }
 
     // imagem no tamanho final (fatias nítidas e baratas)
-    function prepararImagem(largura, altura) {
+    function prepararImagem(largura, altura, base = imagem) {
       const copia = document.createElement('canvas');
       copia.width = Math.round(largura * escalaPixeis);
       copia.height = Math.round(altura * escalaPixeis);
       const contexto = copia.getContext('2d');
       contexto.imageSmoothingQuality = 'high';
-      contexto.drawImage(imagem, 0, 0, copia.width, copia.height);
+      contexto.drawImage(base, 0, 0, copia.width, copia.height);
       return copia;
+    }
+
+    function prontas() {
+      return lista.every((img) => img.naturalWidth > 0);
+    }
+
+    // bandeiras iguais, lado a lado, de pé
+    function planearFila(area) {
+      const n = ordem.length;
+      const intervalo = 0.4; // entre bandeiras, fração da largura
+      const total = n + (n - 1) * intervalo;
+      const razao = Math.max.apply(null, lista.map((img) => img.naturalHeight / img.naturalWidth));
+      const folga = Math.max(16, area.largura * 0.03);
+      const porLargura = (area.largura - 2 * folga) / total;
+      const porAltura = (area.altura * 0.6) / razao;
+      const m = medidas(Math.round(limitar(Math.min(porLargura, porAltura), 60, 420)));
+      const inicio = area.x + (area.largura - m.largura * total) / 2;
+      const mastros = [];
+      for (let i = 0; i < n; i += 1) {
+        mastros.push({
+          x: inicio + m.largura * i * (1 + intervalo),
+          topo: area.y + m.raioPonta + area.altura * 0.05,
+        });
+      }
+      return { m, mastros };
     }
 
     // Maior grupo que cabe no palco, centrado
@@ -123,7 +151,7 @@
     }
 
     function organizar() {
-      if (!imagem.naturalWidth) return;
+      if (!prontas()) return;
       const caixa = tela.getBoundingClientRect();
       larguraTela = Math.floor(caixa.width);
       alturaTela = Math.floor(caixa.height);
@@ -140,11 +168,12 @@
         largura: lugar.width,
         altura: lugar.height,
       };
-      const plano = planear(area);
+      const plano = ordem ? planearFila(area) : planear(area);
       const m = plano.m;
 
       const fatias = limitar(Math.round(m.largura / LARGURA_FATIA), 24, MAXIMO_FATIAS);
-      const copia = prepararImagem(m.largura, m.altura);
+      const alturas = lista.map((img) => medidas(m.largura, img).altura);
+      const copias = lista.map((img, k) => prepararImagem(m.largura, alturas[k], img));
 
       const gradiente = ctx.createLinearGradient(-m.espessura / 2, 0, m.espessura / 2, 0);
       gradiente.addColorStop(0, '#6f7fb8');
@@ -155,13 +184,13 @@
         Object.assign({}, ventos[i % ventos.length], {
           inicio: INICIO + i * INTERVALO,
           larguraBandeira: m.largura,
-          alturaBandeira: m.altura,
+          alturaBandeira: alturas[ordem ? ordem[i] : 0],
           espessura: m.espessura,
           raioPonta: m.raioPonta,
           folgaTopo: m.folgaTopo,
           fatias,
           gradiente,
-          imagem: copia,
+          imagem: copias[ordem ? ordem[i] : 0],
           mastroX: mastro.x,
           // mastros vão até ao fundo da secção
           comprimento: alturaTela - mastro.topo,
@@ -329,7 +358,7 @@
 
     // Começa a entrada do princípio.
     function arrancar() {
-      if (!pedido || parado || !imagem.naturalWidth) return;
+      if (!pedido || parado || !prontas()) return;
       iniciado = true;
       organizar();
       origem = null;
@@ -347,7 +376,7 @@
     // recalcula se a secção ou o palco mudar
     const secao = tela.parentElement;
     const medidor = new ResizeObserver(() => {
-      if (!imagem.naturalWidth) return;
+      if (!prontas()) return;
       organizar();
       if (!pedido) return;
       if (semMovimento) desenhar(2);
@@ -364,11 +393,13 @@
     vigia.observe(secao);
 
     // imagem em cache: pode já ter arrancado
-    imagem.addEventListener('load', () => {
-      if (!iniciado) arrancar();
+    lista.forEach((img, i) => {
+      img.addEventListener('load', () => {
+        if (!iniciado && prontas()) arrancar();
+      });
+      img.addEventListener('error', () => avisar('aoFalhar'));
+      img.src = imagens ? imagens[i] : 'media/bandeira.png';
     });
-    imagem.addEventListener('error', () => avisar('aoFalhar'));
-    imagem.src = 'media/bandeira.png';
 
     return {
       // Eventos: aoSubir(indice), aoTerminar e aoFalhar

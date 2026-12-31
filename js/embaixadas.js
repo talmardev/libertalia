@@ -30,6 +30,18 @@
       .catch((erro) => falhou(contentor, erro));
   });
 
+  // bandeiras ao vento no fim do perfil
+  const faixa = document.querySelector('.perfil-bandeiras');
+  const donaDaFaixa = faixa && nacaoDe(faixa);
+  if (donaDaFaixa && NLK.criarBandeiras) {
+    const tela = faixa.querySelector('canvas');
+    const palco = faixa.querySelector('.perfil-bandeiras-palco');
+    const imagens = ['media/bandeira.png', donaDaFaixa.bandeira];
+    // Libertalia à esquerda, a nação à direita
+    const bandeiras = NLK.criarBandeiras(tela, palco, 2, { imagens, ordem: [0, 1] });
+    if (bandeiras) bandeiras.iniciar({}, { semEntrada: true });
+  }
+
   // Assembleia do Reino, na lista geral
   document.querySelectorAll('.previa[data-assembleia]').forEach((ligacao) => {
     const contentor = ligacao.querySelector('.hemiciclo');
