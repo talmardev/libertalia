@@ -131,7 +131,7 @@ NLK.configuracao = {
       nivel: 1,
       embaixada: { telefone: '(+23) 003-4120', horario: 'das 10h às 20h todos os dias, hora salense', morada: 'Mansão Latour, Rua Primeva, Bairro das Margaridas, OD-19 Odisseia, Reino dos Poetas de Espargos' },
       texto: 'Libertalia olha para Espargos com interesse e boa vontade. É uma nação com voz própria e com o seu próprio parlamento, com quem Libertalia quer conhecer-se melhor e construir, passo a passo, uma relação de respeito e cooperação.',
-      bandeira: 'media/embaixadas/bandeiras/espargos.png',
+      bandeira: 'media/embaixadas/bandeiras/espargos.jpg',
       parlamento: {
         nome: 'Veche de Espargos',
         cores: {
