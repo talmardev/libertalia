@@ -69,7 +69,7 @@
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  border: 1px solid #e3dfd1;
+  border: 1px solid #dde3ec;
   border-radius: 16px;
   background: #ffffff;
   box-shadow: 0 1px 2px rgba(16, 27, 61, 0.04), 0 8px 24px rgba(16, 27, 61, 0.05);
@@ -88,7 +88,7 @@
   display: block;
   width: 100%;
   aspect-ratio: 3 / 2;
-  background: #f1eee3;
+  background: #ebeff5;
   object-fit: contain;
 }
 
@@ -130,7 +130,7 @@
   display: flex;
   flex-direction: column;
   padding: 16px 20px 20px;
-  border: 1px solid #e3dfd1;
+  border: 1px solid #dde3ec;
   border-radius: 16px;
   background: #ffffff;
   box-shadow: 0 1px 2px rgba(16, 27, 61, 0.04), 0 8px 24px rgba(16, 27, 61, 0.05);
@@ -239,22 +239,66 @@
   }
 }
 
-/* Texto da nação, num cartão */
+/* Perfil: texto e ajuda lado a lado */
 
-.perfil-texto {
-  max-width: 760px;
-  margin: 28px 0 0;
+.pagina-perfil {
+  max-width: 1280px;
 }
 
-.perfil-texto .cartao-titulo {
+.perfil-duo {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: stretch;
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.perfil-duo .cartao {
+  margin: 0;
+}
+
+.perfil-texto .cartao-titulo,
+.perfil-ajuda .cartao-titulo {
   margin-bottom: 10px;
 }
 
-.perfil-texto-corpo {
+.perfil-texto-corpo,
+.perfil-ajuda-corpo {
   margin: 0;
   font-size: 1.1875rem;
   line-height: 1.7;
   color: #101b3d;
+}
+
+.perfil-ajuda-lista {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: #101b3d;
+}
+
+.perfil-ajuda-lista li + li {
+  margin-top: 12px;
+}
+
+.perfil-ajuda a {
+  color: #00228e;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (min-width: 960px) {
+  .perfil-duo {
+    grid-template-columns: 3fr 2fr;
+    gap: 24px;
+  }
+
+  .perfil-texto-corpo,
+  .perfil-ajuda-corpo {
+    font-size: 1.125rem;
+  }
 }
 
 /* Atalho para a lista de parlamentos */
@@ -281,7 +325,7 @@
   align-items: flex-start;
   gap: 28px;
   padding: 24px 0;
-  border-top: 1px solid #ece8db;
+  border-top: 1px solid #e6eaf0;
 }
 
 .parlamentos-identidade {
@@ -360,9 +404,102 @@
   color: #c62828;
 }
 
+/* Perfil: nível de viagem e prévias */
+
+.perfil-base {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.perfil-base .cartao {
+  margin: 0;
+}
+
+.perfil-base > section:last-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.perfil-base .previas,
+.perfil-base .previas-titulo + .previas {
+  flex: 1;
+  max-width: none;
+  margin-top: 20px;
+}
+
+.perfil-base .previas-titulo {
+  margin: 0;
+}
+
+.perfil-base > section:last-child > .previas:first-child {
+  margin-top: 0;
+}
+
+.perfil-base .previa {
+  justify-content: center;
+}
+
+.perfil-base .previa .hemiciclo {
+  max-width: 520px;
+}
+
 .nivel-viagem {
-  margin-top: 28px;
-  max-width: 640px;
+  align-self: stretch;
+}
+
+@media (min-width: 960px) {
+  .perfil-base {
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .perfil-base-uma {
+    grid-template-columns: 3fr 2fr;
+  }
+
+  .perfil-base .nivel-titulo,
+  .perfil-base .nivel-descricao {
+    font-size: 1.125rem;
+    line-height: 1.7;
+  }
+
+  .perfil-base .nivel-atual {
+    font-size: 1.75rem;
+  }
+
+  .perfil-base .nivel-escala summary {
+    font-size: 1.0625rem;
+  }
+
+  .perfil-base:not(.perfil-base-uma) .nivel-viagem {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 40px;
+    align-items: start;
+  }
+
+  .perfil-base:not(.perfil-base-uma) .nivel-titulo {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+
+  .perfil-base:not(.perfil-base-uma) .nivel-atual {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+  }
+
+  .perfil-base:not(.perfil-base-uma) .nivel-descricao {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .perfil-base:not(.perfil-base-uma) .nivel-escala {
+    grid-column: 1 / -1;
+  }
 }
 
 .nivel-titulo {

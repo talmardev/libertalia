@@ -20,7 +20,7 @@ body {
   font-size: 1rem;
   line-height: 1.5;
   color: #101b3d;
-  background: #f7f5ee;
+  background: #f6f8fb;
 }
 
 main {
@@ -572,7 +572,7 @@ html.feriado-aberto body {
   outline: none;
   touch-action: none;
   overscroll-behavior: none;
-  background: rgba(247, 245, 238, 0.9);
+  background: rgba(246, 248, 251, 0.9);
   opacity: 0;
   transition: opacity 0.6s ease;
 }
@@ -580,7 +580,7 @@ html.feriado-aberto body {
 /* o site por trás fica embaçado */
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   .feriado {
-    background: rgba(247, 245, 238, 0.7);
+    background: rgba(246, 248, 251, 0.7);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
   }

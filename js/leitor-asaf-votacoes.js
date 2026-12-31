@@ -11,6 +11,32 @@ window.NLK = window.NLK || {};
 
   const { tem } = NLK;
 
+  // JSON dos que não votaram; ausente é normal
+  function lerNaoVotaram(texto, ficheiro, avisos) {
+    const lido = { ficheiro, dados: {} };
+    if (texto === null || texto === undefined) return lido;
+    let bruto;
+    try {
+      bruto = JSON.parse(texto.replace(/^\ufeff/, ''));
+    } catch (erro) {
+      avisos.avisar(ficheiro + ': o JSON não se lê (' + erro.message + '); ignorado.');
+      return lido;
+    }
+    if (bruto === null || typeof bruto !== 'object' || Array.isArray(bruto)) {
+      avisos.avisar(ficheiro + ': tem de ser um objeto, como {"I.4": ["Codyn"]}; ignorado.');
+      return lido;
+    }
+    Object.keys(bruto).forEach((chave) => {
+      const lista = bruto[chave];
+      if (!Array.isArray(lista) || lista.some((n) => typeof n !== 'string')) {
+        avisos.avisar(ficheiro + ', «' + chave + '»: tem de ser uma lista de nações entre aspas, como ["Codyn"] (ignorada).');
+        return;
+      }
+      lido.dados[chave] = lista;
+    });
+    return lido;
+  }
+
   // linhas de cima: uma coluna por proposta
   function encontrarLinhas(topo, cRotulo) {
     const porRotulo = (teste) => topo.find((l) => teste(simplificar(celula(l, cRotulo))));
@@ -62,13 +88,21 @@ window.NLK = window.NLK || {};
   }
 
   // votos de uma proposta e totais
-  function lerVotos(grelha, j, id, legislatura, ficheiro, avisos) {
+  function lerVotos(grelha, j, id, legislatura, ficheiro, avisos, ausentes) {
     const votos = {};
     const total = { F: 0, C: 0, A: 0, P: 0 };
     grelha.forEach(({ linha, partido }) => {
       const valor = celula(linha, j);
-      if (valor === '') return;
       const lugares = partido.lugares[legislatura] || 0;
+      const naoVotou = ausentes.has(simplificar(partido.nacao));
+      if (valor === '') {
+        // nação do JSON: vazio é não participou
+        if (naoVotou && lugares > 0) {
+          votos[partido.id] = 'P';
+          total.P += lugares;
+        }
+        return;
+      }
       const chave = simplificar(valor).replace(/\s+/g, ' ');
       const onde = 'Proposta ' + id + ', célula ' + referencia(linha, j);
       const quem = partido.sigla + ' (' + partido.nacao + ')';
@@ -84,6 +118,7 @@ window.NLK = window.NLK || {};
         avisos.anotar(onde + ': o partido ' + quem + ' votou mas não tem lugares (ignorado).');
         return;
       }
+      if (naoVotou && CODIGOS[chave] !== 'P') avisos.avisar(onde + ': ' + partido.nacao + ' está no JSON dos que não votaram mas o CSV tem voto (vale o CSV).');
       votos[partido.id] = CODIGOS[chave];
       total[CODIGOS[chave]] += lugares;
     });
@@ -91,7 +126,7 @@ window.NLK = window.NLK || {};
   }
 
   // Votações: bloco de cima e grelha de votos
-  function lerVotacoes(conteudo, ficheiro, partidos, idsDasLegislaturas, avisos) {
+  function lerVotacoes(conteudo, ficheiro, partidos, idsDasLegislaturas, avisos, lidoNaoVotaram) {
     const linhas = ler(conteudo);
     const iGrelha = linhas.findIndex((l) => temColunas(l, ['nacao', 'partido']));
     if (iGrelha < 0) {
@@ -115,6 +150,16 @@ window.NLK = window.NLK || {};
       return [];
     }
     const { grelha, faltantes } = lerGrelha(linhas, iGrelha, colunas, partidos, ficheiro, avisos);
+
+    // nações que não votaram (JSON)
+    const { ficheiro: ficheiroNV, dados: naoVotaram } = lidoNaoVotaram || lerNaoVotaram(null, '', avisos);
+    const nacoesConhecidas = new Set(partidos.map((p) => simplificar(p.nacao)));
+    Object.keys(naoVotaram).forEach((chave) => {
+      if (!/^[IVXLCDM]+\.\d+(\.\d+)?$/i.test(chave)) avisos.avisar(ficheiroNV + ': «' + chave + '» não é uma quinzena (I.4) nem uma proposta (I.4.1).');
+      naoVotaram[chave].forEach((nacao) => {
+        if (!nacoesConhecidas.has(simplificar(nacao))) avisos.avisar(ficheiroNV + ', ' + chave + ': a nação «' + nacao + '» não existe nas alocações.');
+      });
+    });
 
     const votacoes = [];
     const idsVistos = new Set();
@@ -155,7 +200,11 @@ window.NLK = window.NLK || {};
         avisos.avisar('Proposta ' + id + ': a linha Proposta diz «' + celula(cima.proposta, j) + '».');
       }
 
-      const { votos, total } = lerVotos(grelha, j, id, legislatura, ficheiro, avisos);
+      const ausentes = new Set();
+      Object.keys(naoVotaram).forEach((chave) => {
+        if ([id, partes[1] + '.' + partes[2]].includes(chave.toUpperCase())) naoVotaram[chave].forEach((n) => ausentes.add(simplificar(n)));
+      });
+      const { votos, total } = lerVotos(grelha, j, id, legislatura, ficheiro, avisos, ausentes);
       const lugares = partidos.reduce((soma, p) => soma + (p.lugares[legislatura] || 0), 0);
       const faltam = lugares - total.F - total.C - total.A - total.P;
 
@@ -207,4 +256,5 @@ window.NLK = window.NLK || {};
   }
 
   NLK.lerVotacoesAsaf = lerVotacoes;
+  NLK.lerNaoVotaramAsaf = lerNaoVotaram;
 })(window.NLK);

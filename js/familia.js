@@ -83,9 +83,11 @@
     if (familia.porId[id].biografia) {
       detalhes.push(
         NLK.criar('p', { class: 'ficha-dica' }, [
-          NLK.criar('span', { class: 'dica-rato' }, ['Clique']),
-          NLK.criar('span', { class: 'dica-toque' }, ['Toque']),
-          ' para ler a biografia.',
+          NLK.criar('span', { class: 'ficha-pilula' }, [
+            NLK.criar('span', { class: 'dica-rato ficha-pilula-verbo' }, ['Clique']),
+            NLK.criar('span', { class: 'dica-toque ficha-pilula-verbo' }, ['Toque']),
+            ' para ler a biografia',
+          ]),
         ])
       );
     }
@@ -184,6 +186,49 @@
     cartao.setAttribute('aria-haspopup', 'dialog');
   });
 
+  // em pé e estreito não se acerta
+  const biografiaEmPe = window.matchMedia('(max-width: 899px) and (orientation: portrait)');
+  const LETRA_MINIMA = 13;
+  const LETRA_MAXIMA = 30;
+
+  // maior letra e entrelinha sem rolar
+  function ajustarTexto() {
+    if (biografia === null) return;
+    const corpo = biografia.querySelector('.bio-corpo');
+    const texto = biografia.querySelector('.bio-texto');
+    texto.style.fontSize = '';
+    texto.style.lineHeight = '';
+    if (biografiaEmPe.matches) return;
+    // sem barra a mexer na largura
+    corpo.style.overflowY = 'hidden';
+    const cabe = () => corpo.scrollHeight <= corpo.clientHeight;
+    let baixo = LETRA_MINIMA;
+    let alto = LETRA_MAXIMA;
+    while (alto - baixo > 0.2) {
+      const meio = (baixo + alto) / 2;
+      texto.style.fontSize = meio + 'px';
+      if (cabe()) baixo = meio;
+      else alto = meio;
+    }
+    texto.style.fontSize = baixo + 'px';
+    texto.style.lineHeight = '1.6';
+    if (!cabe()) {
+      corpo.style.overflowY = '';
+      return;
+    }
+    let menor = 1.6;
+    let maior = 2;
+    while (maior - menor > 0.01) {
+      const meio = (menor + maior) / 2;
+      texto.style.lineHeight = String(meio);
+      if (cabe()) menor = meio;
+      else maior = meio;
+    }
+    texto.style.lineHeight = String(menor);
+    corpo.style.overflowY = '';
+  }
+  window.addEventListener('resize', ajustarTexto);
+
   function fecharBiografia() {
     if (biografia === null) return;
     biografia.parentNode.removeChild(biografia);
@@ -242,6 +287,7 @@
     });
     libertarPagina = NLK.prenderPagina('bio-aberta');
     document.body.appendChild(biografia);
+    ajustarTexto();
     caixa.focus();
   }
 

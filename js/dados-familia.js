@@ -9,11 +9,21 @@ NLK.dadosFamilia = {
     { id: 'charlotte', nome: ['Charlotte'], sexo: 'f', nasc: 1892, morte: 1947, local: 'Inglaterra',
       linha: 0, x: 606 },
     { id: 'antonio', nome: ['D. António'], sexo: 'm', nasc: 1892, morte: 1945, local: 'Portugal',
+      biografia: [
+        'António Lourenço foi o primeiro Rei de Libertalia e o início da linhagem da Família Real. Casou com Charlotte Edith Fairclough, a primeira Rainha Consorte do país, e foi pai de Edwards I, que viria a sucedê-lo no trono.',
+        'Aclamado no Largo de São Francisco, reinou de 1938 a 1945, nos primeiros anos de um país que declarou a independência a 23 de novembro de 1937 e ficou livre a 7 de maio de 1938. No seu reinado ganharam forma as Forças Armadas, em 1938, e em 1944 foi oficializada a Marinha e Armada, cujo nome popular ele quis manter. A Constituição foi aprovada a 23 de novembro de 1940, exatos três anos depois da declaração de independência.',
+        'Foi ele quem determinou, desde a fundação, os cinco valores de Libertalia: Liberdade, Igualdade, Justiça, Solidariedade e Paz. Em 1943 criou a Medalha de Honra Real e a Medalha de Honra Militar. O seu nome vive hoje na Marinha e Armada: o porta-aviões Dom António foi lançado em 1997.',
+      ],
       linha: 0, x: 796 }, //grande Rei pa
 
     { id: 'carolina', nome: ['Carolina'], sexo: 'f', nasc: 1912, morte: 1978, local: 'Portugal',
       linha: 1, x: 511 },
     { id: 'edwards1', nome: ['D. Edwards I'], sexo: 'm', nasc: 1912, morte: 1973, local: 'Portugal',
+      biografia: [
+        'Segundo Rei de Libertalia, Edwards I foi o filho de António e da Rainha Consorte Charlotte. Casou com Carolina ainda antes de o país existir e tiveram dois filhos: Edwards II, que lhe sucederia no trono, e Isabel.',
+        'Subiu ao trono em 1945, depois da morte do pai, e reinou durante 28 anos, ao lado da Rainha Consorte Carolina. Logo em 1946 homenageou, a título póstumo, Carlos Machado, que dirigiu o Movimento Armado do Algarve, e José Henriques, com a Medalha de Honra Militar, pela sua contribuição histórica para a independência.',
+        'Foi um reinado de construção. Em 1963 a Guarda Real passou a integrar as Forças Armadas e em 1964 foram criadas a Medalha de Mérito Real e a Medalha de Mérito da Defesa Interna. Morreu em 1973 e foi o filho, Edwards II, quem lhe sucedeu.',
+      ],
       linha: 1, x: 701 },
 
     { id: 'beatriz', nome: ['Beatriz'], sexo: 'f', nasc: 1935, morte: 2009, local: 'Portugal',
@@ -58,7 +68,7 @@ NLK.dadosFamilia = {
       retrato: 'media/retratos/ficha/edwards3.jpg',
       retratoGrande: 'media/retratos/grande/edwards3.jpg',
       biografia: [
-        'Nasceu no Hospital da Realeza, filho de D. Inês e de D. João. Nessa tarde, uma multidão encheu as ruas à volta do hospital e viu o pai mostrá-lo da varanda, como manda a tradição quando nasce um herdeiro. Cresceu na maior privacidade após a mãe se tornar Rainha, aquando do assassinato de Edwards II. No entanto, quando alcançou o ensino secundário passou a frequentar uma escola pública, que serve de exemplo para os jovens da Família Real desde então.',
+        'Edwards Leal Batista de Lourenço nasceu no Hospital da Realeza, filho de D. Inês e de D. João. Nessa tarde, uma multidão encheu as ruas à volta do hospital e viu o pai mostrá-lo da varanda, como manda a tradição quando nasce um herdeiro. Cresceu na maior privacidade após a mãe se tornar Rainha, aquando do assassinato de Edwards II. No entanto, quando alcançou o ensino secundário passou a frequentar uma escola pública, que serve de exemplo para os jovens da Família Real desde então.',
         'Aos 18 anos entrou na Universidade Nobre de Faro, onde se licenciou em Assuntos da Realeza e fez depois o mestrado em Ciência Política. Foi também na universidade que conheceu Júlia Moura. Casaram em 2008 e têm três filhos: Joana, Ricardo e Gonçalo.',
         'Foi Ministro da Realeza entre 2006 e 2011. Em 2014, quando D. Inês decidiu abdicar, subiu ao trono a 3 de outubro e foi coroado a 19 de novembro, perante chefes de Estado e de Governo de países vizinhos e aliados. Desde então aproximou o discurso de Natal dos Libertalians: foi o primeiro a fazê-lo fora do interior do Palácio, nos jardins, e nunca o faz sentado.',
       ] },
@@ -78,7 +88,7 @@ NLK.dadosFamilia = {
       retrato: 'media/retratos/ficha/joana.jpg',
       retratoGrande: 'media/retratos/grande/joana.jpg',
       biografia: [
-        'Nasceu no Hospital da Realeza e nunca tinha havido tanta gente à porta do hospital para conhecer um futuro monarca. Foi o pai quem a mostrou da varanda, já perto da meia-noite, com D. Inês ao lado. Era Princesa da Herança quando, em 2014, a avó abdicou e ela passou, com apenas 10 anos, a Princesa Herdeira.',
+        'Joana Beatriz Fairclough de Lourenço nasceu no Hospital da Realeza e nunca tinha havido tanta gente à porta do hospital para conhecer um futuro monarca. Foi o pai quem a mostrou da varanda, já perto da meia-noite, com D. Inês ao lado. Era Princesa da Herança quando, em 2014, a avó abdicou e ela passou, com apenas 10 anos, a Princesa Herdeira.',
         'Fora da agenda oficial, gosta de começar o dia com uma corrida, muitas vezes com primos, de aprender qualquer coisa nova ao fim da tarde e de passar as noites com a família, entre concertos, cinema ou simplesmente em casa.',
         'Tem um amor profundo por Libertalia e pelos Libertalians, e a sua marca é a proximidade: gosta de ouvir as pessoas, de perceber o que sentem e de estar perto delas. Defende por isso que se fale abertamente de saúde mental, com mais apoio psicológico nas escolas. Figura de referência para os jovens do País, deixa-lhes uma mensagem simples: coragem e autenticidade.',
       ] },

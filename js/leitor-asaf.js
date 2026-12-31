@@ -268,7 +268,8 @@ window.NLK = window.NLK || {};
     const aliancas = juntarAliancas(controlo, partidos, avisos, ficheiros.controlo);
     conferirTotais(controlo, partidos, ids, avisos, ficheiros.controlo);
     conferirAtual(controlo, assentos, partidos, ids[ids.length - 1], avisos, ficheiros);
-    const votacoes = textos.votacoes === null ? [] : NLK.lerVotacoesAsaf(textos.votacoes, ficheiros.votacoes, partidos, ids, avisos);
+    const naoVotaram = NLK.lerNaoVotaramAsaf(textos.naoVotaram, nomeDoFicheiro(caminhos.naoVotaram), avisos);
+    const votacoes = textos.votacoes === null ? [] : NLK.lerVotacoesAsaf(textos.votacoes, ficheiros.votacoes, partidos, ids, avisos, naoVotaram);
 
     return {
       legislaturas: legislaturas.map((l) => ({ id: l.id, titulo: l.titulo })),
@@ -291,13 +292,22 @@ window.NLK = window.NLK || {};
         return null;
       });
     };
+    // JSON opcional: um 404 não avisa
+    const jsonOpcional = (caminho) => {
+      if (soDeputados) return Promise.resolve(null);
+      return NLK.csv.carregar(caminho).catch((erro) => {
+        if (!/\(erro 404\)/.test(erro.message)) avisos.avisar(erro.message);
+        return null;
+      });
+    };
     return Promise.all([
       NLK.csv.carregar(caminhos.alocacoes),
       opcional(caminhos.controlo, 'As alianças ficam com cores automáticas.'),
       opcional(caminhos.votacoes, 'Não se mostram votações.'),
       opcional(caminhos.assentos, ''),
-    ]).then(([alocacoes, controlo, votacoes, assentos]) => {
-      const dados = NLK.lerAsaf({ alocacoes, controlo, votacoes, assentos }, avisos);
+      jsonOpcional(caminhos.naoVotaram),
+    ]).then(([alocacoes, controlo, votacoes, assentos, naoVotaram]) => {
+      const dados = NLK.lerAsaf({ alocacoes, controlo, votacoes, assentos, naoVotaram }, avisos);
       const modelo = NLK.criarModeloAsaf(dados);
       modelo.avisos = avisos.lista;
       modelo.notas = avisos.notas;

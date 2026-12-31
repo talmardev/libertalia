@@ -112,7 +112,7 @@
   gap: 8px;
   margin: 14px 0 0;
   padding-top: 12px;
-  border-top: 1px solid #ece8db;
+  border-top: 1px solid #e6eaf0;
 }
 
 .ficha-linha {
@@ -351,7 +351,7 @@
   align-items: center;
   gap: 4px 12px;
   padding: 9px 0;
-  border-bottom: 1px solid #ece8db;
+  border-bottom: 1px solid #e6eaf0;
 }
 
 .sucessao-linha:last-child {
@@ -414,7 +414,7 @@
   gap: 8px 28px;
   margin: 24px 0 0;
   padding-top: 16px;
-  border-top: 1px solid #ece8db;
+  border-top: 1px solid #e6eaf0;
   color: #5a6482;
   font-size: 0.875rem;
 }
@@ -530,7 +530,7 @@
 
 .simulacao {
   padding-top: 20px;
-  border-top: 1px solid #ece8db;
+  border-top: 1px solid #e6eaf0;
 }
 
 .simulacao-etiqueta {
@@ -753,9 +753,36 @@
 /* aviso do clique para a biografia */
 
 .ficha-dica {
-  margin: 12px 0 0;
-  color: #5a6482;
-  font-size: 0.8125rem;
+  margin: 14px 0 0;
+  font-size: 0.875rem;
+}
+
+/* etiqueta azul com seta */
+.ficha-pilula {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px 7px 15px;
+  border-radius: 999px;
+  background: #00228e;
+  color: #ffffff;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ficha-pilula-verbo {
+  color: #ffe14f;
+}
+
+.ficha-pilula::after {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-left: 2px;
+  border-top: 2px solid #ffe14f;
+  border-right: 2px solid #ffe14f;
+  transform: rotate(45deg);
 }
 
 /* Biografia em janela */
@@ -820,6 +847,7 @@ html.bio-aberta body {
   max-width: 940px;
   height: auto;
   max-height: 100%;
+  max-height: min(100%, 900px);
 }
 
 /* foto inteira, a largura segue a altura */
@@ -875,7 +903,7 @@ html.bio-aberta body {
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid #e3dfd0;
+  border: 1px solid #dde3ec;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.94);
   box-shadow: 0 2px 8px rgba(16, 27, 61, 0.14);
@@ -927,7 +955,7 @@ html.bio-aberta body {
   padding: clamp(10px, 1.8vh, 16px) 20px;
   border-top: 0;
   border-radius: 14px;
-  background: #f6f4ec;
+  background: #f3f5f9;
 }
 
 .bio .ficha-linha {
@@ -956,11 +984,15 @@ html.bio-aberta body {
   text-transform: uppercase;
 }
 
-.bio-texto p {
-  margin: 8px 0 0;
+/* o JavaScript acerta a letra e a entrelinha */
+.bio-texto {
   color: #1c2547;
   font-size: clamp(0.9375rem, 1.95vh, 1.15rem);
   line-height: 1.6;
+}
+
+.bio-texto p {
+  margin: 0.5em 0 0;
 }
 
 /* em pé e estreito: foto por cima */
@@ -1017,7 +1049,7 @@ html.bio-aberta body {
     margin-top: 24px;
   }
 
-  .bio-texto p {
+  .bio-texto {
     font-size: 1.0625rem;
     line-height: 1.7;
   }
@@ -1037,7 +1069,7 @@ html.bio-aberta body {
     font-size: 1.6rem;
   }
 
-  .bio-texto p {
+  .bio-texto {
     font-size: 0.9375rem;
   }
 }
