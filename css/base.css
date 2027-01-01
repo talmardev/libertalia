@@ -516,13 +516,8 @@ a {
   transition: color 0.2s ease;
 }
 
-.rodape-link:hover,
-.rodape-link[aria-current="page"] {
+.rodape-link:hover {
   color: #00228e;
-}
-
-.rodape-link[aria-current="page"] {
-  font-weight: 700;
 }
 
 .rodape-link:hover {

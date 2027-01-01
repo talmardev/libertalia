@@ -30,8 +30,8 @@
 }
 
 .separador[aria-selected="true"] {
-  background: #ffe14f;
-  color: #00228e;
+  background: #00228e;
+  color: #ffe14f;
 }
 
 .separador:focus-visible {
