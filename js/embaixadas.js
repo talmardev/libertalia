@@ -30,6 +30,32 @@
       .catch((erro) => falhou(contentor, erro));
   });
 
+  // ao descer, mostra mais de metade das bandeiras
+  function espreitarBandeiras(faixa) {
+    const reduzido = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduzido) return;
+    let antes = window.pageYOffset;
+    let feito = false;
+    function aoRolar() {
+      const agora = window.pageYOffset;
+      const desceu = agora > antes;
+      antes = agora;
+      if (feito || !desceu) return;
+      const caixa = faixa.getBoundingClientRect();
+      if (caixa.top >= window.innerHeight) return;
+      feito = true;
+      window.removeEventListener('scroll', aoRolar);
+      const falta = caixa.top - (window.innerHeight - caixa.height * 0.5);
+      if (falta <= 0) return;
+      if ('scrollBehavior' in document.documentElement.style) {
+        window.scrollBy({ top: falta, behavior: 'smooth' });
+      } else {
+        window.scrollBy(0, falta);
+      }
+    }
+    window.addEventListener('scroll', aoRolar, { passive: true });
+  }
+
   // bandeiras ao vento no fim do perfil
   const faixa = document.querySelector('.perfil-bandeiras');
   const donaDaFaixa = faixa && nacaoDe(faixa);
@@ -40,6 +66,7 @@
     // Libertalia à esquerda, a nação à direita
     const bandeiras = NLK.criarBandeiras(tela, palco, 2, { imagens, ordem: [0, 1] });
     if (bandeiras) bandeiras.iniciar({}, { semEntrada: true });
+    if (bandeiras) espreitarBandeiras(faixa);
   }
 
   // Assembleia do Reino, na lista geral

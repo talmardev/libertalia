@@ -22,6 +22,7 @@
     ],
   };
   const GRUPOS = [ESQUERDA, DIREITA];
+  NLK.navegacao = { inicio: INICIO, grupos: GRUPOS }; // o rodapé usa as mesmas ligações
 
   const barra = document.getElementById('barra');
   if (!barra) return;

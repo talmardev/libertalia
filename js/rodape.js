@@ -52,45 +52,115 @@
   const rodape = document.getElementById('rodape');
   if (!rodape) return;
 
-  const logotipos = NLK.criar(
-    'div',
-    { class: 'rodape-logotipos' },
-    LOGOTIPOS.map((logotipo) =>
-      NLK.criar('img', {
-        class: 'rodape-logotipo',
-        src: logotipo.src,
-        alt: logotipo.alt,
-        width: '163',
-        height: '64',
-      })
-    )
-  );
+  const paginaAtual = document.body.getAttribute('data-pagina');
+  const navegacao = NLK.navegacao || { inicio: null, grupos: [] };
 
-  const texto = NLK.criar('div', { class: 'rodape-texto' }, [
+  // coluna de ligações do site
+  function colunaDoSite(titulo, ligacoes) {
+    return NLK.criar('nav', { class: 'rodape-coluna', 'aria-label': titulo }, [
+      NLK.criar('h2', { class: 'rodape-coluna-titulo' }, [titulo]),
+      NLK.criar(
+        'ul',
+        { class: 'rodape-lista' },
+        ligacoes.map((ligacao) =>
+          NLK.criar('li', {}, [
+            NLK.criar(
+              'a',
+              {
+                class: 'rodape-link',
+                href: ligacao.href,
+                'aria-current': ligacao.pagina === paginaAtual ? 'page' : null,
+              },
+              [ligacao.texto]
+            ),
+          ])
+        )
+      ),
+    ]);
+  }
+
+  const marca = NLK.criar('div', { class: 'rodape-marca' }, [
+    NLK.criar(
+      'div',
+      { class: 'rodape-logotipos' },
+      LOGOTIPOS.map((logotipo) =>
+        NLK.criar('img', { class: 'rodape-logotipo', src: logotipo.src, alt: logotipo.alt, width: '163', height: '64' })
+      )
+    ),
     NLK.criar('p', { class: 'rodape-titulo' }, ['Ao Serviço de Sua Majestade']),
     NLK.criar('p', { class: 'rodape-subtitulo' }, ['Site de New Libertalia Kingdom']),
   ]);
 
-  const ligacoes = NLK.criar(
-    'ul',
-    { class: 'rodape-ligacoes' },
-    LIGACOES.map((ligacao) =>
-      NLK.criar('li', {}, [
-        NLK.criar(
-          'a',
-          {
-            class: 'rodape-ligacao',
-            href: ligacao.href,
-            target: '_blank',
-            rel: 'noopener noreferrer',
-            title: ligacao.nome,
-            'aria-label': ligacao.descricao + ' (abre num novo separador)',
-          },
-          [ligacao.icone === 'github' ? iconeGithub() : iconeGlobo()]
-        ),
-      ])
-    )
-  );
+  const colunas = navegacao.grupos.map((grupo) => colunaDoSite(grupo.texto, grupo.ligacoes));
 
-  rodape.appendChild(NLK.criar('div', { class: 'rodape-conteudo' }, [logotipos, texto, ligacoes]));
+  const externas = NLK.criar('nav', { class: 'rodape-coluna', 'aria-label': 'Fora do site' }, [
+    NLK.criar('h2', { class: 'rodape-coluna-titulo' }, ['Fora do site']),
+    NLK.criar(
+      'ul',
+      { class: 'rodape-lista' },
+      LIGACOES.map((ligacao) =>
+        NLK.criar('li', {}, [
+          NLK.criar(
+            'a',
+            {
+              class: 'rodape-link rodape-externa',
+              href: ligacao.href,
+              target: '_blank',
+              rel: 'noopener noreferrer',
+              'aria-label': ligacao.descricao + ' (abre num novo separador)',
+            },
+            [ligacao.icone === 'github' ? iconeGithub() : iconeGlobo(), ligacao.nome]
+          ),
+        ])
+      )
+    ),
+  ]);
+
+  const topo = NLK.criar('button', { class: 'rodape-topo', type: 'button' }, ['Voltar ao topo']);
+  topo.addEventListener('click', () => window.scrollTo(0, 0));
+
+  const fim = NLK.criar('div', { class: 'rodape-fim' }, [
+    NLK.criar('div', { class: 'rodape-fim-conteudo' }, [
+      NLK.criar('p', { class: 'rodape-lema' }, ['Pro Pace, Pro Regno, Pro Libertalia']),
+      topo,
+    ]),
+  ]);
+
+  const palco = NLK.criar('div', { class: 'rodape-bandeiras-palco' });
+  const tela = NLK.criar('canvas', { 'aria-hidden': 'true' });
+  const bandeiras = NLK.criar('div', { class: 'rodape-bandeiras' }, [tela, palco]);
+
+  rodape.appendChild(NLK.criar('div', { class: 'rodape-conteudo' }, [marca].concat(colunas, [externas])));
+  rodape.appendChild(fim);
+  // o perfil das embaixadas já as tem
+  const temBandeiras = !document.querySelector('.perfil-bandeiras');
+  if (temBandeiras) rodape.appendChild(bandeiras);
+
+  // bandeiras.js só carrega quando o rodapé se aproxima
+  function carregarBandeiras(depois) {
+    if (NLK.criarBandeiras) {
+      depois();
+      return;
+    }
+    const script = NLK.criar('script', { src: 'js/bandeiras.js' });
+    script.addEventListener('load', depois);
+    document.head.appendChild(script);
+  }
+
+  function iniciarBandeiras() {
+    const quantas = window.matchMedia('(max-width: 720px)').matches ? 3 : 7;
+    const ordem = [];
+    for (let i = 0; i < quantas; i += 1) ordem.push(0);
+    const instancia = NLK.criarBandeiras(tela, palco, 3, { imagens: ['media/bandeira.png'], ordem });
+    if (instancia) instancia.iniciar({}, { semEntrada: true });
+  }
+
+  if (temBandeiras && window.IntersectionObserver) {
+    const vigia = new IntersectionObserver((entradas) => {
+      if (!entradas[entradas.length - 1].isIntersecting) return;
+      vigia.disconnect();
+      carregarBandeiras(iniciarBandeiras);
+    }, { rootMargin: '400px 0px' });
+    vigia.observe(rodape);
+  }
 })(window.NLK);

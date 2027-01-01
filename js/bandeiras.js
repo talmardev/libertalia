@@ -59,7 +59,7 @@
 
     const ctx = tela.getContext('2d');
     const ventos = VENTO.slice(0, quantas);
-    const FIM_ENTRADA = INICIO + (ventos.length - 1) * INTERVALO + DURACAO_SUBIDA;
+    const FIM_ENTRADA = INICIO + ((ordem ? ordem.length : ventos.length) - 1) * INTERVALO + DURACAO_SUBIDA;
 
     const lista = (imagens || ['media/bandeira.png']).map(() => new Image());
     const imagem = lista[0];

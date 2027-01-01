@@ -159,9 +159,9 @@
 }
 
 .chip input:checked + span {
-  border-color: #00228e;
-  background: #00228e;
-  color: #ffe14f;
+  border-color: #e8be1a;
+  background: #ffe14f;
+  color: #00228e;
 }
 
 .chip input:focus-visible + span {
