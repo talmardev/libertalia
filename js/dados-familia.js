@@ -7,7 +7,8 @@ NLK.dadosFamilia = {
   // x: cônjuges a 190, filhos centrados por baixo
   pessoas: [
     { id: 'charlotte', nome: ['Charlotte'], sexo: 'f', nasc: 1892, morte: 1947, local: 'Inglaterra',
-      linha: 0, x: 606 },
+      linha: 0, x: 606,
+      retrato: 'media/retratos/ficha/charlotte.jpg' },
     { id: 'antonio', nome: ['D. António'], sexo: 'm', nasc: 1892, morte: 1945, local: 'Portugal',
       retrato: 'media/retratos/ficha/antonio.jpg',
       retratoGrande: 'media/retratos/grande/antonio.jpg',
@@ -19,7 +20,8 @@ NLK.dadosFamilia = {
       linha: 0, x: 796 }, //grande Rei pa
 
     { id: 'carolina', nome: ['Carolina'], sexo: 'f', nasc: 1912, morte: 1978, local: 'Portugal',
-      linha: 1, x: 511 },
+      linha: 1, x: 511,
+      retrato: 'media/retratos/ficha/carolina.jpg' },
     { id: 'edwards1', nome: ['D. Edwards I'], sexo: 'm', nasc: 1912, morte: 1973, local: 'Portugal',
       retrato: 'media/retratos/ficha/edwards1.jpg',
       retratoGrande: 'media/retratos/grande/edwards1.jpg',
@@ -31,7 +33,8 @@ NLK.dadosFamilia = {
       linha: 1, x: 701 },
 
     { id: 'beatriz', nome: ['Beatriz'], sexo: 'f', nasc: 1935, morte: 2009, local: 'Portugal',
-      linha: 2, x: 204 },
+      linha: 2, x: 204,
+      retrato: 'media/retratos/ficha/beatriz.jpg' },
     { id: 'edwards2', nome: ['D. Edwards II'], sexo: 'm', nasc: 1931, morte: 1980, local: 'Portugal',
       linha: 2, x: 394,
       retrato: 'media/retratos/ficha/edwards2.jpg',

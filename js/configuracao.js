@@ -130,7 +130,7 @@ NLK.configuracao = {
       nome: 'Espargos',
       nivel: 1,
       embaixada: { telefone: '(+23) 003-4120', horario: 'das 10h às 20h todos os dias, hora salense', morada: 'Mansão Latour, Emberway, PY-19 Pyrebridge, Comunas Reais de Espargos' },
-      texto: 'Libertalia olha para Espargos com interesse e boa vontade. É uma nação com voz própria e com o seu próprio parlamento, com quem Libertalia quer conhecer-se melhor e construir, passo a passo, uma relação de respeito e cooperação.',
+      texto: 'Libertalia olha para Espargos com boa vontade. É uma nação da qual Libertalia aprecia a representatividade dos seus cidadãos e o espírito de progresso do país. Libertalia pretende conhecer-se melhor e construir, passo a passo, uma relação bilateral de respeito e cooperação aos mais diversos níveis, comerciais, sociais, culturais, etc.',
       bandeira: 'media/embaixadas/bandeiras/espargos.jpg',
       parlamento: {
         nome: 'Veche de Espargos',
@@ -150,7 +150,7 @@ NLK.configuracao = {
       nivel: 1,
       embaixada: { telefone: '(+23) 003-4004', horario: 'das 8h às 22h todos os dias, hora samosiliana', morada: 'Rua de Palla I, Vascotopia, Samosil' },
       consulado: { morada: 'Rua 23 de Junho, Salandova, Samosil' },
-      texto: 'Samosil é um dos grandes parceiros de Libertalia e um amigo com quem se conversa sempre de frente. Os dois países comerciam e cooperam em benefício dos seus povos e, onde há diferenças, Libertalia prefere a franqueza e a diplomacia ao silêncio. A porta de Libertalia está sempre aberta a Samosil.',
+      texto: 'Samosil é um dos grandes parceiros de Libertalia e um amigo com quem se conversa sempre de frente. Os dois países comerciam e cooperam em benefício dos seus povos e, onde há diferenças, Libertalia prefere a franqueza e a diplomacia ao silêncio. Entre os dois países há um historial de cooperação social, comercial e de segurança contra ameaças contra ambos. Sabemos que em Samosil o nosso País é muito apreciado e pretendemos sempre reciprocar essa apreciação em Libertalia. Procuramos um futuro onde os dois Reinos prosperam lado a lado.',
       bandeira: 'media/embaixadas/bandeiras/samosil.png',
       parlamento: {
         nome: 'Parlamento',
@@ -170,7 +170,7 @@ NLK.configuracao = {
       nome: 'Herya',
       nivel: 2,
       embaixada: { telefone: '(+23) 003-4601', horario: 'das 7h às 22h todos os dias, hora heryae' },
-      texto: 'Libertalia respeita Herya e quer com ela uma relação de paz e de entendimento. As duas nações têm interesses comuns na região de Saudoso e o diálogo mostrou que, havendo vontade dos dois lados, as divergências resolvem-se à mesa e não pela tensão. Libertalia quer continuar por esse caminho, o da cooperação e da confiança.',
+      texto: 'Libertalia respeita Herya e quer com esse país uma relação de paz e de entendimento. As duas nações têm interesses comuns e o diálogo já mostrou que, havendo vontade dos dois lados, as divergências resolvem-se à mesa e não pela tensão. Libertalia quer continuar por esse caminho, o da cooperação e da confiança, e desenvolver uma excelente relação bilateral com os heryae.',
       bandeira: 'media/embaixadas/bandeiras/herya.jpg',
       parlamento: {
         nome: 'Parlamento',
